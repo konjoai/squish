@@ -52,10 +52,13 @@
   .level-head h2 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 32px; color: #39205C; margin: 0; }
   .level-head p { margin: 0; width: 100%; font-weight: 700; color: #5E4875; }
   .badge { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px; color: #3B1F5C; background: #FFD34D; border-radius: 999px; padding: 3px 12px; }
-  .models { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .models { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
   .model { background: #fff; border: 3px solid #E6D6FA; border-radius: 22px; padding: 14px 14px 16px; text-align: center; box-shadow: 0 8px 0 #EEE4FB; scroll-margin-top: 16px; }
   .model:target { border-color: #8B5FBF; box-shadow: 0 0 0 4px #FFD34D; }
-  .model .pop { width: 150px; height: 150px; object-fit: contain; display: block; margin: 0 auto 2px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 4px; }
+  .pair figure { margin: 0; background: #FBF8FF; border-radius: 14px; padding: 6px 4px 4px; }
+  .pair img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; }
+  .pair figcaption { font-size: 12px; font-weight: 800; color: #5E4875; }
   .model h3 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 21px; margin: 0 0 10px; color: #39205C; }
   .watch { margin: 0 0 10px; text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; color: #3B1F5C; background: #FFD34D;
     border-radius: 14px; padding: 8px 12px; box-shadow: 0 5px 0 #E0AB00; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
@@ -80,7 +83,9 @@
     .hero { grid-template-columns: 1fr; padding: 22px 18px; }
     .hero img { width: 120px; order: -1; }
     .how { grid-template-columns: 1fr; }
-    .models { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .models { grid-template-columns: 1fr; gap: 12px; }
+    .model .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .model .acts .watch { margin: 0; }
     .watch, .btn-sq { font-size: 15px; padding: 8px 8px; }
     .model { padding: 12px 10px 14px; }
   }
@@ -98,7 +103,7 @@
     <div>
       <p class="eyebrow">The Learning with Squish Origami Book</p>
       <h1 id="h-hero">Fold with Squish!</h1>
-      <p class="lead">Every model in the book has a fold-along video and a free printable square. Watch a fold, pause, fold it yourself, then press play again.</p>
+      <p class="lead">Every model in the book has a fold-along video and a free printable square. Each card shows the paper model you fold next to the Squish it turns into. Watch a fold, pause, fold it yourself, then press play again.</p>
       <ol class="how">
         <li><b><span>1</span>Print the square</b>Print both pages on one sheet (two-sided, flip on the long edge). One side works too.</li>
         <li><b><span>2</span>Cut it out</b>A grown-up cuts on the dashed line. The color runs past the line, so no white edges.</li>
@@ -122,58 +127,103 @@
     </div>
     <div class="models">
       <article class="model" id="cat">
-        <img class="pop" src="assets/pop/cat.webp" alt="Squish as a cat face" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/cat.webp" alt="Paper cat face" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/cat.webp" alt="Squish as a cat face" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Cat Face</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/cat.mp4" data-id="cat" data-name="Cat Face"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/cat-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="cup">
-        <img class="pop" src="assets/pop/cup.webp" alt="Squish as a cup" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/cup.webp" alt="Paper cup" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/cup.webp" alt="Squish as a cup" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Cup</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/cup.mp4" data-id="cup" data-name="Cup"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/cup-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="env">
-        <img class="pop" src="assets/pop/env.webp" alt="Squish as a envelope" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/env.webp" alt="Paper envelope" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/env.webp" alt="Squish as a envelope" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Envelope</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/env.mp4" data-id="env" data-name="Envelope"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/env-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="fish">
-        <img class="pop" src="assets/pop/fish.webp" alt="Squish as a fish" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/fish.webp" alt="Paper fish" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/fish.webp" alt="Squish as a fish" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Fish</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/fish.mp4" data-id="fish" data-name="Fish"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/fish-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="foxface">
-        <img class="pop" src="assets/pop/foxface.webp" alt="Squish as a fox face" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/foxface.webp" alt="Paper fox face" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/foxface.webp" alt="Squish as a fox face" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Fox Face</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/foxface.mp4" data-id="foxface" data-name="Fox Face"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/foxface-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="peng">
-        <img class="pop" src="assets/pop/peng.webp" alt="Squish as a penguin" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/peng.webp" alt="Paper penguin" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/peng.webp" alt="Squish as a penguin" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Penguin</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/peng.mp4" data-id="peng" data-name="Penguin"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/peng-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="pig">
-        <img class="pop" src="assets/pop/pig.webp" alt="Squish as a pig face" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/pig.webp" alt="Paper pig face" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/pig.webp" alt="Squish as a pig face" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Pig Face</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/pig.mp4" data-id="pig" data-name="Pig Face"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/pig-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="dog">
-        <img class="pop" src="assets/pop/dog.webp" alt="Squish as a puppy face" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/dog.webp" alt="Paper puppy face" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/dog.webp" alt="Squish as a puppy face" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Puppy Face</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/dog.mp4" data-id="dog" data-name="Puppy Face"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/dog-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="whale">
-        <img class="pop" src="assets/pop/whale.webp" alt="Squish as a whale" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/whale.webp" alt="Paper whale" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/whale.webp" alt="Squish as a whale" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Whale</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/whale.mp4" data-id="whale" data-name="Whale"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/whale-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
     </div>
   </section>
@@ -185,58 +235,103 @@
     </div>
     <div class="models">
       <article class="model" id="bear">
-        <img class="pop" src="assets/pop/bear.webp" alt="Squish as a bear face" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/bear.webp" alt="Paper bear face" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/bear.webp" alt="Squish as a bear face" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Bear Face</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/bear.mp4" data-id="bear" data-name="Bear Face"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/bear-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="heart">
-        <img class="pop" src="assets/pop/heart.webp" alt="Squish as a heart" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/heart.webp" alt="Paper heart" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/heart.webp" alt="Squish as a heart" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Heart</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/heart.mp4" data-id="heart" data-name="Heart"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/heart-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="house">
-        <img class="pop" src="assets/pop/house.webp" alt="Squish as a house" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/house.webp" alt="Paper house" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/house.webp" alt="Squish as a house" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>House</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/house.mp4" data-id="house" data-name="House"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/house-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="ladybug">
-        <img class="pop" src="assets/pop/ladybug.webp" alt="Squish as a ladybug" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/ladybug.webp" alt="Paper ladybug" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/ladybug.webp" alt="Squish as a ladybug" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Ladybug</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/ladybug.mp4" data-id="ladybug" data-name="Ladybug"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/ladybug-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="bm">
-        <img class="pop" src="assets/pop/bm.webp" alt="Squish as a monster bookmark" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/bm.webp" alt="Paper monster bookmark" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/bm.webp" alt="Squish as a monster bookmark" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Monster Bookmark</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/bm.mp4" data-id="bm" data-name="Monster Bookmark"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/bm-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="plane">
-        <img class="pop" src="assets/pop/plane.webp" alt="Squish as a paper airplane" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/plane.webp" alt="Paper paper airplane" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/plane.webp" alt="Squish as a paper airplane" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Paper Airplane</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/plane.mp4" data-id="plane" data-name="Paper Airplane"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/plane-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="boat2">
-        <img class="pop" src="assets/pop/boat2.webp" alt="Squish as a paper boat" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/boat2.webp" alt="Paper paper boat" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/boat2.webp" alt="Squish as a paper boat" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Paper Boat</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/boat2.mp4" data-id="boat2" data-name="Paper Boat"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/boat2-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="piano">
-        <img class="pop" src="assets/pop/piano.webp" alt="Squish as a piano" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/piano.webp" alt="Paper piano" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/piano.webp" alt="Squish as a piano" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Piano</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/piano.mp4" data-id="piano" data-name="Piano"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/piano-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="tulstem">
-        <img class="pop" src="assets/pop/tulstem.webp" alt="Squish as a tulip with stem" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/tulstem.webp" alt="Paper tulip with stem" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/tulstem.webp" alt="Squish as a tulip with stem" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Tulip with Stem</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/tulstem.mp4" data-id="tulstem" data-name="Tulip with Stem"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/tulstem-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
     </div>
   </section>
@@ -248,64 +343,114 @@
     </div>
     <div class="models">
       <article class="model" id="box">
-        <img class="pop" src="assets/pop/box.webp" alt="Squish as a box" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/box.webp" alt="Paper box" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/box.webp" alt="Squish as a box" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Box</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/box.mp4" data-id="box" data-name="Box"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/box-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="bfly">
-        <img class="pop" src="assets/pop/bfly.webp" alt="Squish as a butterfly" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/bfly.webp" alt="Paper butterfly" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/bfly.webp" alt="Squish as a butterfly" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Butterfly</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/bfly.mp4" data-id="bfly" data-name="Butterfly"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/bfly-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="crown">
-        <img class="pop" src="assets/pop/crown.webp" alt="Squish as a crown" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/crown.webp" alt="Paper crown" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/crown.webp" alt="Squish as a crown" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Crown</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/crown.mp4" data-id="crown" data-name="Crown"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/crown-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="ft">
-        <img class="pop" src="assets/pop/ft.webp" alt="Squish as a fortune teller" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/ft.webp" alt="Paper fortune teller" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/ft.webp" alt="Squish as a fortune teller" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Fortune Teller</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/ft.mp4" data-id="ft" data-name="Fortune Teller"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/ft-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="frog">
-        <img class="pop" src="assets/pop/frog.webp" alt="Squish as a jumping frog" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/frog.webp" alt="Paper jumping frog" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/frog.webp" alt="Squish as a jumping frog" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Jumping Frog</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/frog.mp4" data-id="frog" data-name="Jumping Frog"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/frog-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="lotus">
-        <img class="pop" src="assets/pop/lotus.webp" alt="Squish as a lotus" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/lotus.webp" alt="Paper lotus" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/lotus.webp" alt="Squish as a lotus" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Lotus</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/lotus.mp4" data-id="lotus" data-name="Lotus"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/lotus-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="ninja">
-        <img class="pop" src="assets/pop/ninja.webp" alt="Squish as a ninja star" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/ninja.webp" alt="Paper ninja star" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/ninja.webp" alt="Squish as a ninja star" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Ninja Star</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/ninja.mp4" data-id="ninja" data-name="Ninja Star"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/ninja-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="pbunny">
-        <img class="pop" src="assets/pop/pbunny.webp" alt="Squish as a puffy bunny" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/pbunny.webp" alt="Paper puffy bunny" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/pbunny.webp" alt="Squish as a puffy bunny" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Puffy Bunny</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/pbunny.mp4" data-id="pbunny" data-name="Puffy Bunny"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/pbunny-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="helmet">
-        <img class="pop" src="assets/pop/helmet.webp" alt="Squish as a samurai helmet" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/helmet.webp" alt="Paper samurai helmet" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/helmet.webp" alt="Squish as a samurai helmet" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Samurai Helmet</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/helmet.mp4" data-id="helmet" data-name="Samurai Helmet"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/helmet-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="wb">
-        <img class="pop" src="assets/pop/wb.webp" alt="Squish as a water balloon" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/wb.webp" alt="Paper water balloon" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/wb.webp" alt="Squish as a water balloon" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Water Balloon</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/wb.mp4" data-id="wb" data-name="Water Balloon"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/wb-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
     </div>
   </section>
@@ -317,28 +462,48 @@
     </div>
     <div class="models">
       <article class="model" id="crane">
-        <img class="pop" src="assets/pop/crane.webp" alt="Squish as a crane" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/crane.webp" alt="Paper crane" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/crane.webp" alt="Squish as a crane" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Crane</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/crane.mp4" data-id="crane" data-name="Crane"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/crane-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="flap">
-        <img class="pop" src="assets/pop/flap.webp" alt="Squish as a flapping bird" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/flap.webp" alt="Paper flapping bird" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/flap.webp" alt="Squish as a flapping bird" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Flapping Bird</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/flap.mp4" data-id="flap" data-name="Flapping Bird"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/flap-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="lily">
-        <img class="pop" src="assets/pop/lily.webp" alt="Squish as a lily" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/lily.webp" alt="Paper lily" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/lily.webp" alt="Squish as a lily" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Lily</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/lily.mp4" data-id="lily" data-name="Lily"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/lily-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
       <article class="model" id="swan3">
-        <img class="pop" src="assets/pop/swan3.webp" alt="Squish as a swan" width="360" height="360" loading="lazy">
+        <div class="pair">
+          <figure><img src="assets/model/swan3.webp" alt="Paper swan" width="360" height="360" loading="lazy"><figcaption>Your fold</figcaption></figure>
+          <figure><img src="assets/pop/swan3.webp" alt="Squish as a swan" width="360" height="360" loading="lazy"><figcaption>POP! Squish</figcaption></figure>
+        </div>
         <h3>Swan</h3>
+        <div class="acts">
         <a class="watch" href="assets/video/swan3.mp4" data-id="swan3" data-name="Swan"><span class="tri" aria-hidden="true"></span>Watch video</a>
         <a class="btn-sq" href="assets/squares/swan3-square.pdf" download>Print square <small>PDF</small></a>
+        </div>
       </article>
     </div>
   </section>
