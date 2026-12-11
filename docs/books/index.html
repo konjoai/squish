@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Learning with Squish: Picture Books for Ages 1 to 4</title>
-<meta name="description" content="Learning with Squish is a 17-book series by Konjo Publishing for kids ages 1-4. Meet Squish and Lilyan, get free printable coloring pages, and shop the series." />
+<meta name="description" content="Learning with Squish is a read-aloud picture book series by Konjo Publishing for kids ages 1 to 4. Meet Squish and Lilyan, get free printable coloring pages, and shop the series." />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="canonical" href="https://squish.run/books/" />
 <meta name="theme-color" content="#7B3FBF" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Learning with Squish" />
 <meta property="og:title" content="Learning with Squish: Picture Books for Ages 1 to 4" />
-<meta property="og:description" content="Learning with Squish is a 17-book series by Konjo Publishing for kids ages 1-4. Meet Squish and Lilyan, get free printable coloring pages, and shop the series." />
+<meta property="og:description" content="Learning with Squish is a read-aloud picture book series by Konjo Publishing for kids ages 1 to 4. Meet Squish and Lilyan, get free printable coloring pages, and shop the series." />
 <meta property="og:url" content="https://squish.run/books/" />
 <meta property="og:image" content="https://squish.run/books/assets/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -24,7 +24,7 @@
   "@type": "BookSeries",
   "name": "Learning with Squish",
   "url": "https://squish.run/books/",
-  "description": "A 17-book picture book series for ages 1 to 4 starring Lilyan and her best friend Squish.",
+  "description": "A read-aloud picture book series for ages 1 to 4 starring Lilyan and her best friend Squish.",
   "author": { "@type": "Person", "name": "Wesley Scholl", "url": "https://squish.run/books/#about" },
   "publisher": { "@type": "Organization", "name": "Konjo Publishing" },
   "audience": { "@type": "PeopleAudience", "suggestedMinAge": 1, "suggestedMaxAge": 4 },
@@ -32,13 +32,14 @@
 }
 </script>
 <script>
-  /* Seasonal front page: show the Halloween hero above the series intro until the free Kindle promo ends
-     (Sat Oct 31, 2026 11:59 PM Pacific). After that the regular hero returns on its own. */
+  /* Seasonal front page: show the Christmas hero above the series intro through
+     Christmas Day (Fri Dec 25, 2026 11:59 PM Pacific = Dec 26 07:59 UTC).
+     After that the regular hero returns on its own. Preview any time with ?season=christmas. */
   (function () {
     try {
-      var end = Date.UTC(2026, 10, 1, 7, 0, 0);
-      var force = /[?&]season=halloween/.test(location.search);
-      if (force || Date.now() < end) document.documentElement.classList.add("is-halloween");
+      var end = Date.UTC(2026, 11, 26, 8, 0, 0);
+      var force = /[?&]season=christmas/.test(location.search);
+      if (force || Date.now() < end) document.documentElement.classList.add("is-season");
     } catch (e) {}
   })();
 </script>
@@ -191,17 +192,17 @@
   }
 
   /* ============ hero ============ */
-  /* ---------- Seasonal Halloween hero (shown only while html.is-halloween) ----------
-     Night-sky palette taken from the Trick-or-Treat cover: navy #1C1A40 -> purple #5B3F9A,
-     pumpkin orange #FF9A3C, moon cream #FFF4E0, lavender text #D9CCF5. */
-  .hero-halloween { display: none; }
-  html.is-halloween .hero-halloween { display: block; }
-  html.is-halloween #top.hero { margin-top: 0; padding-top: 90px; }
-  html.is-halloween #top.hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 140px;
+  /* ---------- Seasonal hero (shown only while html.is-season) ----------
+     Christmas: evergreen night #0E2F25 -> #2F5C4B fading into the lavender hero,
+     star gold #FFD34D, cream #FFF4E0, soft mint text #E3F1E8. */
+  .hero-seasonal { display: none; }
+  html.is-season .hero-seasonal { display: block; }
+  html.is-season #top.hero { margin-top: 0; padding-top: 90px; }
+  html.is-season #top.hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 140px;
     background: linear-gradient(180deg,#E4D4FF 0%,rgba(228,212,255,0) 100%); pointer-events: none; }
-  .hero-halloween {
+  .hero-seasonal {
     position: relative; overflow: hidden; margin-top: -120px; padding: 184px 0 110px;
-    background: linear-gradient(180deg,#1C1A40 0%,#2A2560 38%,#4A3488 72%,#7A5CB8 90%,#E4D4FF 100%);
+    background: linear-gradient(180deg,#0E2F25 0%,#154535 38%,#2F5C4B 66%,#8E86B8 88%,#E4D4FF 100%);
     color: #FFF4E0;
   }
   .hh-moon { position: absolute; top: 100px; right: 7%; width: 120px; height: 120px; border-radius: 50%;
@@ -213,41 +214,54 @@
   .hh-grid { position: relative; max-width: 1160px; margin: 0 auto; padding: 0 28px;
     display: grid; grid-template-columns: repeat(auto-fit,minmax(340px,1fr)); align-items: center; gap: 48px; }
   .hh-badge { display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px;
-    letter-spacing: .12em; text-transform: uppercase; color: #2B1A4A; background: #FF9A3C; padding: 8px 18px; border-radius: 999px; }
+    letter-spacing: .12em; text-transform: uppercase; color: #2B1A4A; background: #FFD34D; padding: 8px 18px; border-radius: 999px; }
   .hh-title { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(42px,5.6vw,78px);
     line-height: .98; letter-spacing: -.02em; color: #FFF4E0; margin: 20px 0 0; text-wrap: balance;
     text-shadow: 0 4px 24px rgba(0,0,0,.25); }
-  .hh-title span { color: #FF9A3C; }
-  .hh-sub { margin: 20px 0 0; max-width: 44ch; font-size: clamp(17px,1.5vw,21px); line-height: 1.45; font-weight: 600; color: #D9CCF5; }
+  .hh-title span { color: #FFD34D; }
+  .hh-sub { margin: 20px 0 0; max-width: 44ch; font-size: clamp(17px,1.5vw,21px); line-height: 1.45; font-weight: 600; color: #E3F1E8; }
   .hh-free { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font-family: 'Baloo 2', sans-serif;
     font-weight: 800; font-size: 18px; color: #2B1A4A; background: #FFF4E0; padding: 10px 22px; border-radius: 999px; }
   .hh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
-  .btn-halloween { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; text-decoration: none;
-    color: #2B1A4A; background: #FF9A3C; padding: 18px 34px; border-radius: 999px; display: inline-block;
-    box-shadow: 0 7px 0 #C96A1C, 0 12px 28px rgba(255,154,60,.35); transition: transform .18s ease; }
-  .btn-halloween:hover { transform: translateY(-3px); }
-  .btn-halloween-ghost { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; text-decoration: none;
+  .btn-season { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; text-decoration: none;
+    color: #2B1A4A; background: #FFD34D; padding: 18px 34px; border-radius: 999px; display: inline-block;
+    box-shadow: 0 7px 0 #C9A12E, 0 12px 28px rgba(255,211,77,.35); transition: transform .18s ease; }
+  .btn-season:hover { transform: translateY(-3px); }
+  .btn-season-ghost { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; text-decoration: none;
     color: #FFF4E0; padding: 18px 32px; border-radius: 999px; display: inline-block;
     box-shadow: inset 0 0 0 3px rgba(255,244,224,.55); transition: transform .18s ease, background-color .18s ease; }
-  .btn-halloween-ghost:hover { transform: translateY(-3px); background-color: rgba(255,244,224,.12); }
-  .hh-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; font-size: 14px; font-weight: 700; color: #CFC2EE; }
+  .btn-season-ghost:hover { transform: translateY(-3px); background-color: rgba(255,244,224,.12); }
+  .hh-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; font-size: 14px; font-weight: 700; color: #D6E8DD; }
   .hh-meta a { color: #FFF4E0; }
   .hh-visual { position: relative; justify-self: center; width: 100%; max-width: 470px; padding: 0 40px 40px; }
   .hh-cover { border-radius: 28px; overflow: hidden; background: #FFF4E0; padding: 10px;
-    box-shadow: 0 26px 60px rgba(8,6,30,.55), 0 0 60px rgba(255,154,60,.18); transform: rotate(-1.6deg); }
+    box-shadow: 0 26px 60px rgba(8,6,30,.55), 0 0 60px rgba(255,211,77,.2); transform: rotate(-1.6deg); }
   .hh-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; border-radius: 20px; }
   .hh-lilyan { position: absolute; width: 130px; height: auto; left: -18px; bottom: -6px;
     animation: floaty2 7.5s ease-in-out infinite; filter: drop-shadow(0 14px 20px rgba(8,6,30,.5)); }
   .hh-squish { position: absolute; width: 170px; height: auto; right: -30px; bottom: -14px;
     animation: floaty 6s ease-in-out infinite; filter: drop-shadow(0 16px 24px rgba(8,6,30,.5)); }
   /* Header sits over the night sky until the page scrolls, so lighten it there. */
-  html.is-halloween .site-header:not(.is-scrolled) .brand,
-  html.is-halloween .site-header:not(.is-scrolled) .nav-toggle { color: #FFF4E0; }
+  html.is-season .site-header:not(.is-scrolled) .brand,
+  html.is-season .site-header:not(.is-scrolled) .nav-toggle { color: #FFF4E0; }
   @media (min-width: 861px) {
-    html.is-halloween .site-header:not(.is-scrolled) .nav-link { color: #E9E0FA; }
+    html.is-season .site-header:not(.is-scrolled) .nav-link { color: #EAF4EE; }
   }
   @media (max-width: 792px) { .hh-visual { order: -1; max-width: 360px; } .hh-moon { width: 70px; height: 70px; top: 90px; }
     .hh-lilyan { width: 96px; } .hh-squish { width: 124px; } }
+  /* ---------- quick Squish List sign-up under the hero ---------- */
+  .quick-join { position: relative; padding: 8px 20px 56px; background: #FFF7E8; }
+  .quick-join-inner { max-width: 940px; margin: 0 auto; display: flex; align-items: center; gap: 28px;
+    background: #fff; border-radius: 28px; padding: 26px 30px; box-shadow: 0 14px 40px rgba(75,45,111,.12); }
+  .quick-join-cover { width: 132px; height: 132px; flex: 0 0 auto; border-radius: 18px; object-fit: cover;
+    transform: rotate(-3deg); box-shadow: 0 10px 22px rgba(75,45,111,.22); }
+  .quick-join-copy { flex: 1 1 auto; text-align: left; }
+  .quick-join-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(24px,2.6vw,32px); line-height: 1.05; color: #39205C; margin: 0 0 6px; }
+  .quick-join-lead { margin: 0 0 14px; max-width: 60ch; font-size: 16px; font-weight: 600; color: #5B4470; }
+  .quick-join .quick-join-form { justify-content: flex-start; }
+  .quick-join .privacy-note { margin-top: 10px; }
+  @media (max-width: 640px) { .quick-join-inner { flex-direction: column; text-align: center; padding: 24px 20px; }
+    .quick-join-copy { text-align: center; } .quick-join .quick-join-form { justify-content: center; } .quick-join-cover { width: 110px; height: 110px; } }
   .hero {
     position: relative; overflow: hidden;
     background: linear-gradient(118deg,#FFD9D4 0%,#FFD6EA 22%,#E4D4FF 46%,#CFE3FF 68%,#CDF3E6 86%,#FDF0C8 100%);
@@ -892,8 +906,8 @@
 <main id="top-content">
 
 
-  <!-- ============ Halloween hero (seasonal; hidden after the free promo ends) ============ -->
-  <section class="hero-halloween" aria-label="Free Halloween book">
+  <!-- ============ Seasonal hero: Christmas (hidden after Dec 25 by the head script) ============ -->
+  <section class="hero-seasonal" aria-label="Sing along with the 12 Days of Christmas">
     <div class="hh-moon" aria-hidden="true"></div>
     <span class="hh-star" style="top:150px;left:8%" aria-hidden="true"></span>
     <span class="hh-star" style="top:220px;left:44%;animation-delay:1s" aria-hidden="true"></span>
@@ -902,26 +916,25 @@
     <span class="hh-star" style="top:330px;left:52%;animation-delay:1.6s" aria-hidden="true"></span>
     <span class="hh-star" style="top:260px;right:14%;animation-delay:2.4s" aria-hidden="true"></span>
     <span class="hh-star" style="top:420px;left:3%;animation-delay:.9s" aria-hidden="true"></span>
-    <span class="hh-leaf" style="top:130px;left:46%;animation-delay:1s" aria-hidden="true">🍂</span>
-    <span class="hh-leaf" style="top:300px;right:3%;animation-delay:2s" aria-hidden="true">🍁</span>
+    <span class="hh-leaf" style="top:130px;left:46%;animation-delay:1s" aria-hidden="true">❄️</span>
+    <span class="hh-leaf" style="top:300px;right:3%;animation-delay:2s" aria-hidden="true">❄️</span>
     <div class="hh-grid">
       <div>
-        <span class="hh-badge">New for Halloween &middot; Ages 1&ndash;4</span>
-        <h2 class="hh-title">Knock, knock!<br><span>Who&rsquo;s there?</span></h2>
-        <p class="hh-sub">A not-so-spooky counting book for little trick-or-treaters. Knock on doors with Lilyan and Squish, say &ldquo;Trick or treat!&rdquo; and count your Halloween friends from one to ten.</p>
-        <div class="hh-free">🎃 FREE Kindle ebook through Halloween night</div>
+        <span class="hh-badge">Sing along for Christmas &middot; Ages 1&ndash;4</span>
+        <h2 class="hh-title">On the first day<br><span>of Christmas&hellip;</span></h2>
+        <p class="hh-sub">A counting book you can sing. Count from one star on the tree to twelve bells a-ringing, and let your little one sing the &ldquo;ME!&rdquo; part.</p>
         <div class="hh-actions">
-          <a href="https://www.amazon.com/dp/B0HN6KVQ1K" target="_blank" rel="noopener" class="btn-halloween">Get the free ebook</a>
-          <a href="https://www.amazon.com/dp/B0HNFQP9B6" target="_blank" rel="noopener" class="btn-halloween-ghost">Paperback $9.99</a>
+          <a href="https://www.amazon.com/dp/B0HPBBKBZ9" target="_blank" rel="noopener" class="btn-season">Get the paperback $9.99</a>
+          <a href="https://www.amazon.com/dp/B0HP8RYLTS" target="_blank" rel="noopener" class="btn-season-ghost">Ebook $2.99</a>
         </div>
-        <div class="hh-meta"><span>Gentle enough for little ones who feel a little scared</span><a href="#press" style="color:inherit">As seen on ABC7</a><a href="#top" style="color:inherit">Book 11 of the Learning with Squish series &darr;</a></div>
+        <div class="hh-meta"><a href="#press" style="color:inherit">As seen on ABC7</a><a href="#holidays" style="color:inherit">More holiday books &darr;</a></div>
       </div>
       <div class="hh-visual">
         <div class="hh-cover">
-          <img fetchpriority="high" src="assets/covers/halloween.jpg" alt="Learning to Trick-or-Treat with Squish: Lilyan in a witch hat waves next to Squish dressed as a purple pumpkin" width="900" height="900">
+          <picture><source type="image/webp" srcset="assets/covers/christmas.webp"><img src="assets/covers/christmas.jpg" alt="Learning the 12 Days of Christmas with Squish: Lilyan and Squish by a Christmas tree" width="900" height="900" loading="lazy" decoding="async"></picture>
         </div>
-        <img src="assets/lilyan-halloween.png" alt="" class="hh-lilyan" width="374" height="560">
-        <img src="assets/squish-halloween.png" alt="" class="hh-squish" width="633" height="520">
+        <img src="assets/lilyan-christmas.png" alt="" class="hh-lilyan" width="374" height="560" loading="lazy" decoding="async">
+        <img src="assets/squish-christmas.png" alt="" class="hh-squish" width="633" height="520" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -933,12 +946,12 @@
 
     <div class="hero-grid">
       <div>
-        <span class="hero-badge">Ages 1–4 · 17 books</span>
-        <h1 class="hero-title">Seventeen little books.<br>Two best<br>friends.</h1>
-        <p class="hero-subhead">Habits, counting, colors, shapes, opposites, letters, weather and holidays, turned into the part of the day your toddler actually asks for.</p>
+        <span class="hero-badge">Ages 1–4 · Read-aloud picture books</span>
+        <h1 class="hero-title">Little books.<br>Two best<br>friends.</h1>
+        <p class="hero-subhead">Short read-aloud books that help toddlers ages 1 to 4 with one everyday thing at a time: habits, counting, colors, shapes, letters, weather and holidays. Made by a Marine-veteran dad and his daughter.</p>
         <div class="hero-actions">
           <a href="#books" class="btn-primary-lg">Get the books</a>
-          <a href="#printables" class="btn-secondary-lg">Free printables</a>
+          <a href="#reading-order" class="btn-secondary-lg">New here? Start here</a>
         </div>
         <div class="hero-meta">
           <span>From $2.99</span><span class="hero-meta-dot">·</span><span>Read-aloud tested</span><span class="hero-meta-dot">·</span><span>A Note for Grown-Ups in every book</span>
@@ -967,6 +980,26 @@
         <div class="marquee-group" aria-hidden="true">
           <span>“Why do we brush our teeth?”</span><span class="dot-pink">●</span><span>“Let’s Count Again!”</span><span class="dot-cyan">●</span><span>“Circle. Triangle. Star. POP!”</span><span class="dot-yellow">●</span><span>“What shape will Squish be next?”</span><span class="dot-purple">●</span><span>“I want Squish book.”</span><span class="dot-pink">●</span><span>“Knock, knock! Who could it be?”</span><span class="dot-cyan">●</span><span>“What’s the weather like today?”</span><span class="dot-yellow">●</span><span>“Squi-ish gave to me!”</span><span class="dot-purple">●</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ quick Squish List sign-up (one field) ============ -->
+  <section class="quick-join" aria-labelledby="quick-join-heading">
+    <div class="quick-join-inner">
+      <img src="assets/squish-list-story-cover.jpg" alt="Cover of the free story How Squish Met Lilyan" class="quick-join-cover" width="400" height="400" loading="lazy" decoding="async">
+      <div class="quick-join-copy">
+        <h2 class="quick-join-heading" id="quick-join-heading">A free Squish story for your little one</h2>
+        <p class="quick-join-lead">Join the Squish List and get <em>How Squish Met Lilyan</em>, a 10-page read-aloud PDF. About one email a month, for grown-ups.</p>
+        <form class="email-form quick-join-form" id="quick-join-form" novalidate>
+          <label class="email-form-label" for="quick-join-email">Email address</label>
+          <input type="email" id="quick-join-email" name="email" required placeholder="you@example.com" autocomplete="email" maxlength="200" aria-describedby="quick-join-error" class="email-input">
+          <input type="text" id="quick-join-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button type="submit" class="submit-btn" id="quick-join-button">Send me the free story</button>
+        </form>
+        <p class="form-error" id="quick-join-error" role="alert" hidden></p>
+        <p class="form-success" id="quick-join-success" role="status" hidden></p>
+        <p class="privacy-note">No spam, ever. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
       </div>
     </div>
   </section>
@@ -1065,7 +1098,7 @@
       <div data-reveal class="books-head">
         <div>
           <span class="eyebrow eyebrow--violet">The series</span>
-          <h2 class="books-heading">Seventeen books, two best friends</h2>
+          <h2 class="books-heading">The whole Squish shelf</h2>
         </div>
         <p class="books-lead">Every book stands on its own. Tap a format to buy it on Amazon: ebook, paperback, or hardback for the two Collections. Prices are Amazon list prices; Amazon sometimes discounts them.</p>
       </div>
@@ -1325,7 +1358,7 @@
           <div class="book-meta">
             <span class="book-meta-label">Teaches</span><span>Counting 1 to 12, singing</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>40 pages</span>
+            <span class="book-meta-label">Length</span><span>36 pages</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $2.99</span>
@@ -1862,8 +1895,8 @@
         </div>
         <div class="about-stats" id="stats-grid">
           <div class="stat-card">
-            <span class="stat-number" data-count="17">17</span>
-            <span class="stat-label">Books in the series</span>
+            <span class="stat-number" data-count="12">12</span>
+            <span class="stat-label">Days of Christmas to sing</span>
           </div>
           <div class="stat-card">
             <span class="stat-number" data-count="20">20</span>
@@ -1982,6 +2015,7 @@
     <a href="#press">In the News</a>
     <a href="press/">Press kit</a>
     <a href="https://www.instagram.com/learningwithsquish/" rel="noopener">Instagram</a>
+    <a href="https://www.pinterest.com/learningwithsquish/" rel="noopener">Pinterest</a>
     <a href="privacy/">Privacy</a>
     <button type="button" id="contact-open">Contact</button>
   </div>
@@ -2014,6 +2048,7 @@
 
     <p class="form-error" id="contact-error" role="alert" hidden></p>
     <p class="form-success" id="contact-success" role="status" hidden></p>
+    <p class="privacy-note">I only use your email to reply. <a href="privacy/">Privacy policy</a></p>
   </div>
 </div>
 
@@ -2162,6 +2197,49 @@
       );
       statsObserver.observe(statsGrid);
     }
+
+    // ---------------------------------------------------------------
+    // Quick Squish List sign-up under the hero. Same Apps Script endpoint and
+    // payload as subscribe/ (src "home-top"), email only. Errors are shown,
+    // never swallowed.
+    // ---------------------------------------------------------------
+    (function () {
+      var qForm = document.getElementById("quick-join-form");
+      if (!qForm) return;
+      var ENDPOINT = "https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec";
+      var qEmail = document.getElementById("quick-join-email");
+      var qWebsite = document.getElementById("quick-join-website");
+      var qButton = document.getElementById("quick-join-button");
+      var qError = document.getElementById("quick-join-error");
+      var qSuccess = document.getElementById("quick-join-success");
+      var qSrc = new URLSearchParams(window.location.search).get("src") || "home-top";
+      qForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        qError.hidden = true;
+        var email = qEmail.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          qError.textContent = "Please enter a valid email address.";
+          qError.hidden = false; qEmail.focus(); return;
+        }
+        qButton.disabled = true; qButton.textContent = "Joining...";
+        fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ firstName: "", email: email, src: qSrc, page: window.location.href, consent: true, website: qWebsite.value }) })
+          .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
+          .then(function (d) {
+            if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); }
+            qForm.hidden = true;
+            qSuccess.innerHTML = "You're on the Squish List! " +
+              '<a class="printable-link" href="downloads/how-squish-met-lilyan.pdf" download>Download the free story (PDF)</a>';
+            qSuccess.hidden = false;
+          })
+          .catch(function (err) {
+            console.error("[squish.run/books] quick sign-up failed:", err);
+            qError.textContent = "Something went wrong. Please try again in a moment.";
+            qError.hidden = false;
+          })
+          .finally(function () { qButton.disabled = false; qButton.textContent = "Send me the free story"; });
+      });
+    })();
 
     // ---------------------------------------------------------------
     // Printables signup: posts straight to FormSubmit.co (this site is
