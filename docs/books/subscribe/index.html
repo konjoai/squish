@@ -176,6 +176,7 @@
       button.textContent = "Joining...";
       send({ firstName: nameInput.value.trim(), email: email, src: src, page: window.location.href, consent: true, website: websiteInput.value })
         .then(function () {
+          try { localStorage.setItem("squishList.joined", String(Date.now())); } catch (e) { console.warn("[subscribe] could not save joined flag:", e); }
           form.hidden = true;
           var name = nameInput.value.trim();
           successEl.innerHTML = "You're on the Squish List" + (name ? ", " + name.replace(/[<>&"]/g, "") : "") + "!" +

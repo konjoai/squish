@@ -655,6 +655,7 @@
   .printables-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(32px,4vw,48px); line-height: 1.02; color: #39205C; margin: 0 0 12px; }
   .printables-lead { margin: 0 auto 26px; max-width: 44ch; font-size: 18px; font-weight: 600; color: #5B4470; }
   .email-form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .email-form[hidden] { display: none; }
   .email-form-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .email-input {
     flex: 1 1 260px; max-width: 340px; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 600;
@@ -670,6 +671,43 @@
   .submit-btn:disabled { opacity: .7; cursor: default; }
   .form-success { margin: 18px 0 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; color: #2A7A5E; }
   .printable-link { display: inline-block; margin-top: 8px; color: #2A7A5E; text-decoration: underline; }
+
+  /* ---- Squish List prompt: desktop dialog + phone banner (never shown to people who joined) ---- */
+  .sl-dialog { width: min(560px, calc(100vw - 40px)); border: none; padding: 0; border-radius: 26px;
+    background: #FFF7E8; color: #3B2352; box-shadow: 0 24px 60px rgba(40,20,70,.35); }
+  .sl-dialog::backdrop { background: rgba(35,18,60,.55); }
+  .sl-dialog[open] { animation: sl-pop .28s ease-out; }
+  @keyframes sl-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  .sl-dialog-inner { position: relative; display: flex; gap: 22px; align-items: flex-start; padding: 30px 30px 24px; }
+  .sl-dialog-cover { width: 124px; height: 124px; flex: 0 0 auto; border-radius: 18px; object-fit: cover;
+    box-shadow: 0 8px 20px rgba(57,32,92,.22); transform: rotate(-3deg); }
+  .sl-dialog-copy { flex: 1 1 auto; min-width: 0; }
+  .sl-dialog-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.05; color: #39205C; margin: 0 0 8px; padding-right: 28px; }
+  .sl-dialog-lead { margin: 0 0 16px; font-size: 16px; font-weight: 600; color: #5B4470; }
+  .sl-dialog .email-form { justify-content: flex-start; }
+  .sl-dialog .email-input { flex: 1 1 100%; max-width: none; }
+  .sl-dialog .submit-btn { flex: 1 1 auto; }
+  .sl-dialog .privacy-note { margin-top: 12px; }
+  .sl-close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: none; border-radius: 50%;
+    background: transparent; color: #5B4470; font-size: 28px; line-height: 1; cursor: pointer; }
+  .sl-close:hover { background: rgba(91,68,112,.1); }
+  .sl-close:focus-visible, .sl-later:focus-visible, .sl-banner-btn:focus-visible { outline: 3px solid #5A2794; outline-offset: 2px; }
+  .sl-later { display: inline-block; margin-top: 10px; min-height: 44px; padding: 0 6px; border: none; background: none;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; color: #5B4470; text-decoration: underline; cursor: pointer; }
+  .sl-banner { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60; display: flex; align-items: center; gap: 10px;
+    padding: 10px 6px 10px 10px; border-radius: 18px; background: #39205C; color: #FFF7E8;
+    box-shadow: 0 10px 30px rgba(20,10,40,.35); animation: sl-up .3s ease-out; }
+  .sl-banner[hidden] { display: none; }
+  @keyframes sl-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .sl-banner-cover { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 10px; object-fit: cover; }
+  .sl-banner-text { flex: 1 1 auto; margin: 0; font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .sl-banner-btn { flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 12px; border: none; background: #FFD34D;
+    color: #3B1F5C; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .sl-banner .sl-close { position: static; flex: 0 0 auto; color: #FFF7E8; }
+  .sl-banner .sl-close:hover { background: rgba(255,255,255,.12); }
+  .sl-banner .sl-close:focus-visible { outline-color: #FFD34D; }
+  @media (max-width: 520px) { .sl-dialog-inner { flex-direction: column; align-items: center; text-align: center; }
+    .sl-dialog-heading { padding-right: 0; } .sl-dialog .email-form { justify-content: center; } }
   .form-error { margin: 14px 0 0; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; color: #B3261E; }
   .privacy-note { margin: 16px 0 0; font-size: 13px; font-weight: 600; color: #6B5580; }
   .printables-optin { display: flex; gap: 10px; align-items: flex-start; text-align: left; margin: 12px auto 4px; max-width: 420px; font-size: 14px; font-weight: 600; color: #5B4470; cursor: pointer; }
@@ -2028,6 +2066,35 @@
 
 </main>
 
+<!-- ============ Squish List prompt (desktop dialog, phone banner). Hidden by default; the script
+     at the bottom decides whether to show it and never shows it to people who joined. ============ -->
+<dialog class="sl-dialog" id="sl-dialog" aria-labelledby="sl-dialog-heading">
+  <div class="sl-dialog-inner">
+    <button type="button" class="sl-close" data-sl-dismiss aria-label="Close">&times;</button>
+    <img src="assets/squish-list-story-cover.jpg" alt="Cover of the free story How Squish Met Lilyan" class="sl-dialog-cover" width="400" height="400" loading="lazy" decoding="async">
+    <div class="sl-dialog-copy">
+      <h2 class="sl-dialog-heading" id="sl-dialog-heading">Want a free Squish story?</h2>
+      <p class="sl-dialog-lead">Join the Squish List and get <em>How Squish Met Lilyan</em>, a 10-page read-aloud PDF. About one email a month, for grown-ups.</p>
+      <form class="email-form" id="sl-form" novalidate>
+        <label class="email-form-label" for="sl-email">Email address</label>
+        <input type="email" id="sl-email" name="email" autofocus required placeholder="you@example.com" autocomplete="email" maxlength="200" aria-describedby="sl-error" class="email-input">
+        <input type="text" id="sl-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button type="submit" class="submit-btn" id="sl-button">Send me the free story</button>
+      </form>
+      <p class="form-error" id="sl-error" role="alert" hidden></p>
+      <p class="form-success" id="sl-success" role="status" hidden></p>
+      <p class="privacy-note">No spam, ever. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
+      <button type="button" class="sl-later" data-sl-dismiss id="sl-later">No thanks</button>
+    </div>
+  </div>
+</dialog>
+<aside class="sl-banner" id="sl-banner" aria-label="Free Squish story offer" hidden>
+  <img src="assets/squish-list-story-cover.jpg" alt="" class="sl-banner-cover" width="400" height="400" loading="lazy" decoding="async">
+  <p class="sl-banner-text">Free Squish story for your little one</p>
+  <button type="button" class="sl-banner-btn" id="sl-banner-btn">Get it free</button>
+  <button type="button" class="sl-close" data-sl-dismiss aria-label="Close">&times;</button>
+</aside>
+
 <!-- ============ final CTA + footer ============ -->
 <footer class="site-footer">
   <img src="assets/squish-mascot-hello.png" alt="" class="footer-mascot" width="500" height="500" loading="lazy" decoding="async">
@@ -2228,6 +2295,135 @@
       statsObserver.observe(statsGrid);
     }
 
+
+    // ---------------------------------------------------------------
+    // Squish List prompt. Remembers people who joined (on this page, the
+    // subscribe page or the printables form) in localStorage and never asks
+    // them again. Visitors who arrive from a Squish List email link
+    // (?src=squishlist... or utm_medium=email) count as joined.
+    // Desktop: a dialog after a delay. Phones: a small bottom banner, because
+    // Google treats promotional overlays that cover mobile content as intrusive.
+    // A closed prompt stays away for 30 days. Shown at most once per visit.
+    // Preview anytime with ?slprompt=1 (ignores the stored flags, no delay).
+    // ---------------------------------------------------------------
+    var SL = window.SquishList = (function () {
+      var JOINED = "squishList.joined", DISMISSED = "squishList.promptDismissedAt", SESSION = "squishList.promptShown";
+      function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
+      function set(store, k, v) { try { window[store].setItem(k, v); } catch (e) { console.warn("[squish.run/books] could not save " + k + ":", e); } }
+      return {
+        markJoined: function () { set("localStorage", JOINED, String(Date.now())); var b = document.getElementById("sl-banner"); if (b) { b.hidden = true; } },
+        joined: function () { return !!get("localStorage", JOINED); },
+        dismiss: function () { set("localStorage", DISMISSED, String(Date.now())); },
+        dismissedRecently: function () { var t = Number(get("localStorage", DISMISSED)); return t > 0 && Date.now() - t < 30 * 24 * 60 * 60 * 1000; },
+        shownThisVisit: function () { return get("sessionStorage", SESSION) === "1"; },
+        markShown: function () { set("sessionStorage", SESSION, "1"); }
+      };
+    })();
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var srcParam = (params.get("src") || "").toLowerCase();
+      if (/^(squishlist|squish-list|newsletter|welcome)/.test(srcParam) || (params.get("utm_medium") || "").toLowerCase() === "email") { SL.markJoined(); }
+      var preview = params.get("slprompt") === "1";
+      if (!preview && (SL.joined() || SL.dismissedRecently() || SL.shownThisVisit())) { return; }
+
+      var DELAY_MS = preview ? 300 : 30000;   // time on page before asking
+      var MIN_SCROLL = preview ? 0 : 0.25;    // share of the page scrolled, so we only ask readers who are engaged
+      var dialog = document.getElementById("sl-dialog");
+      var banner = document.getElementById("sl-banner");
+      if (!dialog || !banner) { return; }
+      var isPhone = window.matchMedia("(max-width: 767px)").matches;
+      var start = Date.now(), maxScroll = 0, shown = false;
+
+      function scrolledShare() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        return h > 0 ? window.scrollY / h : 1;
+      }
+      window.addEventListener("scroll", function () { maxScroll = Math.max(maxScroll, scrolledShare()); }, { passive: true });
+
+      // Don't ask while a sign-up form is already on screen or someone is typing.
+      function formOnScreen() {
+        var ids = ["quick-join-form", "subscribe-form", "contact-form"];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (!el) { continue; }
+          var r = el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight) { return true; }
+        }
+        var a = document.activeElement;
+        return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+      }
+
+      function show() {
+        shown = true; SL.markShown();
+        if (isPhone || typeof dialog.showModal !== "function") { banner.hidden = false; }
+        else { dialog.showModal(); }
+      }
+      var timer = setInterval(function () {
+        if (shown) { clearInterval(timer); return; }
+        if (SL.joined()) { clearInterval(timer); return; }
+        if (Date.now() - start < DELAY_MS || maxScroll < MIN_SCROLL || document.hidden) { return; }
+        if (!preview && formOnScreen()) { return; }
+        clearInterval(timer); show();
+      }, 1000);
+
+      function dismiss() {
+        SL.dismiss();
+        if (dialog.open) { dialog.close(); }
+        banner.hidden = true;
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sl-dismiss]"), function (b) {
+        b.addEventListener("click", function () { if (SL.joined()) { if (dialog.open) { dialog.close(); } banner.hidden = true; } else { dismiss(); } });
+      });
+      dialog.addEventListener("cancel", function () { if (!SL.joined()) { SL.dismiss(); } });  // Esc key
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) { dismiss(); } });  // click on the backdrop
+
+      // Phone banner: take people to the sign-up form already on the page.
+      document.getElementById("sl-banner-btn").addEventListener("click", function () {
+        banner.hidden = true;
+        var target = document.getElementById("quick-join-email") || document.getElementById("email-input");
+        if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { target.focus({ preventScroll: true }); }, 450); }
+      });
+
+      // Desktop dialog form: same Apps Script endpoint and payload as the quick sign-up.
+      var form = document.getElementById("sl-form");
+      var email = document.getElementById("sl-email");
+      var website = document.getElementById("sl-website");
+      var button = document.getElementById("sl-button");
+      var error = document.getElementById("sl-error");
+      var success = document.getElementById("sl-success");
+      var later = document.getElementById("sl-later");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        error.hidden = true;
+        var value = email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          error.textContent = "Please enter a valid email address.";
+          error.hidden = false; email.focus(); return;
+        }
+        button.disabled = true; button.textContent = "Joining...";
+        fetch("https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec", {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ firstName: "", email: value, src: "books-prompt" + (srcParam ? "|" + srcParam : ""), page: window.location.href, consent: true, website: website.value }) })
+          .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
+          .then(function (d) {
+            if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); }
+            SL.markJoined();
+            form.hidden = true;
+            later.textContent = "Close";
+            success.innerHTML = "You're on the Squish List! " +
+              '<a class="printable-link" href="downloads/how-squish-met-lilyan.pdf" download>Download the free story (PDF)</a>' +
+              '<br><a href="https://www.amazon.com/Wesley-Scholl/e/B0FP9FJWYK" target="_blank" rel="noopener">Follow Wes on Amazon</a> to get an email when a new Squish book comes out.';
+            success.hidden = false;
+          })
+          .catch(function (err) {
+            console.error("[squish.run/books] prompt sign-up failed:", err);
+            error.textContent = "Something went wrong. Please try again in a moment.";
+            error.hidden = false;
+          })
+          .finally(function () { button.disabled = false; button.textContent = "Send me the free story"; });
+      });
+    })();
+
     // ---------------------------------------------------------------
     // Quick Squish List sign-up under the hero. Same Apps Script endpoint and
     // payload as subscribe/ (src "home-top"), email only. Errors are shown,
@@ -2257,6 +2453,7 @@
           .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
           .then(function (d) {
             if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); }
+            SL.markJoined();
             qForm.hidden = true;
             qSuccess.innerHTML = "You're on the Squish List! " +
               '<a class="printable-link" href="downloads/how-squish-met-lilyan.pdf" download>Download the free story (PDF)</a>' +
@@ -2360,6 +2557,7 @@
         website: honeypotInput ? honeypotInput.value : ""
       })
         .then(function () {
+          if (optInInput && optInInput.checked) { SL.markJoined(); }
           showSuccess();
         })
         .catch(function (err) {
