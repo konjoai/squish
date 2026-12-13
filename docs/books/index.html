@@ -2043,6 +2043,7 @@
     <a href="#about">About</a>
     <a href="#press">In the News</a>
     <a href="press/">Press kit</a>
+    <a href="https://www.amazon.com/Wesley-Scholl/e/B0FP9FJWYK" target="_blank" rel="noopener">Follow on Amazon</a>
     <a href="https://www.instagram.com/learningwithsquish/" rel="noopener">Instagram</a>
     <a href="https://www.pinterest.com/learningwithsquish/" rel="noopener">Pinterest</a>
     <a href="privacy/">Privacy</a>
@@ -2258,7 +2259,8 @@
             if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); }
             qForm.hidden = true;
             qSuccess.innerHTML = "You're on the Squish List! " +
-              '<a class="printable-link" href="downloads/how-squish-met-lilyan.pdf" download>Download the free story (PDF)</a>';
+              '<a class="printable-link" href="downloads/how-squish-met-lilyan.pdf" download>Download the free story (PDF)</a>' +
+              '<br><a href="https://www.amazon.com/Wesley-Scholl/e/B0FP9FJWYK" target="_blank" rel="noopener">Follow Wes on Amazon</a> to get an email when a new Squish book comes out.';
             qSuccess.hidden = false;
           })
           .catch(function (err) {
