@@ -110,6 +110,7 @@
 
 <footer>© <span id="year"></span> Konjo Publishing · <a href="../">squish.run/books</a></footer>
 
+<script src="../assets/squish-guard.js"></script>
 <script>
   (function () {
     // Google Apps Script web app URL (ends in /exec). See ../tools/subscribe-apps-script.gs.
@@ -151,6 +152,11 @@
     function showError(msg) { errorEl.textContent = msg; errorEl.hidden = false; }
 
     function send(payload) {
+      var guard = window.SquishGuard ? window.SquishGuard.token(form) : Promise.resolve("");
+      return guard.then(function (token) { payload.cfToken = token; return post(payload); });
+    }
+
+    function post(payload) {
       // text/plain avoids a CORS preflight, which Apps Script cannot answer.
       return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
