@@ -1,41 +1,66 @@
 /**
  * Squish Subscribers web hook (Google Apps Script).
  *
- * Receives sign-ups from squish.run/books (the Join the Squish List page and
- * the free printables form), keeps the "Squish Subscribers" Google Sheet up to
- * date, sends each new person a welcome email with the free coloring pages
- * (and, for Squish List subscribers, the free story How Squish Met Lilyan),
- * gives every email a working unsubscribe link, and emails Wes on every sign-up.
+ * Receives sign-ups from squish.run/books (the Join the Squish List page, the
+ * chart pages and the free printables form), keeps the "Squish Subscribers"
+ * Google Sheet up to date, sends each new person a welcome email with the free
+ * coloring pages (and, for Squish List subscribers, the free story How Squish
+ * Met Lilyan), gives every email a working unsubscribe link, and emails Wes on
+ * new sign-ups.
  *
- * Setup (once):
+ * Security (hardened Dec 19, 2026 after probe sign-ups on Dec 18):
+ *   - Every value is cleaned before it reaches the sheet, and any text that
+ *     could start a formula (= + - @, tab, CR, or their full-width forms) is
+ *     written with a leading apostrophe, so it is always stored as plain text.
+ *     This blocks =IMPORTXML / =IMPORTDATA / =IMAGE data-theft formulas.
+ *   - Strict email check: one plain address only. No commas, quotes, spaces,
+ *     angle brackets or line breaks, so no extra recipients can ride along.
+ *   - First name: letters, spaces, hyphens and apostrophes only, 40 characters.
+ *     It never goes into an email subject.
+ *   - Source must be a short tag; Page must be a squish.run/books address.
+ *   - Requests carrying formulas, mail-header text (To:, Bcc:), links or markup
+ *     are dropped silently (the caller still sees ok, so a scanner learns
+ *     nothing) and counted. LIMITS.suspiciousPerHour of them in an hour pause
+ *     all outgoing email for six hours and send Wes one alert.
+ *   - Throwaway inbox and reserved test domains (mailinator.com, example.com,
+ *     webhook.site, ...) are dropped silently.
+ *   - Rate limits: welcome emails per hour and per day, sign-ups per hour,
+ *     alert emails to Wes per day, and the same address is ignored for six
+ *     hours after it signs up. Welcome emails also stop while fewer than
+ *     LIMITS.quotaReserve Apps Script email sends are left for the day.
+ *   - An unsubscribed address can't be resubscribed through the web form.
+ *   - Unsubscribe links are HMAC-signed and compared in constant time.
+ *   - Kill switch: Project Settings > Script properties > PAUSED = true stops
+ *     all sign-up processing at once, with no redeploy.
+ *
+ * Setup (once, and again after every change to this file):
  *   1. Open the "Squish Subscribers" sheet > Extensions > Apps Script.
  *   2. Replace the editor contents with this file and click Save.
- *   3. Fill in POSTAL_ADDRESS below (a PO box or mailbox address is fine).
- *      US law (CAN-SPAM) requires a postal address in marketing email. Until it
- *      is filled in, the welcome email is still sent but without the address.
- *   4. Deploy > Manage deployments > Edit (pencil) > Version: New version > Deploy.
+ *   3. Deploy > Manage deployments > Edit (pencil) > Version: New version > Deploy.
  *      Keep "Execute as: Me" and "Who has access: Anyone". The /exec URL stays
  *      the same, so the website does not need to change.
- *   5. Run testSetup() once from the editor and approve the permissions prompt.
+ *   4. Run testSetup() once from the editor and approve the permissions prompt.
+ *   5. Run findSuspiciousRows() from the editor. It only reads the sheet and
+ *      logs every row that holds a formula or probe-style text, so you can
+ *      delete those rows by hand.
  *
  * Sender.net (the email platform for the Squish List):
  *   - In Sender: Account settings > API access tokens > Create API token.
  *   - In Apps Script: Project Settings (gear) > Script properties > Add
  *     property: name SENDER_TOKEN, value = the token. Never paste the token
  *     into this file or into GitHub.
- *   - Fill in SENDER_GROUP_ID below (Subscribers > Groups > Squish List).
- *   - New Squish List subscribers are then added to that Sender group, which
- *     starts the Sender welcome automation. Leave SENDER_SENDS_WELCOME false
- *     until that automation is switched on in Sender; until then this script
- *     still sends its own welcome email so nobody misses the story.
+ *   - New Squish List subscribers are then added to the Sender group below,
+ *     which starts the Sender welcome automation. Sender adds count against the
+ *     same welcome limits, so a flood can't burn the Sender account either.
+ *
+ * Optional script properties:
+ *   PAUSED                 "true" stops all processing (answers ok, does nothing).
+ *   EXTRA_BLOCKED_DOMAINS  comma-separated domains to drop, e.g. "spam.io,bad.net".
  *
  * Sheet columns: Timestamp | First name | Email | Source | Page | Consent | Status | Welcome sent
  * Status values: Subscribed, Printables only, Unsubscribed.
- *
- * Limits: a personal Gmail account can send email to about 100 recipients a day
- * from Apps Script. The script checks the remaining quota before every welcome
- * email. Past roughly 80 to 100 subscribers, move monthly emails to a free email
- * service and keep this sheet as the backup.
+ * "Welcome sent" holds the send time, or "Held (limits)" when a limit or a
+ * pause stopped the email. Send those by hand if the person looks real.
  */
 
 var NOTIFY_EMAIL = "wesleyscholl@gmail.com";
@@ -47,57 +72,151 @@ var STORY_URL = SITE + "downloads/how-squish-met-lilyan.pdf";
 var SENDER_GROUP_ID = "egGW5G"; // Sender group ID for the Squish List
 var SENDER_SENDS_WELCOME = false; // true once the Sender welcome automation is live
 var SHEET_NAME = ""; // empty = first sheet tab
-var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+var TIME_ZONE = "America/New_York";
 var HEADERS = ["Timestamp", "First name", "Email", "Source", "Page", "Consent", "Status", "Welcome sent"];
 var COL = { email: 3, consent: 6, status: 7, welcome: 8 };
+var HELD = "Held (limits)";
+
+var LIMITS = {
+  welcomePerHour: 15,        // welcome emails (or Sender adds) per hour
+  welcomePerDay: 40,         // welcome emails (or Sender adds) per day
+  signupsPerHour: 60,        // past this, emails pause; past 4x, sign-ups are dropped
+  alertsPerDay: 20,          // emails to Wes per day (plus one "limit reached" note)
+  suspiciousPerHour: 5,      // dropped attack-looking requests before emails pause
+  pauseSeconds: 21600,       // 6 hours (the longest CacheService allows)
+  repeatSeconds: 21600,      // the same address is ignored for 6 hours after a sign-up
+  quotaReserve: 25,          // keep this many Apps Script email sends for alerts
+  maxBodyChars: 4000
+};
+
+// One plain ASCII address: no quotes, commas, spaces, angle brackets or line breaks.
+var EMAIL_PATTERN = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+var PAGE_PREFIX = "https://squish.run/books";
+
+// Throwaway inbox services, request catchers and reserved test domains.
+// Sign-ups from these are dropped silently. Add more with the
+// EXTRA_BLOCKED_DOMAINS script property.
+var BLOCKED_DOMAINS = [
+  "example.com", "example.net", "example.org", "mailinator.com", "mailinator.net",
+  "mailinator2.com", "euploading.com", "guerrillamail.com", "guerrillamail.net",
+  "guerrillamail.org", "guerrillamailblock.com", "sharklasers.com", "grr.la",
+  "10minutemail.com", "10minutemail.net", "yopmail.com", "yopmail.net", "yopmail.fr",
+  "temp-mail.org", "tempmail.com", "tempmail.net", "tempmailo.com", "temp-mail.io",
+  "trashmail.com", "trashmail.de", "getnada.com", "nada.email", "maildrop.cc",
+  "dispostable.com", "throwawaymail.com", "mailnesia.com", "mohmal.com",
+  "emailondeck.com", "fakeinbox.com", "mintemail.com", "spamgourmet.com",
+  "mailcatch.com", "mytemp.email", "tempinbox.com", "burnermail.io", "inboxkitten.com",
+  "mail.tm", "mail.gw", "moakt.com", "tmpmail.org", "tmpmail.net", "1secmail.com",
+  "1secmail.org", "1secmail.net", "emailfake.com", "fakemail.net", "webhook.site",
+  "postb.in", "pipedream.net", "requestbin.net", "burpcollaborator.net", "oast.fun",
+  "oast.me", "oast.pro", "oast.live", "oast.site", "oast.online", "interact.sh"
+];
+var BLOCKED_SUFFIXES = [".example", ".test", ".invalid", ".localhost", ".local", ".internal"];
+
+// Text with no place in a name or tag: formulas, mail headers, markup, links,
+// line breaks.
+var ATTACK_PATTERN = /[=<>{}\[\]\\`"\r\n\t\u0000]|https?:|\b(?:to|cc|bcc|from|subject|reply-to|content-type)\s*:|\b(?:import(?:xml|data|html|feed|range)|image|hyperlink|webservice)\s*\(/i;
+var FORMULA_START = /^[=+\-@\t\r\uFF1D\uFF0B\uFF0D\uFF20]/;
 
 function doPost(e) {
   try {
-    var data = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    if (getProp("PAUSED") === "true") {
+      return reply({ ok: true });
+    }
+    var body = (e && e.postData && e.postData.contents) || "";
+    if (!body || body.length > LIMITS.maxBodyChars) {
+      return reply({ ok: false, error: "bad_request" });
+    }
+    var data;
+    try {
+      data = JSON.parse(body);
+    } catch (parseErr) {
+      return reply({ ok: false, error: "bad_request" });
+    }
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return reply({ ok: false, error: "bad_request" });
+    }
 
     // Honeypot: real people never fill the hidden "website" field.
     if (data.website) {
       return reply({ ok: true });
     }
 
-    var email = String(data.email || "").trim().toLowerCase().slice(0, 200);
-    var firstName = String(data.firstName || "").trim().slice(0, 80);
-    var source = String(data.src || "(none)").trim().slice(0, 80);
-    var page = String(data.page || "").trim().slice(0, 200);
-    var consent = data.consent === true || data.consent === "true";
-    var purpose = String(data.purpose || "list").trim();
+    var rawName = asString(data.firstName);
+    var rawSource = asString(data.src);
+    var rawPage = asString(data.page);
+    var rawEmail = asString(data.email).trim();
 
-    if (!EMAIL_PATTERN.test(email)) {
+    // Attack-looking input: answer ok so a scanner learns nothing, store nothing.
+    if (ATTACK_PATTERN.test(rawName) || ATTACK_PATTERN.test(rawSource) ||
+        FORMULA_START.test(rawName.trim()) || FORMULA_START.test(rawSource.trim()) ||
+        !pageLooksSafe(rawPage) || FORMULA_START.test(rawEmail) ||
+        /[\s,;<>"()\\=]/.test(rawEmail)) {
+      noteSuspicious("attack-looking input");
+      return reply({ ok: true });
+    }
+
+    var email = rawEmail.toLowerCase();
+    if (email.length > 254 || email.indexOf("..") !== -1 || !EMAIL_PATTERN.test(email)) {
       return reply({ ok: false, error: "invalid_email" });
     }
+    if (isBlockedDomain(email)) {
+      noteSuspicious("throwaway or test domain");
+      return reply({ ok: true });
+    }
+
+    var firstName = cleanName(rawName);
+    var source = cleanSource(rawSource);
+    var page = cleanPage(rawPage);
+    var consent = data.consent === true || data.consent === "true";
+    var purpose = asString(data.purpose) === "printables" ? "printables" : "list";
+
     // The Join page requires consent. The printables form may send without it
     // (the person only asked for the coloring pages).
     if (!consent && purpose !== "printables") {
       return reply({ ok: false, error: "no_consent" });
     }
 
-    var result;
+    var cache = CacheService.getScriptCache();
+    var seenKey = "seen:" + hashKey(email);
+
     var lock = LockService.getScriptLock();
-    lock.waitLock(10000);
+    if (!lock.tryLock(10000)) {
+      return reply({ ok: false, error: "busy" });
+    }
+    var result, mayEmail;
     try {
+      // The same address within six hours: nothing new to do.
+      if (cache.get(seenKey)) {
+        return reply({ ok: true });
+      }
+      var signups = bumpHourly("signups");
+      if (signups > LIMITS.signupsPerHour * 4) {
+        return reply({ ok: true }); // flood: drop without saving
+      }
+      if (signups > LIMITS.signupsPerHour) {
+        startPause("more than " + LIMITS.signupsPerHour + " sign-ups in an hour");
+      }
+      cache.put(seenKey, "1", LIMITS.repeatSeconds);
       result = upsertRow(email, firstName, source, page, consent);
+      mayEmail = result.sendWelcome && reserveWelcomeSlot();
+      if (result.sendWelcome && !mayEmail) {
+        getSheet().getRange(result.row, COL.welcome).setValue(HELD);
+      }
     } finally {
       lock.releaseLock();
     }
 
-    var inSender = false;
-    if (result.status === "Subscribed") {
-      inSender = addToSender(email, firstName);
+    if (mayEmail) {
+      var inSender = false;
+      if (result.status === "Subscribed") {
+        inSender = addToSender(email, firstName);
+      }
+      var sent = (inSender && SENDER_SENDS_WELCOME) ? true : sendWelcome(email, firstName, result.status);
+      setWelcomeCell(result.row, email, sent ? new Date() : HELD);
     }
 
-    var senderWelcomes = inSender && SENDER_SENDS_WELCOME;
-    if (result.sendWelcome && !senderWelcomes) {
-      var sent = sendWelcome(email, firstName, result.status);
-      if (sent) {
-        getSheet().getRange(result.row, COL.welcome).setValue(new Date());
-      }
-    }
-    notifyWes(email, firstName, source, page, result);
+    notifyWes(email, firstName, source, page, result, mayEmail);
     return reply({ ok: true });
   } catch (err) {
     console.error("Squish subscribe failed: " + err);
@@ -111,7 +230,7 @@ function doPost(e) {
  * stays the master copy, so a Sender failure only logs and alerts Wes.
  */
 function addToSender(email, firstName) {
-  var token = PropertiesService.getScriptProperties().getProperty("SENDER_TOKEN");
+  var token = getProp("SENDER_TOKEN");
   if (!token || !SENDER_GROUP_ID) {
     return false; // Sender not set up yet
   }
@@ -132,11 +251,11 @@ function addToSender(email, firstName) {
     if (code >= 200 && code < 300) {
       return true;
     }
-    console.warn("Sender add failed (" + code + ") for a subscriber: " + res.getContentText().slice(0, 300));
+    console.warn("Sender add failed (" + code + ")");
   } catch (err) {
     console.warn("Sender add error: " + err);
   }
-  MailApp.sendEmail(NOTIFY_EMAIL, "Squish List: could not add a subscriber to Sender",
+  sendAlert("Squish List: could not add a subscriber to Sender",
     "Add " + email + " to the Squish List group in Sender by hand. Check the Apps Script logs for the error.");
   return false;
 }
@@ -145,24 +264,31 @@ function addToSender(email, firstName) {
 function doGet(e) {
   var params = (e && e.parameter) || {};
   if (!params.u) {
-    return reply({ ok: true, service: "squish-subscribers" });
+    return reply({ ok: true });
   }
   var email = String(params.u).trim().toLowerCase();
-  if (params.t !== tokenFor(email)) {
+  if (email.length > 254 || !EMAIL_PATTERN.test(email) || !safeEqual(params.t, tokenFor(email))) {
     return htmlPage("That unsubscribe link didn't work. Reply to any Squish email and Wes will remove you by hand.");
   }
   var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  if (!lock.tryLock(10000)) {
+    return htmlPage("We're a little busy. Please open the link again in a minute.");
+  }
+  var changed = false;
   try {
     var sheet = getSheet();
     var row = findRow(sheet, email);
-    if (row) {
+    if (row && sheet.getRange(row, COL.status).getValue() !== "Unsubscribed") {
       sheet.getRange(row, COL.status).setValue("Unsubscribed");
+      changed = true;
     }
   } finally {
     lock.releaseLock();
   }
-  MailApp.sendEmail(NOTIFY_EMAIL, "Squish List unsubscribe: " + email, "Marked Unsubscribed in the sheet.");
+  if (changed) {
+    sendAlert("Squish List unsubscribe: " + email,
+      "Marked Unsubscribed in the sheet. If they are in Sender, unsubscribe them there too.");
+  }
   return htmlPage("You're unsubscribed from the Squish List. Thanks for reading with Squish!");
 }
 
@@ -172,27 +298,30 @@ function upsertRow(email, firstName, source, page, consent) {
   var status = consent ? "Subscribed" : "Printables only";
   var row = findRow(sheet, email);
   if (!row) {
-    sheet.appendRow([new Date(), firstName, email, source, page,
+    row = sheet.getLastRow() + 1;
+    writeRow(sheet, row, [new Date(), firstName, email, source, page,
       consent ? "Yes (web form)" : "No (printables only)", status, ""]);
-    return { row: sheet.getLastRow(), isNew: true, status: status, sendWelcome: true };
+    return { row: row, isNew: true, status: status, sendWelcome: true, changed: true };
   }
   var current = String(sheet.getRange(row, COL.status).getValue() || "Subscribed");
-  // A new opt-in upgrades a printables-only or unsubscribed row; it never downgrades.
+  if (current === "Unsubscribed") {
+    // Anyone can type anyone's address, so an opt-out is never undone by the
+    // web form. Wes can resubscribe a real person by hand.
+    return { row: row, isNew: false, status: current, sendWelcome: false, changed: false, resubAttempt: consent };
+  }
+  var changed = false;
+  // A new opt-in upgrades a printables-only row; it never downgrades.
   if (consent && current !== "Subscribed") {
-    sheet.getRange(row, COL.consent).setValue("Yes (web form)");
-    sheet.getRange(row, COL.status).setValue("Subscribed");
+    writeCell(sheet, row, COL.consent, "Yes (web form)");
+    writeCell(sheet, row, COL.status, "Subscribed");
     current = "Subscribed";
+    changed = true;
   }
   var welcomed = sheet.getRange(row, COL.welcome).getValue();
-  return { row: row, isNew: false, status: current, sendWelcome: !welcomed && current !== "Unsubscribed" };
+  return { row: row, isNew: false, status: current, sendWelcome: !welcomed || welcomed === HELD, changed: changed };
 }
 
 function sendWelcome(email, firstName, status) {
-  if (MailApp.getRemainingDailyQuota() < 5) {
-    MailApp.sendEmail(NOTIFY_EMAIL, "Squish List: welcome email skipped (daily quota low)",
-      "Send the free story and coloring pages to " + email + " by hand: " + STORY_URL + " and " + PRINTABLES_URL);
-    return false;
-  }
   var hello = firstName ? "Hi " + firstName + "," : "Hi there,";
   var subscribed = status === "Subscribed";
   var lines = [hello, ""];
@@ -224,35 +353,298 @@ function sendWelcome(email, firstName, status) {
     "--",
     "Learning with Squish, Konjo Publishing",
     POSTAL_ADDRESS,
-    "Unsubscribe anytime: " + unsubscribeUrl(email)
+    "Didn't sign up? Ignore this email or unsubscribe: " + unsubscribeUrl(email)
   ]);
-  MailApp.sendEmail({
-    to: email,
-    subject: subscribed ? "Your free Squish story is here" : "Your free Squish coloring pages",
-    body: lines.join("\n"),
-    name: SENDER_NAME,
-    replyTo: NOTIFY_EMAIL
-  });
+  try {
+    MailApp.sendEmail({
+      to: email,
+      subject: subscribed ? "Your free Squish story is here" : "Your free Squish coloring pages",
+      body: lines.join("\n"),
+      name: SENDER_NAME,
+      replyTo: NOTIFY_EMAIL
+    });
+    return true;
+  } catch (err) {
+    console.warn("Welcome email failed: " + err);
+    return false;
+  }
+}
+
+function notifyWes(email, firstName, source, page, result, emailed) {
+  var subject;
+  if (result.resubAttempt) {
+    subject = "Squish sign-up from an unsubscribed address: " + email;
+  } else if (result.isNew) {
+    subject = "New Squish " + (result.status === "Subscribed" ? "subscriber" : "printables request") + ": " + email;
+  } else if (result.changed) {
+    subject = "Squish sign-up (already on sheet, now " + result.status + "): " + email;
+  } else {
+    return; // nothing new to report
+  }
+  var welcome = result.sendWelcome ? (emailed ? "sent" : "held by limits; send by hand if real") : "not needed";
+  sendAlert(subject,
+    "Name: " + (firstName || "(not given)") + "\n" +
+    "Email: " + email + "\n" +
+    "Status: " + result.status + "\n" +
+    "Welcome email: " + welcome + "\n" +
+    "Source: " + source + "\n" +
+    "Page: " + page + "\n" +
+    "Time: " + Utilities.formatDate(new Date(), TIME_ZONE, "EEE MMM d, yyyy h:mm a z") + "\n\n" +
+    (result.resubAttempt ? "This address unsubscribed before, and the form did not resubscribe it. If it's really them, change Status by hand.\n\n" : "") +
+    "Sheet: " + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+}
+
+/* ------------------------------------------------------------------ */
+/* Limits, pauses and alerts                                          */
+/* ------------------------------------------------------------------ */
+
+/** Takes one welcome slot if every limit allows it. Call inside the script lock. */
+function reserveWelcomeSlot() {
+  if (emailsPaused()) {
+    return false;
+  }
+  if (MailApp.getRemainingDailyQuota() <= LIMITS.quotaReserve) {
+    limitNote("welcome-quota", "Squish: welcome emails held (Apps Script email quota low)",
+      "Fewer than " + LIMITS.quotaReserve + " Apps Script email sends are left today, so new welcome emails are held. Rows show \"" + HELD + "\".");
+    return false;
+  }
+  if (readHourly("welcome") >= LIMITS.welcomePerHour) {
+    limitNote("welcome-hour", "Squish: welcome emails held (hourly limit)",
+      LIMITS.welcomePerHour + " welcome emails went out in the last hour, so new ones are held for now. That's unusual, so check the sheet for fake sign-ups.");
+    return false;
+  }
+  if (readDaily("welcome") >= LIMITS.welcomePerDay) {
+    limitNote("welcome-day", "Squish: welcome emails held (daily limit)",
+      LIMITS.welcomePerDay + " welcome emails went out today, so new ones are held until tomorrow. Rows show \"" + HELD + "\".");
+    return false;
+  }
+  bumpHourly("welcome");
+  bumpDaily("welcome");
   return true;
 }
 
-function notifyWes(email, firstName, source, page, result) {
-  var subject = result.isNew
-    ? "New Squish " + (result.status === "Subscribed" ? "subscriber" : "printables request") + ": " + (firstName || email)
-    : "Squish sign-up (already on sheet, now " + result.status + "): " + email;
-  MailApp.sendEmail({
-    to: NOTIFY_EMAIL,
-    subject: subject,
-    body:
-      "Name: " + (firstName || "(not given)") + "\n" +
-      "Email: " + email + "\n" +
-      "Status: " + result.status + "\n" +
-      "Source: " + source + "\n" +
-      "Page: " + page + "\n" +
-      "Time: " + new Date() + "\n\n" +
-      "Sheet: " + SpreadsheetApp.getActiveSpreadsheet().getUrl()
-  });
+/** Emails Wes unless today's alert limit is used up. */
+function sendAlert(subject, body) {
+  var count = bumpDaily("alerts");
+  if (count > LIMITS.alertsPerDay + 1 || MailApp.getRemainingDailyQuota() < 2) {
+    return;
+  }
+  if (count === LIMITS.alertsPerDay + 1) {
+    subject = "Squish: alert limit reached for today";
+    body = "More than " + LIMITS.alertsPerDay + " Squish sign-up alerts today, so the rest are skipped until tomorrow. Check the sheet for new rows.";
+  }
+  MailApp.sendEmail({ to: NOTIFY_EMAIL, subject: String(subject).replace(/[\r\n]+/g, " ").slice(0, 200), body: body });
 }
+
+/** One note per kind per hour, so a flood can't flood Wes either. */
+function limitNote(kind, subject, body) {
+  var cache = CacheService.getScriptCache();
+  if (cache.get("note:" + kind)) {
+    return;
+  }
+  cache.put("note:" + kind, "1", 3600);
+  sendAlert(subject, body);
+}
+
+function noteSuspicious(reason) {
+  console.warn("Dropped a sign-up: " + reason);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) {
+    return;
+  }
+  try {
+    if (bumpHourly("suspicious") >= LIMITS.suspiciousPerHour) {
+      startPause(LIMITS.suspiciousPerHour + " or more fake or attack-looking sign-ups in an hour");
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function startPause(reason) {
+  var cache = CacheService.getScriptCache();
+  if (cache.get("pause")) {
+    return;
+  }
+  cache.put("pause", reason, LIMITS.pauseSeconds);
+  sendAlert("Squish sign-ups: emails paused for 6 hours",
+    "Reason: " + reason + ".\n\nWelcome emails and Sender adds are paused for 6 hours. Real sign-ups are still saved, marked \"" + HELD + "\".\n" +
+    "To stop everything, add the script property PAUSED = true. To resume early, run clearPause() in the Apps Script editor.");
+}
+
+function emailsPaused() {
+  return !!CacheService.getScriptCache().get("pause");
+}
+
+/** Run from the editor to end an automatic pause early. */
+function clearPause() {
+  CacheService.getScriptCache().remove("pause");
+  console.log("Pause cleared.");
+}
+
+function hourKey(name) {
+  return "h:" + name + ":" + Utilities.formatDate(new Date(), "UTC", "yyyyMMddHH");
+}
+
+function readHourly(name) {
+  return Number(CacheService.getScriptCache().get(hourKey(name)) || 0);
+}
+
+function bumpHourly(name) {
+  var cache = CacheService.getScriptCache();
+  var key = hourKey(name);
+  var n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 3700);
+  return n;
+}
+
+function dayPrefix() {
+  return "d:" + Utilities.formatDate(new Date(), TIME_ZONE, "yyyy-MM-dd") + ":";
+}
+
+function readDaily(name) {
+  return Number(PropertiesService.getScriptProperties().getProperty(dayPrefix() + name) || 0);
+}
+
+function bumpDaily(name) {
+  var props = PropertiesService.getScriptProperties();
+  var today = dayPrefix();
+  var keys = props.getKeys();
+  for (var i = 0; i < keys.length; i++) {
+    if (keys[i].indexOf("d:") === 0 && keys[i].indexOf(today) !== 0) {
+      props.deleteProperty(keys[i]); // yesterday's counters
+    }
+  }
+  var n = Number(props.getProperty(today + name) || 0) + 1;
+  props.setProperty(today + name, String(n));
+  return n;
+}
+
+/* ------------------------------------------------------------------ */
+/* Input cleaning                                                     */
+/* ------------------------------------------------------------------ */
+
+function asString(value) {
+  return (typeof value === "string" || typeof value === "number") ? String(value) : "";
+}
+
+/** Letters (any language), spaces, hyphens and apostrophes; 40 characters. */
+function cleanName(raw) {
+  var s = String(raw || "").normalize("NFKC");
+  s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, " ");
+  s = s.replace(/[^\p{L}\p{M} '\u2019-]/gu, "").replace(/\s+/g, " ").trim();
+  s = s.replace(/^['\u2019-]+/, "").trim();
+  return s.slice(0, 40);
+}
+
+/** Short tag like "subscribe-page|a" or "books-prompt|pin-12". */
+function cleanSource(raw) {
+  var s = String(raw || "").toLowerCase().replace(/[^a-z0-9_|.-]/g, "").replace(/^[^a-z0-9]+/, "").slice(0, 60);
+  return s || "(none)";
+}
+
+/** A page value from the site is a plain URL; formulas and markup are not. */
+function pageLooksSafe(raw) {
+  var s = String(raw || "").trim();
+  return !FORMULA_START.test(s) && !/[\s"'<>\\`{}^]/.test(s);
+}
+
+/** Only squish.run/books addresses are kept; anything else is "(other)". */
+function cleanPage(raw) {
+  var s = String(raw || "").trim();
+  if (!s) {
+    return "(none)";
+  }
+  if (s.indexOf(PAGE_PREFIX) !== 0) {
+    return "(other)";
+  }
+  var next = s.charAt(PAGE_PREFIX.length);
+  if (next && "/?#".indexOf(next) === -1) {
+    return "(other)"; // e.g. https://squish.run/books.evil.example
+  }
+  return s.replace(/[^A-Za-z0-9\-._~:\/?#&=%+]/g, "").slice(0, 200);
+}
+
+function isBlockedDomain(email) {
+  var domain = email.slice(email.lastIndexOf("@") + 1);
+  var extra = String(getProp("EXTRA_BLOCKED_DOMAINS") || "").toLowerCase().split(",")
+    .map(function (d) { return d.trim(); }).filter(String);
+  var list = BLOCKED_DOMAINS.concat(extra);
+  for (var i = 0; i < list.length; i++) {
+    if (domain === list[i] || endsWith(domain, "." + list[i])) {
+      return true;
+    }
+  }
+  for (var j = 0; j < BLOCKED_SUFFIXES.length; j++) {
+    if (endsWith(domain, BLOCKED_SUFFIXES[j])) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function endsWith(s, suffix) {
+  return s.length >= suffix.length && s.slice(s.length - suffix.length) === suffix;
+}
+
+/** Stores text as plain text: a leading = + - @ tab or CR gets an apostrophe. */
+function asText(value) {
+  if (typeof value === "string" && FORMULA_START.test(value)) {
+    return "'" + value;
+  }
+  return value;
+}
+
+function writeRow(sheet, row, values) {
+  sheet.getRange(row, 1, 1, values.length).setValues([values.map(asText)]);
+}
+
+function writeCell(sheet, row, col, value) {
+  sheet.getRange(row, col).setValue(asText(value));
+}
+
+function setWelcomeCell(row, email, value) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    return;
+  }
+  try {
+    var sheet = getSheet();
+    // Rows can shift if Wes deletes rows meanwhile, so check the address first.
+    var same = String(sheet.getRange(row, COL.email).getDisplayValue()).trim().toLowerCase() === email;
+    var target = same ? row : findRow(sheet, email);
+    if (target) {
+      sheet.getRange(target, COL.welcome).setValue(value);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function hashKey(text) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text)).slice(0, 32);
+}
+
+function safeEqual(a, b) {
+  a = String(a || "");
+  b = String(b || "");
+  if (a.length !== b.length) {
+    return false;
+  }
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function getProp(name) {
+  return PropertiesService.getScriptProperties().getProperty(name);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sheet helpers and unsubscribe links                                */
+/* ------------------------------------------------------------------ */
 
 /** Unsubscribe link for an address; use it in every monthly email you send. */
 function unsubscribeUrl(email) {
@@ -263,7 +655,7 @@ function tokenFor(email) {
   var props = PropertiesService.getScriptProperties();
   var secret = props.getProperty("UNSUB_SECRET");
   if (!secret) {
-    secret = Utilities.getUuid();
+    secret = Utilities.getUuid() + Utilities.getUuid();
     props.setProperty("UNSUB_SECRET", secret);
   }
   var bytes = Utilities.computeHmacSha256Signature(email, secret);
@@ -290,7 +682,7 @@ function findRow(sheet, email) {
   if (last < 2) {
     return 0;
   }
-  var emails = sheet.getRange(2, COL.email, last - 1, 1).getValues();
+  var emails = sheet.getRange(2, COL.email, last - 1, 1).getDisplayValues();
   for (var i = 0; i < emails.length; i++) {
     if (String(emails[i][0]).trim().toLowerCase() === email) {
       return i + 2;
@@ -303,7 +695,50 @@ function findRow(sheet, email) {
 function testSetup() {
   ensureHeaders(getSheet());
   console.log("Quota left today: " + MailApp.getRemainingDailyQuota());
+  console.log("Emails paused: " + emailsPaused());
   console.log("Example unsubscribe link: " + unsubscribeUrl(NOTIFY_EMAIL));
+}
+
+/**
+ * Read-only check. Logs every row that holds a formula, mail-header text, a
+ * bad email, a blocked domain or probe text, so you can delete those rows by
+ * hand. Changes nothing.
+ */
+function findSuspiciousRows() {
+  var sheet = getSheet();
+  var last = sheet.getLastRow();
+  if (last < 2) {
+    console.log("No rows.");
+    return;
+  }
+  var range = sheet.getRange(2, 1, last - 1, HEADERS.length);
+  var formulas = range.getFormulas();
+  var values = range.getDisplayValues();
+  var found = 0;
+  for (var i = 0; i < values.length; i++) {
+    var reasons = [];
+    if (formulas[i].some(function (f) { return !!f; })) {
+      reasons.push("formula");
+    }
+    var text = values[i].join(" ");
+    if (/[\r\n]|\b(?:to|cc|bcc)\s*:/i.test(text)) {
+      reasons.push("header text");
+    }
+    var email = String(values[i][COL.email - 1]).trim().toLowerCase();
+    if (!EMAIL_PATTERN.test(email)) {
+      reasons.push("bad email");
+    } else if (isBlockedDomain(email)) {
+      reasons.push("throwaway or test domain");
+    }
+    if (/probe/i.test(text)) {
+      reasons.push("probe text");
+    }
+    if (reasons.length) {
+      found++;
+      console.log("Row " + (i + 2) + " (" + reasons.join(", ") + "): " + (formulas[i][COL.email - 1] ? "(formula in email cell)" : email));
+    }
+  }
+  console.log(found ? found + " suspicious row(s). Delete them by hand, bottom row first (right-click the row number > Delete row)." : "No suspicious rows.");
 }
 
 function reply(obj) {

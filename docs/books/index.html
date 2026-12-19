@@ -2540,32 +2540,15 @@
     var optInInput = document.getElementById("printables-optin");
     var honeypotInput = document.getElementById("printables-website");
     // Same Google Apps Script web app as subscribe/index.html (Squish Subscribers sheet).
-    // It emails the coloring pages to the visitor. Empty = fall back to formsubmit.co.
+    // It emails the coloring pages to the visitor. Sign-ups only go through the
+    // Apps Script, which checks and limits them (see tools/subscribe-apps-script.gs).
     var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec";
 
     function sendPrintablesSignup(payload) {
-      if (SHEET_ENDPOINT) {
-        // text/plain avoids a CORS preflight, which Apps Script cannot answer.
-        return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
-          .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
-          .then(function (d) {
-            // An older deployment of the script rejects printables-only requests;
-            // route those through formsubmit.co so nobody gets an error.
-            if (d && d.error === "no_consent") { return sendViaFormsubmit(payload); }
-            if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); }
-          });
-      }
-      return sendViaFormsubmit(payload);
-    }
-
-    function sendViaFormsubmit(payload) {
-      return fetch("https://formsubmit.co/ajax/wesleyscholl@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ email: payload.email, src: payload.src, optin: payload.consent, _subject: "New Learning with Squish signup", _captcha: "false", _honey: payload.website })
-      })
+      // text/plain avoids a CORS preflight, which Apps Script cannot answer.
+      return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
-        .then(function (d) { if (!d || d.success !== "true") { throw new Error("formsubmit: " + (d && d.message)); } });
+        .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } });
     }
     var errorEl = document.getElementById("email-error");
     var successEl = document.getElementById("form-success");
