@@ -113,7 +113,7 @@
 <script>
   (function () {
     // Google Apps Script web app URL (ends in /exec). See ../tools/subscribe-apps-script.gs.
-    // Empty = fall back to emailing the sign-up through formsubmit.co.
+    // Sign-ups only go through the Apps Script, which checks and limits them.
     var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec";
     var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -151,19 +151,10 @@
     function showError(msg) { errorEl.textContent = msg; errorEl.hidden = false; }
 
     function send(payload) {
-      if (SHEET_ENDPOINT) {
-        // text/plain avoids a CORS preflight, which Apps Script cannot answer.
-        return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
-          .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
-          .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } });
-      }
-      return fetch("https://formsubmit.co/ajax/wesleyscholl@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ name: payload.firstName, email: payload.email, src: payload.src, _subject: "New Squish List subscriber", _captcha: "false", _honey: payload.website })
-      })
+      // text/plain avoids a CORS preflight, which Apps Script cannot answer.
+      return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
-        .then(function (d) { if (!d || d.success !== "true") { throw new Error("formsubmit: " + (d && d.message)); } });
+        .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } });
     }
 
     form.addEventListener("submit", function (event) {
