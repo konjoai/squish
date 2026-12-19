@@ -2196,8 +2196,9 @@
       </div>
       <div class="contact-field">
         <label for="contact-message">Message</label>
-        <textarea id="contact-message" name="message" required class="contact-textarea"></textarea>
+        <textarea id="contact-message" name="message" required maxlength="2000" class="contact-textarea"></textarea>
       </div>
+      <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button type="submit" class="submit-btn" id="contact-submit-button">Send message</button>
     </form>
 
@@ -2209,6 +2210,7 @@
 
 </div>
 
+<script src="assets/squish-guard.js"></script>
 <script>
   (function () {
     "use strict";
@@ -2459,9 +2461,11 @@
           error.hidden = false; email.focus(); return;
         }
         button.disabled = true; button.textContent = "Joining...";
-        fetch("https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec", {
-          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ firstName: "", email: value, src: "books-prompt" + (srcParam ? "|" + srcParam : ""), page: window.location.href, consent: true, website: website.value }) })
+        (window.SquishGuard ? window.SquishGuard.token(form) : Promise.resolve("")).then(function (token) {
+          return fetch("https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec", {
+            method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ firstName: "", email: value, src: "books-prompt" + (srcParam ? "|" + srcParam : ""), page: window.location.href, consent: true, website: website.value, cfToken: token }) });
+        })
           .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
           .then(function (d) {
             if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); }
@@ -2506,8 +2510,10 @@
           qError.hidden = false; qEmail.focus(); return;
         }
         qButton.disabled = true; qButton.textContent = "Joining...";
-        fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ firstName: "", email: email, src: qSrc, page: window.location.href, consent: true, website: qWebsite.value }) })
+        (window.SquishGuard ? window.SquishGuard.token(qForm) : Promise.resolve("")).then(function (token) {
+          return fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ firstName: "", email: email, src: qSrc, page: window.location.href, consent: true, website: qWebsite.value, cfToken: token }) });
+        })
           .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
           .then(function (d) {
             if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); }
@@ -2545,6 +2551,13 @@
     var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec";
 
     function sendPrintablesSignup(payload) {
+      return (window.SquishGuard ? window.SquishGuard.token(form) : Promise.resolve("")).then(function (token) {
+        payload.cfToken = token;
+        return postPrintablesSignup(payload);
+      });
+    }
+
+    function postPrintablesSignup(payload) {
       // text/plain avoids a CORS preflight, which Apps Script cannot answer.
       return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
@@ -2689,16 +2702,23 @@
         contactSubmitButton.disabled = true;
         contactSubmitButton.textContent = "Sending...";
 
-        fetch("https://formsubmit.co/ajax/wesleyscholl@gmail.com", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            name: name,
-            email: email,
-            message: message,
-            _subject: "New contact message from Learning with Squish",
-            _captcha: "false"
-          })
+        // Messages go through the same Apps Script as sign-ups, which checks them,
+        // limits them and emails them to Wes (see tools/subscribe-apps-script.gs).
+        var contactWebsite = document.getElementById("contact-website");
+        (window.SquishGuard ? window.SquishGuard.token(contactForm) : Promise.resolve("")).then(function (token) {
+          return fetch("https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec", {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              purpose: "contact",
+              name: name,
+              email: email,
+              message: message,
+              page: window.location.href,
+              website: contactWebsite ? contactWebsite.value : "",
+              cfToken: token
+            })
+          });
         })
           .then(function (response) {
             if (!response.ok) {
@@ -2707,13 +2727,13 @@
             return response.json();
           })
           .then(function (data) {
-            if (!data || data.success !== "true") {
-              throw new Error("formsubmit.co reported failure: " + (data && data.message));
+            if (!data || data.ok !== true) {
+              throw new Error("contact endpoint: " + (data && data.error));
             }
             showContactSuccess();
           })
           .catch(function (err) {
-            console.error("[squish.run/books] contact formsubmit.co request failed:", err);
+            console.error("[squish.run/books] contact request failed:", err);
             showContactError("Something went wrong. Please try again in a moment.");
           })
           .finally(function () {
