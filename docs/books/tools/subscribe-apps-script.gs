@@ -47,7 +47,11 @@ var STORY_URL = SITE + "downloads/how-squish-met-lilyan.pdf";
 var SENDER_GROUP_ID = "egGW5G"; // Sender group ID for the Squish List
 var SENDER_SENDS_WELCOME = false; // true once the Sender welcome automation is live
 var SHEET_NAME = ""; // empty = first sheet tab
-var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Strict on purpose: letters, digits and . _ % + ' - before the @, then
+// dot-separated domain labels and a letters-only ending. Rejects junk such as
+// "name@example.com,x" (a comma, space, second @ or trailing garbage), which the
+// old loose pattern let through and Sender then refused (Dec 19, 2026).
+var EMAIL_PATTERN = /^[a-z0-9._%+'-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,24}$/;
 var HEADERS = ["Timestamp", "First name", "Email", "Source", "Page", "Consent", "Status", "Welcome sent"];
 var COL = { email: 3, consent: 6, status: 7, welcome: 8 };
 
@@ -67,7 +71,8 @@ function doPost(e) {
     var consent = data.consent === true || data.consent === "true";
     var purpose = String(data.purpose || "list").trim();
 
-    if (!EMAIL_PATTERN.test(email)) {
+    if (!EMAIL_PATTERN.test(email) || email.indexOf("..") !== -1) {
+      console.warn("Squish subscribe: rejected an invalid email (" + email.length + " chars)");
       return reply({ ok: false, error: "invalid_email" });
     }
     // The Join page requires consent. The printables form may send without it
