@@ -32,6 +32,13 @@
  *   - Unsubscribe links are HMAC-signed and compared in constant time.
  *   - Kill switch: Project Settings > Script properties > PAUSED = true stops
  *     all sign-up processing at once, with no redeploy.
+ *   - Bot check (added Dec 19, 2026): once the TURNSTILE_SECRET script property
+ *     is set, every sign-up and contact message must carry a valid Cloudflare
+ *     Turnstile token issued for squish.run. Without the property the check is
+ *     off, so the script can be deployed before the site sends tokens.
+ *   - Contact form: messages from the squish.run/books contact form come here
+ *     too (purpose "contact") and are emailed to Wes with the same checks,
+ *     a per-address cooldown and a daily cap. Nothing is written to the sheet.
  *
  * Setup (once, and again after every change to this file):
  *   1. Open the "Squish Subscribers" sheet > Extensions > Apps Script.
@@ -53,7 +60,13 @@
  *     which starts the Sender welcome automation. Sender adds count against the
  *     same welcome limits, so a flood can't burn the Sender account either.
  *
+ * Required script property:
+ *   POSTAL_ADDRESS         the mailing address printed in every welcome email
+ *                          (CAN-SPAM). It lives only here, never in GitHub.
+ *                          Until it is set, welcome emails are held.
+ *
  * Optional script properties:
+ *   TURNSTILE_SECRET       Cloudflare Turnstile secret key; turns the bot check on.
  *   PAUSED                 "true" stops all processing (answers ok, does nothing).
  *   EXTRA_BLOCKED_DOMAINS  comma-separated domains to drop, e.g. "spam.io,bad.net".
  *
@@ -65,7 +78,7 @@
 
 var NOTIFY_EMAIL = "wesleyscholl@gmail.com";
 var SENDER_NAME = "Wes from Learning with Squish";
-var POSTAL_ADDRESS = "Konjo Publishing, 6150 Castletown Way, Alexandria, VA 22310";
+// The postal address is read from the POSTAL_ADDRESS script property (see the header).
 var SITE = "https://squish.run/books/";
 var PRINTABLES_URL = SITE + "downloads/squish-lilyan-coloring-pages.pdf";
 var STORY_URL = SITE + "downloads/how-squish-met-lilyan.pdf";
@@ -86,12 +99,18 @@ var LIMITS = {
   pauseSeconds: 21600,       // 6 hours (the longest CacheService allows)
   repeatSeconds: 21600,      // the same address is ignored for 6 hours after a sign-up
   quotaReserve: 25,          // keep this many Apps Script email sends for alerts
-  maxBodyChars: 4000
+  maxBodyChars: 6000,
+  contactPerDay: 20,         // contact-form messages emailed to Wes per day
+  contactRepeatSeconds: 600, // the same address can send one message per 10 minutes
+  contactMaxChars: 2000,     // longest message accepted
+  botFailAlertPerHour: 20    // failed bot checks in an hour before Wes gets one note
 };
 
 // One plain ASCII address: no quotes, commas, spaces, angle brackets or line breaks.
 var EMAIL_PATTERN = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
 var PAGE_PREFIX = "https://squish.run/books";
+var TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+var TURNSTILE_HOSTS = ["squish.run", "www.squish.run"];
 
 // Throwaway inbox services, request catchers and reserved test domains.
 // Sign-ups from these are dropped silently. Add more with the
@@ -140,6 +159,21 @@ function doPost(e) {
     // Honeypot: real people never fill the hidden "website" field.
     if (data.website) {
       return reply({ ok: true });
+    }
+
+    // Bot check (Cloudflare Turnstile). Off until TURNSTILE_SECRET is set.
+    if (!botCheckPasses(data.cfToken)) {
+      if (bumpHourly("botfail") === LIMITS.botFailAlertPerHour) {
+        sendAlert("Squish: many failed bot checks",
+          LIMITS.botFailAlertPerHour + " sign-ups or messages failed the Turnstile bot check this hour. " +
+          "That is usually bots. If real people say the form won't work, check the Turnstile widget in Cloudflare " +
+          "and that TURNSTILE_SECRET matches it.");
+      }
+      return reply({ ok: false, error: "bot_check" });
+    }
+
+    if (asString(data.purpose) === "contact") {
+      return handleContact(data);
     }
 
     var rawName = asString(data.firstName);
@@ -222,6 +256,104 @@ function doPost(e) {
     console.error("Squish subscribe failed: " + err);
     return reply({ ok: false, error: "server_error" });
   }
+}
+
+/**
+ * True when the Turnstile token is valid for squish.run, or when the bot check
+ * is off (no TURNSTILE_SECRET). Fails closed if Cloudflare can't be reached.
+ */
+function botCheckPasses(token) {
+  var secret = getProp("TURNSTILE_SECRET");
+  if (!secret) {
+    return true; // bot check not switched on yet
+  }
+  if (typeof token !== "string" || !token || token.length > 2048) {
+    return false;
+  }
+  try {
+    var res = UrlFetchApp.fetch(TURNSTILE_VERIFY_URL, {
+      method: "post",
+      payload: { secret: secret, response: token },
+      muteHttpExceptions: true
+    });
+    var result = JSON.parse(res.getContentText() || "{}");
+    return result.success === true && TURNSTILE_HOSTS.indexOf(String(result.hostname || "")) !== -1;
+  } catch (err) {
+    console.warn("Turnstile check failed: " + err);
+    return false;
+  }
+}
+
+/**
+ * Contact form: checks the message and emails it to Wes. Nothing goes in the
+ * sheet. Attack-looking input is dropped silently, like sign-ups.
+ */
+function handleContact(data) {
+  var rawName = asString(data.name).trim();
+  var rawEmail = asString(data.email).trim();
+  var message = asString(data.message).replace(/\r\n?/g, "\n");
+  message = message.replace(/[\u0000-\u0008\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "").trim();
+
+  if (ATTACK_PATTERN.test(rawName) || FORMULA_START.test(rawName) ||
+      FORMULA_START.test(rawEmail) || /[\s,;<>"()\\=]/.test(rawEmail)) {
+    noteSuspicious("attack-looking contact message");
+    return reply({ ok: true });
+  }
+  var email = rawEmail.toLowerCase();
+  if (email.length > 254 || email.indexOf("..") !== -1 || !EMAIL_PATTERN.test(email)) {
+    return reply({ ok: false, error: "invalid_email" });
+  }
+  if (!message || message.length > LIMITS.contactMaxChars) {
+    return reply({ ok: false, error: "bad_message" });
+  }
+  if (isBlockedDomain(email)) {
+    noteSuspicious("contact message from a throwaway or test domain");
+    return reply({ ok: true });
+  }
+  var links = message.match(/https?:\/\/|www\./gi) || [];
+  if (links.length > 2) {
+    noteSuspicious("contact message with many links");
+    return reply({ ok: true });
+  }
+
+  var name = cleanName(rawName) || "(not given)";
+  var cache = CacheService.getScriptCache();
+  var key = "contact:" + hashKey(email);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    return reply({ ok: false, error: "busy" });
+  }
+  try {
+    if (cache.get(key)) {
+      return reply({ ok: true }); // one message per address per 10 minutes
+    }
+    cache.put(key, "1", LIMITS.contactRepeatSeconds);
+    var count = bumpDaily("contact");
+    if (count > LIMITS.contactPerDay) {
+      if (count === LIMITS.contactPerDay + 1) {
+        sendAlert("Squish: contact form limit reached for today",
+          "More than " + LIMITS.contactPerDay + " contact messages today, so the rest are dropped until tomorrow. That's unusual; it may be spam.");
+      }
+      return reply({ ok: true });
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  if (MailApp.getRemainingDailyQuota() < 2) {
+    return reply({ ok: false, error: "busy" });
+  }
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    subject: "New contact message from Learning with Squish",
+    body: "Name: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "Time: " + Utilities.formatDate(new Date(), TIME_ZONE, "EEE MMM d, yyyy h:mm a z") + "\n\n" +
+      message + "\n\n" +
+      "--\nSent from the contact form on squish.run/books. Reply to this email to answer them.",
+    replyTo: email,
+    name: "Squish contact form"
+  });
+  return reply({ ok: true });
 }
 
 /**
@@ -322,6 +454,12 @@ function upsertRow(email, firstName, source, page, consent) {
 }
 
 function sendWelcome(email, firstName, status) {
+  var address = String(getProp("POSTAL_ADDRESS") || "").trim();
+  if (!address) {
+    limitNote("no-address", "Squish: welcome emails held (postal address not set)",
+      "Add the script property POSTAL_ADDRESS (Project Settings > Script properties) so welcome emails can go out. Rows show \"" + HELD + "\" until then.");
+    return false;
+  }
   var hello = firstName ? "Hi " + firstName + "," : "Hi there,";
   var subscribed = status === "Subscribed";
   var lines = [hello, ""];
@@ -352,7 +490,7 @@ function sendWelcome(email, firstName, status) {
     "",
     "--",
     "Learning with Squish, Konjo Publishing",
-    POSTAL_ADDRESS,
+    address,
     "Didn't sign up? Ignore this email or unsubscribe: " + unsubscribeUrl(email)
   ]);
   try {
@@ -696,6 +834,8 @@ function testSetup() {
   ensureHeaders(getSheet());
   console.log("Quota left today: " + MailApp.getRemainingDailyQuota());
   console.log("Emails paused: " + emailsPaused());
+  console.log("Postal address set: " + (getProp("POSTAL_ADDRESS") ? "yes" : "NO - add the POSTAL_ADDRESS script property, or welcome emails stay held"));
+  console.log("Bot check (Turnstile): " + (getProp("TURNSTILE_SECRET") ? "on" : "off (no TURNSTILE_SECRET)"));
   console.log("Example unsubscribe link: " + unsubscribeUrl(NOTIFY_EMAIL));
 }
 
