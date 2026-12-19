@@ -34,12 +34,19 @@
 <script>
   /* Seasonal front page: show the Christmas hero above the series intro through
      Christmas Day (Fri Dec 25, 2026 11:59 PM Pacific = Dec 26 07:59 UTC).
-     After that the regular hero returns on its own. Preview any time with ?season=christmas. */
+     Then, from Dec 26 through Feb 28, 2027, a "free routine charts" hero takes its place
+     (the New Year potty-training season and Dental Health Month). After that the regular
+     hero returns on its own. Preview with ?season=christmas or ?season=charts. */
   (function () {
     try {
       var end = Date.UTC(2026, 11, 26, 8, 0, 0);
-      var force = /[?&]season=christmas/.test(location.search);
-      if (force || Date.now() < end) document.documentElement.classList.add("is-season");
+      var chartsEnd = Date.UTC(2027, 2, 1, 8, 0, 0); // Feb 28, 2027 11:59 PM Pacific
+      var q = location.search;
+      var now = Date.now();
+      var forceXmas = /[?&]season=christmas/.test(q);
+      var forceCharts = /[?&]season=charts/.test(q);
+      if (forceXmas || (!forceCharts && now < end)) document.documentElement.classList.add("is-season");
+      else if (forceCharts || now < chartsEnd) document.documentElement.classList.add("is-charts");
     } catch (e) {}
   })();
 </script>
@@ -249,6 +256,34 @@
   }
   @media (max-width: 792px) { .hh-visual { order: -1; max-width: 360px; } .hh-moon { width: 70px; height: 70px; top: 90px; }
     .hh-lilyan { width: 96px; } .hh-squish { width: 124px; } }
+  /* ---------- New Year hero: free routine charts (shown only while html.is-charts) ---------- */
+  .hero-charts { display: none; }
+  html.is-charts .hero-charts { display: block; }
+  html.is-charts #top.hero { margin-top: 0; padding-top: 90px; }
+  .hero-charts { position: relative; overflow: hidden; margin-top: -120px; padding: 176px 0 96px;
+    background: linear-gradient(180deg,#FFE7C2 0%,#FFF1DC 34%,#F3E6FF 74%,#E4D4FF 100%); color: #39205C; }
+  .hc-grid { position: relative; max-width: 1160px; margin: 0 auto; padding: 0 28px;
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(340px,1fr)); align-items: center; gap: 44px; }
+  .hc-badge { display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px;
+    letter-spacing: .12em; text-transform: uppercase; color: #2B1A4A; background: #FFD34D; padding: 8px 18px; border-radius: 999px; }
+  .hc-title { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(40px,5.2vw,72px);
+    line-height: .98; letter-spacing: -.02em; color: #39205C; margin: 20px 0 0; text-wrap: balance; }
+  .hc-title span { color: #6B3FA0; }
+  .hc-sub { margin: 18px 0 0; max-width: 46ch; font-size: clamp(17px,1.5vw,20px); line-height: 1.45; font-weight: 600; color: #5B4470; }
+  .hc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
+  .hc-primary { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; text-decoration: none;
+    color: #2B1A4A; background: #FFD34D; padding: 18px 32px; border-radius: 999px; display: inline-block;
+    box-shadow: 0 7px 0 #C9A12E, 0 12px 28px rgba(201,161,46,.28); transition: transform .18s ease; }
+  .hc-primary:hover { transform: translateY(-3px); }
+  .hc-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 16px; font-weight: 800; }
+  .hc-links a { color: #5A2794; display: inline-block; padding: 6px 0; }
+  .hc-visual { position: relative; justify-self: center; width: 100%; max-width: 480px; height: 420px; }
+  .hc-card { position: absolute; width: 56%; height: auto; border-radius: 14px; background: #fff; border: 5px solid #fff;
+    box-shadow: 0 18px 40px rgba(75,45,111,.25); }
+  .hc-card-1 { left: 0; top: 34px; transform: rotate(-7deg); }
+  .hc-card-2 { left: 22%; top: 0; transform: rotate(2deg); z-index: 2; }
+  .hc-card-3 { right: 0; top: 46px; transform: rotate(8deg); }
+  @media (max-width: 792px) { .hc-visual { order: -1; height: 260px; max-width: 320px; } }
   /* ---------- quick Squish List sign-up under the hero ---------- */
   .quick-join { position: relative; padding: 8px 20px 56px; background: #FFF7E8; }
   .quick-join-inner { max-width: 940px; margin: 0 auto; display: flex; align-items: center; gap: 28px;
@@ -975,6 +1010,26 @@
         </div>
         <img src="assets/lilyan-christmas.png" alt="" class="hh-lilyan" width="374" height="560" loading="lazy" decoding="async">
         <img src="assets/squish-christmas.png" alt="" class="hh-squish" width="633" height="520" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Seasonal hero: free routine charts (Dec 26 to Feb 28, set by the head script) ============ -->
+  <section class="hero-charts" aria-label="Free routine charts">
+    <div class="hc-grid">
+      <div>
+        <span class="hc-badge">Free printables &middot; Ages 1&ndash;4</span>
+        <h2 class="hc-title">New year, <span>new routines</span> with Squish</h2>
+        <p class="hc-sub">Free picture charts for potty time, brushing and bedtime. Print one, hang it up, and let your little one add a sticker with Squish.</p>
+        <div class="hc-actions">
+          <a href="potty-chart/?src=home-hero" class="hc-primary">Get the free potty chart</a>
+        </div>
+        <div class="hc-links"><a href="bedtime-chart/?src=home-hero">Bedtime chart</a><a href="brushing-chart/?src=home-hero">Brushing chart</a><a href="morning-checklist/">Morning checklist</a></div>
+      </div>
+      <div class="hc-visual" aria-hidden="true">
+        <img src="assets/squish-bedtime-chart-preview.jpg" alt="" class="hc-card hc-card-1" width="510" height="660" loading="lazy" decoding="async">
+        <img src="assets/squish-potty-chart-preview.jpg" alt="" class="hc-card hc-card-2" width="510" height="660" loading="lazy" decoding="async">
+        <img src="assets/squish-brushing-chart-preview.jpg" alt="" class="hc-card hc-card-3" width="510" height="660" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -2058,7 +2113,7 @@
         <p class="form-success" id="form-success" role="status" hidden></p>
 
         <p class="privacy-note">No spam, ever. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
-        <p class="printables-charts">Free routine charts: <a href="potty-chart/">Potty chart</a> &middot; <a href="bedtime-chart/">Bedtime chart</a> &middot; <a href="morning-checklist/">Morning checklist</a></p>
+        <p class="printables-charts">Free routine charts: <a href="potty-chart/">Potty chart</a> &middot; <a href="bedtime-chart/">Bedtime chart</a> &middot; <a href="brushing-chart/">Brushing chart</a> &middot; <a href="morning-checklist/">Morning checklist</a></p>
       </div>
       <figure class="printables-sample-figure">
         <span class="printables-tape" aria-hidden="true"></span>
