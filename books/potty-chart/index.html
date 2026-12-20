@@ -126,7 +126,7 @@
     // Same Google Apps Script web app as ../subscribe/ (Squish Subscribers sheet + Sender).
     var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec";
     var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    var CHART_PDF = "../downloads/squish-potty-chart.pdf";
+    var CHART_KEY = "potty"; // link comes back from the sign-up (Google Drive)
     var BUTTON_TEXT = "Send me the potty chart";
 
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -143,10 +143,11 @@
 
     function showError(msg) { errorEl.textContent = msg; errorEl.hidden = false; }
 
-    function showSuccess() {
+    function showSuccess(d) {
+      var chart = window.SquishGuard ? window.SquishGuard.download(d, CHART_KEY, "Download the potty chart") : "";
       form.hidden = true;
       successEl.innerHTML = "You're on the Squish List!" +
-        '<br><a class="download" href="' + CHART_PDF + '" download>Download the potty chart (PDF)</a>' +
+        (chart ? "<br>" + chart : "") +
         '<span class="note">Your free Squish story is on its way to your inbox too.</span>';
       successEl.hidden = false;
       var link = successEl.querySelector("a.download");
@@ -162,7 +163,7 @@
       // text/plain avoids a CORS preflight, which Apps Script cannot answer.
       return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
-        .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } });
+        .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } return d; });
     }
 
     form.addEventListener("submit", function (event) {
@@ -173,9 +174,9 @@
       button.disabled = true;
       button.textContent = "Sending...";
       send({ firstName: "", email: email, src: src, page: window.location.href, consent: true, website: websiteInput.value })
-        .then(function () {
+        .then(function (d) {
           try { localStorage.setItem("squishList.joined", String(Date.now())); } catch (e) { console.warn("[potty-chart] could not save joined flag:", e); }
-          showSuccess();
+          showSuccess(d);
         })
         .catch(function (err) {
           console.error("[squish.run/books/potty-chart] sign-up failed:", err);
