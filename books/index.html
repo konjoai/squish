@@ -2705,7 +2705,7 @@
         // Messages go through the same Apps Script as sign-ups, which checks them,
         // limits them and emails them to Wes (see tools/subscribe-apps-script.gs).
         var contactWebsite = document.getElementById("contact-website");
-        (window.SquishGuard ? window.SquishGuard.token(contactForm) : Promise.resolve("")).then(function (token) {
+        (window.SquishGuard ? window.SquishGuard.token(contactForm, "contact") : Promise.resolve("")).then(function (token) {
           return fetch("https://script.google.com/macros/s/AKfycbxqoJqZ8XiZ5y785j-FrOdQO3_JOtBi8zBR8ZiPrtskLzzwtipWLAi57LU75yA5hLvG9A/exec", {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
