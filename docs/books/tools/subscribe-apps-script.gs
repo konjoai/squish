@@ -34,7 +34,9 @@
  *     all sign-up processing at once, with no redeploy.
  *   - Bot check (added Dec 19, 2026): once the TURNSTILE_SECRET script property
  *     is set, every sign-up and contact message must carry a valid Cloudflare
- *     Turnstile token issued for squish.run. Without the property the check is
+ *     Turnstile token issued for squish.run, with action "signup" for sign-ups
+ *     or "contact" for contact messages. Tokens are single-use: Cloudflare
+ *     rejects a replayed token. Without the property the check is
  *     off, so the script can be deployed before the site sends tokens.
  *   - Contact form: messages from the squish.run/books contact form come here
  *     too (purpose "contact") and are emailed to Wes with the same checks,
@@ -162,7 +164,8 @@ function doPost(e) {
     }
 
     // Bot check (Cloudflare Turnstile). Off until TURNSTILE_SECRET is set.
-    if (!botCheckPasses(data.cfToken)) {
+    var expectedAction = asString(data.purpose) === "contact" ? "contact" : "signup";
+    if (!botCheckPasses(data.cfToken, expectedAction)) {
       if (bumpHourly("botfail") === LIMITS.botFailAlertPerHour) {
         sendAlert("Squish: many failed bot checks",
           LIMITS.botFailAlertPerHour + " sign-ups or messages failed the Turnstile bot check this hour. " +
@@ -262,7 +265,7 @@ function doPost(e) {
  * True when the Turnstile token is valid for squish.run, or when the bot check
  * is off (no TURNSTILE_SECRET). Fails closed if Cloudflare can't be reached.
  */
-function botCheckPasses(token) {
+function botCheckPasses(token, expectedAction) {
   var secret = getProp("TURNSTILE_SECRET");
   if (!secret) {
     return true; // bot check not switched on yet
@@ -277,7 +280,11 @@ function botCheckPasses(token) {
       muteHttpExceptions: true
     });
     var result = JSON.parse(res.getContentText() || "{}");
-    return result.success === true && TURNSTILE_HOSTS.indexOf(String(result.hostname || "")) !== -1;
+    if (result.success !== true) {
+      console.warn("Turnstile rejected a token: " + JSON.stringify(result["error-codes"] || []));
+      return false;
+    }
+    return TURNSTILE_HOSTS.indexOf(String(result.hostname || "")) !== -1 && result.action === expectedAction;
   } catch (err) {
     console.warn("Turnstile check failed: " + err);
     return false;
