@@ -62,10 +62,18 @@
  *     which starts the Sender welcome automation. Sender adds count against the
  *     same welcome limits, so a flood can't burn the Sender account either.
  *
- * Required script property:
+ * Required script properties:
  *   POSTAL_ADDRESS         the mailing address printed in every welcome email
  *                          (CAN-SPAM). It lives only here, never in GitHub.
  *                          Until it is set, welcome emails are held.
+ *   DOWNLOAD_LINKS         JSON with the share links of the free PDFs, kept in
+ *                          Google Drive (never in GitHub, which is public), e.g.
+ *                          {"story":"https://drive.google.com/file/d/.../view",
+ *                           "coloring":"...","potty":"...","bedtime":"...","brushing":"..."}
+ *                          story and coloring are needed for welcome emails; until
+ *                          they are set, welcome emails are held. A successful
+ *                          sign-up answers with the links the page needs, so the
+ *                          links never appear in the public site code.
  *
  * Optional script properties:
  *   TURNSTILE_SECRET       Cloudflare Turnstile secret key; turns the bot check on.
@@ -82,8 +90,10 @@ var NOTIFY_EMAIL = "wesleyscholl@gmail.com";
 var SENDER_NAME = "Wes from Learning with Squish";
 // The postal address is read from the POSTAL_ADDRESS script property (see the header).
 var SITE = "https://squish.run/books/";
-var PRINTABLES_URL = SITE + "downloads/squish-lilyan-coloring-pages.pdf";
-var STORY_URL = SITE + "downloads/how-squish-met-lilyan.pdf";
+// The free PDFs live in Google Drive; their links come from the DOWNLOAD_LINKS
+// script property (see the header), never from this file.
+var DOWNLOAD_KEYS = ["story", "coloring", "potty", "bedtime", "brushing"];
+var PRINTABLES_KEYS = ["coloring"]; // what a printables-only request may download
 var SENDER_GROUP_ID = "egGW5G"; // Sender group ID for the Squish List
 var SENDER_SENDS_WELCOME = false; // true once the Sender welcome automation is live
 var SHEET_NAME = ""; // empty = first sheet tab
@@ -225,7 +235,7 @@ function doPost(e) {
     try {
       // The same address within six hours: nothing new to do.
       if (cache.get(seenKey)) {
-        return reply({ ok: true });
+        return reply({ ok: true, downloads: downloadsFor(purpose) });
       }
       var signups = bumpHourly("signups");
       if (signups > LIMITS.signupsPerHour * 4) {
@@ -254,7 +264,7 @@ function doPost(e) {
     }
 
     notifyWes(email, firstName, source, page, result, mayEmail);
-    return reply({ ok: true });
+    return reply({ ok: true, downloads: downloadsFor(purpose) });
   } catch (err) {
     console.error("Squish subscribe failed: " + err);
     return reply({ ok: false, error: "server_error" });
@@ -467,6 +477,14 @@ function sendWelcome(email, firstName, status) {
       "Add the script property POSTAL_ADDRESS (Project Settings > Script properties) so welcome emails can go out. Rows show \"" + HELD + "\" until then.");
     return false;
   }
+  var links = downloadLinks();
+  if (!links.story || !links.coloring) {
+    limitNote("no-links", "Squish: welcome emails held (download links not set)",
+      "Add the script property DOWNLOAD_LINKS with the Google Drive links of the free story and coloring pages, so welcome emails can go out. Rows show \"" + HELD + "\" until then.");
+    return false;
+  }
+  var STORY_URL = links.story;
+  var PRINTABLES_URL = links.coloring;
   var hello = firstName ? "Hi " + firstName + "," : "Hi there,";
   var subscribed = status === "Subscribed";
   var lines = [hello, ""];
@@ -783,6 +801,42 @@ function safeEqual(a, b) {
   return diff === 0;
 }
 
+/**
+ * The Drive share links of the free PDFs, from the DOWNLOAD_LINKS property.
+ * Only https://drive.google.com/ and https://docs.google.com/ links are kept,
+ * so a typo can't put a strange link in front of subscribers.
+ */
+function downloadLinks() {
+  var raw = getProp("DOWNLOAD_LINKS");
+  if (!raw) { return {}; }
+  var parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    console.warn("DOWNLOAD_LINKS is not valid JSON: " + err);
+    return {};
+  }
+  var out = {};
+  DOWNLOAD_KEYS.forEach(function (key) {
+    var url = parsed && typeof parsed[key] === "string" ? parsed[key].trim() : "";
+    if (/^https:\/\/(drive|docs)\.google\.com\/[^\s"'<>]+$/.test(url)) {
+      out[key] = url;
+    } else if (url) {
+      console.warn("DOWNLOAD_LINKS." + key + " is not a Google Drive link; skipped");
+    }
+  });
+  return out;
+}
+
+/** The links a successful request may see: all of them for the Squish List, the coloring pages for printables. */
+function downloadsFor(purpose) {
+  var links = downloadLinks();
+  var keys = purpose === "printables" ? PRINTABLES_KEYS : DOWNLOAD_KEYS;
+  var out = {};
+  keys.forEach(function (key) { if (links[key]) { out[key] = links[key]; } });
+  return out;
+}
+
 function getProp(name) {
   return PropertiesService.getScriptProperties().getProperty(name);
 }
@@ -842,6 +896,8 @@ function testSetup() {
   console.log("Quota left today: " + MailApp.getRemainingDailyQuota());
   console.log("Emails paused: " + emailsPaused());
   console.log("Postal address set: " + (getProp("POSTAL_ADDRESS") ? "yes" : "NO - add the POSTAL_ADDRESS script property, or welcome emails stay held"));
+  var links = downloadLinks();
+  console.log("Download links set: " + DOWNLOAD_KEYS.map(function (k) { return k + (links[k] ? " yes" : " NO"); }).join(", "));
   console.log("Bot check (Turnstile): " + (getProp("TURNSTILE_SECRET") ? "on" : "off (no TURNSTILE_SECRET)"));
   console.log("Example unsubscribe link: " + unsubscribeUrl(NOTIFY_EMAIL));
 }

@@ -104,5 +104,14 @@
     });
   }
 
-  window.SquishGuard = { token: token, enabled: function () { return !!SITE_KEY; } };
+  // The free PDFs live in Google Drive, not in this public repo. A successful
+  // sign-up answers with their links (reply.downloads); this builds the link,
+  // or returns "" when the reply has none (the email still carries them).
+  function download(reply, key, text, cls) {
+    var url = reply && reply.downloads && reply.downloads[key];
+    if (typeof url !== "string" || !/^https:\/\/(drive|docs)\.google\.com\/[^\s"'<>]+$/.test(url)) { return ""; }
+    return '<a class="' + (cls || "download") + '" href="' + url + '" target="_blank" rel="noopener">' + text + "</a>";
+  }
+
+  window.SquishGuard = { token: token, download: download, enabled: function () { return !!SITE_KEY; } };
 })();

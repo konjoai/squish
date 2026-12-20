@@ -2472,8 +2472,9 @@
             SL.markJoined();
             form.hidden = true;
             later.textContent = "Close";
+            var storyLink = window.SquishGuard ? window.SquishGuard.download(d, "story", "Read the free story", "printable-link") : "";
             success.innerHTML = "You're on the Squish List! " +
-              '<a class="printable-link" href="downloads/how-squish-met-lilyan.pdf" download>Download the free story (PDF)</a>' +
+              (storyLink || "Check your email for the free story.") +
               '<br><a href="https://www.amazon.com/Wesley-Scholl/e/B0FP9FJWYK" target="_blank" rel="noopener">Follow Wes on Amazon</a> to get an email when a new Squish book comes out.';
             success.hidden = false;
           })
@@ -2519,8 +2520,9 @@
             if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); }
             SL.markJoined();
             qForm.hidden = true;
+            var qStoryLink = window.SquishGuard ? window.SquishGuard.download(d, "story", "Read the free story", "printable-link") : "";
             qSuccess.innerHTML = "You're on the Squish List! " +
-              '<a class="printable-link" href="downloads/how-squish-met-lilyan.pdf" download>Download the free story (PDF)</a>' +
+              (qStoryLink || "Check your email for the free story.") +
               '<br><a href="https://www.amazon.com/Wesley-Scholl/e/B0FP9FJWYK" target="_blank" rel="noopener">Follow Wes on Amazon</a> to get an email when a new Squish book comes out.';
             qSuccess.hidden = false;
           })
@@ -2561,7 +2563,7 @@
       // text/plain avoids a CORS preflight, which Apps Script cannot answer.
       return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
-        .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } });
+        .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } return d; });
     }
     var errorEl = document.getElementById("email-error");
     var successEl = document.getElementById("form-success");
@@ -2576,15 +2578,15 @@
       errorEl.hidden = true;
     }
 
-    function showSuccess() {
+    function showSuccess(d) {
+      var guard = window.SquishGuard;
+      var coloring = guard ? guard.download(d, "coloring", "Open them now &darr;", "printable-link") : "";
+      var story = guard ? guard.download(d, "story", "Read your free story, How Squish Met Lilyan &darr;", "printable-link") : "";
       form.hidden = true;
       successEl.innerHTML =
         "Thanks! Check your inbox for the coloring pages." +
-        '<br><a class="printable-link" href="downloads/squish-lilyan-coloring-pages.pdf" download>' +
-        "Download them now &darr;</a>" +
-        (document.getElementById("printables-optin").checked
-          ? '<br><a class="printable-link" href="downloads/how-squish-met-lilyan.pdf" download>Download your free story, How Squish Met Lilyan &darr;</a>'
-          : "");
+        (coloring ? "<br>" + coloring : "") +
+        (story ? "<br>" + story : "");
       successEl.hidden = false;
     }
 
@@ -2610,9 +2612,9 @@
         purpose: "printables",
         website: honeypotInput ? honeypotInput.value : ""
       })
-        .then(function () {
+        .then(function (d) {
           if (optInInput && optInInput.checked) { SL.markJoined(); }
-          showSuccess();
+          showSuccess(d);
         })
         .catch(function (err) {
           console.error("[squish.run/books] printables signup failed:", err);
