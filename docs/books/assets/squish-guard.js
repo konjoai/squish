@@ -3,6 +3,11 @@
  *
  * Usage, inside a submit handler:
  *   SquishGuard.token(form).then(function (token) { payload.cfToken = token; ... });
+ *   SquishGuard.token(form, "contact") for the contact form.
+ *
+ * Each token carries an action ("signup" by default, or "contact"), and the
+ * Apps Script only accepts a token whose action matches the request type.
+ * A fresh widget is rendered for every submit, so a retry never reuses a token.
  *
  * SITE_KEY is Turnstile's public site key (safe to publish). While it is empty
  * the check is off: token() resolves to "" straight away and no Cloudflare
@@ -15,7 +20,7 @@
 (function () {
   "use strict";
 
-  var SITE_KEY = "";
+  var SITE_KEY = "0x4AAAAAAG4QJoAs4uyfQp2n";
   var API_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__squishGuardReady";
   var TIMEOUT_MS = 30000;
   var loading = null;
@@ -43,7 +48,10 @@
   }
 
   /** Resolves to a fresh one-time token for this form, or "" if unavailable. */
-  function token(form) {
+  var ACTIONS = { signup: true, contact: true };
+
+  function token(form, action) {
+    var widgetAction = ACTIONS[action] ? action : "signup";
     return load().then(function (turnstile) {
       if (!turnstile || !form) {
         return "";
@@ -71,6 +79,7 @@
         try {
           var id = turnstile.render(box, {
             sitekey: SITE_KEY,
+            action: widgetAction,
             appearance: "interaction-only",
             callback: function (value) { finish(value); },
             "error-callback": function () { finish(""); return true; },
