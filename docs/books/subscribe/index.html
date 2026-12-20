@@ -160,7 +160,7 @@
       // text/plain avoids a CORS preflight, which Apps Script cannot answer.
       return fetch(SHEET_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
-        .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } });
+        .then(function (d) { if (!d || d.ok !== true) { throw new Error("sheet endpoint: " + (d && d.error)); } return d; });
     }
 
     form.addEventListener("submit", function (event) {
@@ -172,13 +172,15 @@
       button.disabled = true;
       button.textContent = "Joining...";
       send({ firstName: nameInput.value.trim(), email: email, src: src, page: window.location.href, consent: true, website: websiteInput.value })
-        .then(function () {
+        .then(function (d) {
           try { localStorage.setItem("squishList.joined", String(Date.now())); } catch (e) { console.warn("[subscribe] could not save joined flag:", e); }
           form.hidden = true;
           var name = nameInput.value.trim();
           successEl.innerHTML = "You're on the Squish List" + (name ? ", " + name.replace(/[<>&"]/g, "") : "") + "!" +
-            '<br><a class="download" href="../downloads/how-squish-met-lilyan.pdf" download>Download the free story (PDF)</a>' +
-            '<span class="note">A welcome email is on its way too. <a href="../downloads/squish-lilyan-coloring-pages.pdf">Grab the coloring pages</a> or <a href="../#books">meet the books</a>. <a href="https://www.amazon.com/Wesley-Scholl/e/B0FP9FJWYK" target="_blank" rel="noopener">Follow Wes on Amazon</a> to hear about new Squish books.</span>';
+            (window.SquishGuard ? "<br>" + window.SquishGuard.download(d, "story", "Read the free story") : "") +
+            '<span class="note">A welcome email is on its way too. ' +
+            (window.SquishGuard ? window.SquishGuard.download(d, "coloring", "Grab the coloring pages", "note-link") : "") +
+            ' or <a href="../#books">meet the books</a>. <a href="https://www.amazon.com/Wesley-Scholl/e/B0FP9FJWYK" target="_blank" rel="noopener">Follow Wes on Amazon</a> to hear about new Squish books.</span>';
           successEl.hidden = false;
         })
         .catch(function (err) {
