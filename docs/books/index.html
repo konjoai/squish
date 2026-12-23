@@ -581,10 +581,15 @@
   .press-copy { font-size: 16px; font-weight: 600; color: #4A3B52; margin: 0 0 12px; }
   .press-link { font-weight: 800; color: #7B3FBF; }
   @media (max-width: 600px) { .press-body { flex-direction: column; text-align: center; } }
-  .videos-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(24px,2.8vw,34px); line-height: 1.1; color: #39205C; margin: 56px 0 8px; }
-  .videos-intro { font-size: 16px; font-weight: 600; color: #4A3B52; margin: 0 auto 24px; max-width: 60ch; }
+  .videos-section { background: #EAF6FF; padding: 90px 0; }
+  .videos-container { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+  .videos-head { display: flex; align-items: center; justify-content: center; gap: 28px; margin-bottom: 36px; }
+  .videos-mascot { width: 150px; height: auto; flex: none; }
+  .videos-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(30px,3.6vw,46px); line-height: 1.05; color: #39205C; margin: 16px 0 10px; }
+  .videos-intro { font-size: 17px; font-weight: 600; color: #4A3B52; margin: 0; max-width: 52ch; }
+  @media (max-width: 700px) { .videos-head { flex-direction: column; text-align: center; gap: 12px; } .videos-mascot { width: 120px; } }
   .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; text-align: left; }
-  .video-card { background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 18px 40px rgba(138,90,0,.12); }
+  .video-card { background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 18px 40px rgba(57,32,92,.12); }
   .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #1C1A40; }
   .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .video-title { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; color: #39205C; margin: 14px 4px 4px; }
@@ -967,6 +972,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <a href="#books" class="nav-link">Books</a>
       <a href="#reading-order" class="nav-link">Reading Order</a>
+      <a href="#read-alouds" class="nav-link">Videos</a>
       <a href="#printables" class="nav-link">Free Printables</a>
       <a href="#about" class="nav-link">About</a>
       <a href="subscribe/" class="nav-cta nav-cta--join">Join the Squish List</a>
@@ -1139,24 +1145,48 @@
         <p class="press-copy">Ivana Poku suggests reading one day of the 12 Days of Christmas with Squish each night from December 13, so the book ends on Christmas Eve.</p>
         <a class="press-link" href="https://mumsjourney.com/not-feeling-christmassy-as-a-mum/" target="_blank" rel="noopener">Read the post &rarr;</a>
       </div>
-      <div data-reveal>
-        <h3 class="videos-heading">Watch a Squish story read aloud</h3>
-        <p class="videos-intro">Books Beyond Borders read two of our holiday books on YouTube. Press play and read along with your little one.</p>
+    </div>
+  </section>
+
+  <!-- ============ read-aloud videos ============ -->
+  <section id="read-alouds" class="videos-section" aria-labelledby="read-alouds-heading">
+    <div class="videos-container">
+      <div data-reveal class="videos-head">
+        <img src="assets/squish-mascot-hello.png" alt="" class="videos-mascot" width="500" height="500" loading="lazy" decoding="async">
+        <div>
+          <span class="eyebrow eyebrow--violet">Read-aloud videos</span>
+          <h2 class="videos-heading" id="read-alouds-heading">Press play for story time</h2>
+          <p class="videos-intro">Storytellers on YouTube read Squish books aloud. Pick a video and follow along with your little one.</p>
+        </div>
       </div>
       <div class="video-grid" data-reveal>
         <div class="video-card">
           <div class="video-frame">
-            <iframe src="https://www.youtube-nocookie.com/embed/4QnUb0982mM" title="Learning to Trick-or-Treat with Squish read aloud by Books Beyond Borders" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe src="https://www.youtube-nocookie.com/embed/tLbG0IEIzO0" title="Learning the 12 Days of Christmas with Squish read aloud by Books Beyond Borders" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
-          <h4 class="video-title">Learning to Trick-or-Treat with Squish</h4>
-          <p class="video-credit">Read aloud by <a href="https://www.youtube.com/@Books-BeyondBorders" target="_blank" rel="noopener">Books Beyond Borders</a> &middot; <a href="https://youtu.be/4QnUb0982mM" target="_blank" rel="noopener">Watch on YouTube</a></p>
+          <h3 class="video-title">Learning the 12 Days of Christmas with Squish</h3>
+          <p class="video-credit">Read aloud by <a href="https://www.youtube.com/@Books-BeyondBorders" target="_blank" rel="noopener">Books Beyond Borders</a> &middot; <a href="https://youtu.be/tLbG0IEIzO0" target="_blank" rel="noopener" aria-label="Watch Learning the 12 Days of Christmas with Squish by Books Beyond Borders on YouTube">Watch on YouTube</a></p>
+        </div>
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/QT3IURVAL4I" title="Learning the 12 Days of Christmas with Squish read aloud by Mr. L_ementary" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <h3 class="video-title">Learning the 12 Days of Christmas with Squish</h3>
+          <p class="video-credit">Read aloud by <a href="https://www.youtube.com/@Mr.L_ementary" target="_blank" rel="noopener">Mr. L_ementary</a> &middot; <a href="https://youtu.be/QT3IURVAL4I" target="_blank" rel="noopener" aria-label="Watch Learning the 12 Days of Christmas with Squish by Mr. L_ementary on YouTube">Watch on YouTube</a></p>
         </div>
         <div class="video-card">
           <div class="video-frame">
             <iframe src="https://www.youtube-nocookie.com/embed/IQfujKpKLQ4" title="Learning to Give Thanks with Squish read aloud by Books Beyond Borders" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
-          <h4 class="video-title">Learning to Give Thanks with Squish</h4>
-          <p class="video-credit">Read aloud by <a href="https://www.youtube.com/@Books-BeyondBorders" target="_blank" rel="noopener">Books Beyond Borders</a> &middot; <a href="https://youtu.be/IQfujKpKLQ4" target="_blank" rel="noopener">Watch on YouTube</a></p>
+          <h3 class="video-title">Learning to Give Thanks with Squish</h3>
+          <p class="video-credit">Read aloud by <a href="https://www.youtube.com/@Books-BeyondBorders" target="_blank" rel="noopener">Books Beyond Borders</a> &middot; <a href="https://youtu.be/IQfujKpKLQ4" target="_blank" rel="noopener" aria-label="Watch Learning to Give Thanks with Squish by Books Beyond Borders on YouTube">Watch on YouTube</a></p>
+        </div>
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/4QnUb0982mM" title="Learning to Trick-or-Treat with Squish read aloud by Books Beyond Borders" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <h3 class="video-title">Learning to Trick-or-Treat with Squish</h3>
+          <p class="video-credit">Read aloud by <a href="https://www.youtube.com/@Books-BeyondBorders" target="_blank" rel="noopener">Books Beyond Borders</a> &middot; <a href="https://youtu.be/4QnUb0982mM" target="_blank" rel="noopener" aria-label="Watch Learning to Trick-or-Treat with Squish by Books Beyond Borders on YouTube">Watch on YouTube</a></p>
         </div>
       </div>
     </div>
@@ -2164,6 +2194,7 @@
   <div class="footer-links">
     <a href="#books">Books</a>
     <a href="#reading-order">Reading Order</a>
+    <a href="#read-alouds">Read-Aloud Videos</a>
     <a href="#printables">Free Printables</a>
     <a href="#about">About</a>
     <a href="#press">In the News</a>
