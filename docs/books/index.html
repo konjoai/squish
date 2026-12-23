@@ -96,11 +96,11 @@
   @media (max-width: 1150px) { .side-mascot { display: none; } }
 
   /* ============ hover interactions: cards, pills, buttons ============ */
-  .book-card, .loyalty-card, .idea-card, .friend-card, .about-card,
+  .book-card, .loyalty-card, .idea-card, .about-card,
   .stat-card, .faq-item, .format-row, .audience-card, .order-thumb-link {
     transition: transform .22s ease, box-shadow .22s ease;
   }
-  .book-card:hover, .loyalty-card:hover, .idea-card:hover, .friend-card:hover,
+  .book-card:hover, .loyalty-card:hover, .idea-card:hover,
   .about-card:hover, .stat-card:hover, .faq-item:hover, .format-row:hover,
   .audience-card:hover, .order-thumb-link:hover {
     transform: translateY(-6px);
@@ -261,12 +261,7 @@
   @media (prefers-reduced-motion: reduce) { .cover-row { overflow-x: auto; } .cover-set[aria-hidden] { display: none; } .cover-pause { display: none; } }
 
   /* ============ meet the friends ============ */
-  .friends { background: #FFF6EC; padding: 95px 0; }
-  .friends-grid {
-    max-width: 1160px; margin: 0 auto; padding: 0 28px;
-    display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
-    gap: 32px; align-items: center;
-  }
+  .friends { padding: 95px 0; background: linear-gradient(180deg,#FFF6EC 0%,#F6EEFF 100%); }
   .eyebrow {
     display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 800;
     font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: 7px 16px; border-radius: 999px;
@@ -275,19 +270,53 @@
   .eyebrow--violet { color: #7B3FBF; background: #E6D6FA; }
   .eyebrow--amber { color: #8A5A00; background: #FFEEB8; }
   .eyebrow--pink { color: #962457; background: #FBD7E6; }
-  .friends-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(32px,3.6vw,46px); line-height: 1.05; color: #39205C; margin: 16px 0 0; }
-  .friends-lead { margin: 14px 0 0; max-width: 36ch; font-size: 18px; font-weight: 600; color: #6B5580; }
-  .friends-cards { display: flex; gap: 18px; flex-wrap: wrap; }
-  .friend-card { flex: 1 1 200px; background: #fff; border-radius: 24px; padding: 24px; text-align: center; }
-  .friend-card--squish { border: 3px solid #EBDCFA; box-shadow: 0 12px 26px rgba(123,63,191,.1); }
-  .friend-card--lilyan { border: 3px solid #FFE0EC; box-shadow: 0 12px 26px rgba(255,125,174,.14); }
-  .friend-avatar { width: 96px; height: 96px; object-fit: contain; margin: 0 auto 12px; }
-  .friend-avatar--squish { animation: floaty 6.5s ease-in-out infinite; }
-  .friend-avatar--lilyan { animation: floaty2 7.5s ease-in-out infinite; }
-  .friend-name { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 21px; margin: 0 0 6px; }
-  .friend-name--squish { color: #7B3FBF; }
-  .friend-name--lilyan { color: #D94F8B; }
-  .friend-desc { margin: 0; font-size: 15px; font-weight: 600; color: #6B5580; }
+  .friends-wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .friends-head { text-align: center; margin-bottom: 36px; }
+  .friends-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(34px,4.2vw,54px); line-height: 1.05; color: #39205C; margin: 16px 0 0; }
+  .friends-lead { margin: 12px auto 0; max-width: 46ch; font-size: 19px; font-weight: 600; color: #5B4470; text-wrap: balance; }
+  .pal { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 28px 44px; align-items: center; border-radius: 36px; padding: clamp(22px,3.6vw,48px); }
+  .pal + .pal { margin-top: 28px; }
+  .pal--squish { background: #E6D6FA; }
+  .pal--lilyan { background: #FFE0EC; }
+  .pal-stage { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 28px; background: radial-gradient(circle at 50% 45%,#fff 0%,#F6EEFF 62%,#DCC6F7 100%); }
+  .pal-stage img { width: 80%; height: auto; }
+  .pal-stage--lilyan { background: radial-gradient(circle at 50% 45%,#fff 0%,#FFF3F8 62%,#FFC9DD 100%); }
+  .pal-stage--lilyan img { width: auto; height: 88%; max-height: 420px; }
+  .pal-pop { position: absolute; top: 5%; left: 5%; padding: 8px 20px; border-radius: 999px; background: #fff; color: #7B3FBF; font-family: 'Baloo 2', sans-serif; font-weight: 800;
+    font-size: clamp(24px,3vw,36px); line-height: 1.1; box-shadow: 0 8px 18px rgba(75,45,111,.2); opacity: 0; transform: rotate(-8deg); }
+  .pal-stage.is-pop img { animation: pal-in .5s cubic-bezier(.3,1.6,.5,1); }
+  .pal-stage.is-pop .pal-pop { animation: pal-pop 1.1s ease-out; }
+  @keyframes pal-in { 0% { transform: scale(.3) rotate(-14deg); } 100% { transform: none; } }
+  @keyframes pal-pop { 0% { opacity: 0; transform: scale(.4) rotate(-8deg); } 20%,70% { opacity: 1; transform: scale(1.08) rotate(-8deg); } 100% { opacity: 0; transform: scale(1) rotate(-8deg); } }
+  .pal-name { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(27px,3vw,38px); line-height: 1.08; margin: 0 0 12px; color: #4B2D6F; }
+  .pal--lilyan .pal-name { color: #8E2255; }
+  .pal-text p { margin: 0 0 12px; max-width: 58ch; font-size: 17px; font-weight: 600; line-height: 1.5; color: #43305A; }
+  .pal-try { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+  .pal-btn { flex: none; min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #FFD34D; color: #3B1F5C; box-shadow: 0 6px 0 #E0AB00; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; cursor: pointer; }
+  .pal-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #E0AB00; }
+  .pal-now { flex: 1; min-height: 76px; margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; color: #43305A; display: flex; flex-direction: column; justify-content: center; }
+  .pal-text a, .pal-now a, .scene a { color: #5A2794; font-weight: 800; }
+  .forms, .scenes, .says { list-style: none; margin: 0; padding: 0; }
+  .forms { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 10px; }
+  .form-btn { width: 100%; padding: 8px 4px 6px; border: 3px solid transparent; border-radius: 18px; background: rgba(255,255,255,.72); color: #4B2D6F; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .form-btn img { display: block; width: 80%; height: auto; margin: 0 auto 2px; }
+  .form-btn:hover { background: #fff; }
+  .form-btn[aria-pressed="true"] { background: #fff; border-color: #7B3FBF; }
+  .says { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+  .says li { padding: 9px 16px; border-radius: 18px 18px 18px 4px; background: #fff; color: #8E2255; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; }
+  .scenes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+  .scene img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px; }
+  .scene h4 { margin: 12px 0 2px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; color: #8E2255; }
+  .scene p { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; line-height: 1.42; color: #43305A; }
+  .scene a { display: inline-block; padding: 4px 0; font-size: 15px; }
+  @media (max-width: 900px) { .forms { grid-template-columns: repeat(5,minmax(0,1fr)); } .scenes { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 760px) {
+    .friends { padding: 64px 0; } .friends-wrap { padding: 0 14px; }
+    .pal { grid-template-columns: minmax(0,1fr); border-radius: 28px; }
+    .pal-stage { width: min(100%,300px); margin: 0 auto; } .pal--squish .pal-text { order: 3; } .pal { gap: 18px; } .pal--lilyan { gap: 26px; }
+    .pal-btn { padding: 0 22px; font-size: 18px; }
+    .form-btn { font-size: 12px; padding-inline: 0; } .forms { gap: 7px; } .scenes { gap: 18px 12px; }
+  }
 
   /* ============  the books ============ */
   .books-section { background: #F4EAFF; padding: 105px 0; }
@@ -434,16 +463,6 @@
   .faq-section .side-mascot { display: none; }
   .book-formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .book-formats .format-chip { font-size: 13px; padding: 7px 12px; }
-  .friends { background: linear-gradient(180deg,#FFF6EC 0%,#F6EEFF 100%); }
-  .friend-card { position: relative; padding: 30px 24px 26px; }
-  .friend-card--squish { background: linear-gradient(180deg,#F6EEFF 0%,#fff 60%); }
-  .friend-card--lilyan { background: linear-gradient(180deg,#FFF0F6 0%,#fff 60%); }
-  .friend-avatar--squish { width: 132px !important; height: auto !important; }
-  .friend-avatar--lilyan { width: auto !important; height: 150px !important; }
-  .friend-says { display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px;
-    padding: 5px 14px; border-radius: 999px; margin: 10px 0 8px; }
-  .friend-says--squish { background: #7B3FBF; color: #fff; }
-  .friend-says--lilyan { background: #B8326E; color: #fff; }
   .audience-card { border-top: 8px solid #2C56A8; }
   .audience-card:nth-child(2) { border-top-color: #7B3FBF; }
   .audience-card:nth-child(2) .audience-card-title { color: #7B3FBF; }
@@ -1085,26 +1104,86 @@
   </section>
 
   <!-- ============ meet the friends ============ -->
-  <section class="friends">
-    <div class="friends-grid">
-      <div data-reveal>
+  <section class="friends" id="friends" aria-labelledby="friends-heading">
+    <div class="friends-wrap">
+      <div data-reveal class="friends-head">
         <span class="eyebrow eyebrow--purple">Meet the friends</span>
-        <h2 class="friends-heading">Squish &amp; Lilyan</h2>
-        <p class="friends-lead">The same two friends turn up in every book, so the world feels familiar from page one.</p>
+        <h2 class="friends-heading" id="friends-heading">Squish &amp; Lilyan</h2>
+        <p class="friends-lead">One asks all the questions. The other can turn into the answer. They’re best friends in every book.</p>
       </div>
-      <div data-reveal class="friends-cards">
-        <div class="friend-card friend-card--squish">
-          <img src="assets/squish-mascot.png" alt="Squish, a happy purple cube character" class="friend-avatar friend-avatar--squish" width="313" height="294" loading="lazy" decoding="async">
-          <span class="friend-says friend-says--squish">“POP!”</span>
-          <h3 class="friend-name friend-name--squish">Squish</h3>
-          <p class="friend-desc">A happy, squishy purple block who loves to learn. He’s a shapeshifter, so with one big POP! he can turn into any shape. Curious, a little silly, and up for whatever Lilyan has planned.</p>
+
+      <div data-reveal class="pal pal--squish">
+        <div class="pal-play">
+        <div class="pal-stage" id="pal-stage">
+          <span class="pal-pop" aria-hidden="true">POP!</span>
+          <img src="assets/friends/squish.webp" alt="Squish, a smiling purple block with short arms and legs" id="pal-img" width="480" height="480" loading="lazy" decoding="async">
         </div>
-        <div class="friend-card friend-card--lilyan">
-          <img src="assets/lilyan-mascot.png" alt="Lilyan, a curious little girl in a heart sweater" class="friend-avatar friend-avatar--lilyan" width="500" height="1192" loading="lazy" decoding="async">
-          <span class="friend-says friend-says--lilyan">“Why do we…?”</span>
-          <h3 class="friend-name friend-name--lilyan">Lilyan</h3>
-          <p class="friend-desc">Curious, brave, and always asking why. She notices everything, and she's not afraid to ask Squish about it.</p>
+          <div class="pal-try">
+            <button type="button" class="pal-btn" id="pal-btn">Say POP!</button>
+            <p class="pal-now" id="pal-now" role="status"><span id="pal-line">Tap the button. What will Squish be next?</span> <a id="pal-book" href="#book-shapes" hidden>See the book</a></p>
+          </div>
         </div>
+        <div class="pal-text">
+          <h3 class="pal-name">Squish, the shapeshifter</h3>
+          <p>Squish is a happy, squishy, purple block who loves to learn. He is soft like a pillow, a little bit silly, and always ready to play.</p>
+          <p>His big trick is shapeshifting. When Lilyan wants to know what a circle is, he doesn’t just tell her. <strong>POP!</strong> He turns into one. He has been letters, shapes, a pumpkin and a wagon, and you get to guess what comes next.</p>
+          <p>However he changes, he is still Squish: same purple, same rosy cheeks, same big smile.</p>
+        </div>
+        <ul class="forms" aria-label="Things Squish can turn into">
+            <li><button type="button" class="form-btn" data-line="Squish is Squish! A happy, squishy, purple block." data-book="" aria-pressed="true"><img src="assets/friends/squish.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Squish</span></button></li>
+            <li><button type="button" class="form-btn" data-line="Round and round he goes!" data-book="shapes" aria-pressed="false"><img src="assets/friends/circle.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Circle</span></button></li>
+            <li><button type="button" class="form-btn" data-line="He has five points and one big smile." data-book="shapes" aria-pressed="false"><img src="assets/friends/star.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Star</span></button></li>
+            <li><button type="button" class="form-btn" data-line="He matches the heart on Lilyan’s sweater." data-book="shapes" aria-pressed="false"><img src="assets/friends/heart.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Heart</span></button></li>
+            <li><button type="button" class="form-btn" data-line="Three points, like a slice of pizza." data-book="shapes" aria-pressed="false"><img src="assets/friends/triangle.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Triangle</span></button></li>
+            <li><button type="button" class="form-btn" data-line="His costume for trick-or-treating." data-book="halloween" aria-pressed="false"><img src="assets/friends/pumpkin.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Pumpkin</span></button></li>
+            <li><button type="button" class="form-btn" data-line="Hop in, toys! It’s clean-up time." data-book="cleanup" aria-pressed="false"><img src="assets/friends/wagon.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Wagon</span></button></li>
+            <li><button type="button" class="form-btn" data-line="Fold him from one square of paper." data-book="origami" aria-pressed="false"><img src="assets/friends/bear.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Bear</span></button></li>
+            <li><button type="button" class="form-btn" data-line="A paper house with a smile." data-book="origami" aria-pressed="false"><img src="assets/friends/house.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>House</span></button></li>
+            <li><button type="button" class="form-btn" data-line="A paper swan with a long, tall neck." data-book="origami" aria-pressed="false"><img src="assets/friends/swan.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Swan</span></button></li>
+        </ul>
+      </div>
+
+      <div data-reveal class="pal pal--lilyan">
+        <div class="pal-stage pal-stage--lilyan">
+          <img src="assets/lilyan-mascot-wave.webp" alt="Lilyan waving, in a cream sweater with a pink heart" width="461" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="pal-text">
+          <h3 class="pal-name">Lilyan, the question asker</h3>
+          <p>Lilyan is a happy, curious little girl who loves to ask questions and try new things. You’ll know her by her brown bob, her blue sneakers and the heart on her sweater.</p>
+          <p>She sounds a lot like the toddler on your lap. She wants to know why. She wants to do it all by herself. And sometimes she does not want to clean up. Squish never minds. He just finds a sillier way to try it.</p>
+          <ul class="says" aria-label="Things Lilyan says in the books">
+            <li>“Why do we brush our teeth?”</li>
+            <li>“What’s the weather like today?”</li>
+            <li>“No, I don’t want to clean up!”</li>
+          </ul>
+          <p class="pal-real">There’s a real Lilyan, too. She’s the author’s daughter, and she asked for these stories first. <a href="#about">Read how it started</a></p>
+        </div>
+        <ul class="scenes" aria-label="Lilyan in the books">
+          <li class="scene">
+            <img src="assets/friends/lilyan-asks.webp" alt="Lilyan points at a purple question mark while Squish changes from a star into an egg shape" width="560" height="420" loading="lazy" decoding="async">
+            <h4>She asks</h4>
+            <p>“What shape will Squish be next?” Guess with her before you turn the page.</p>
+            <a href="#book-shapes">Learning Shapes</a>
+          </li>
+          <li class="scene">
+            <img src="assets/friends/lilyan-dresses-up.webp" alt="Lilyan in a witch hat claps for Squish, who is a purple pumpkin, beside a puppy and a kitten" width="560" height="420" loading="lazy" decoding="async">
+            <h4>She dresses up</h4>
+            <p>A witch’s hat, a purple cape and a pumpkin for a best friend.</p>
+            <a href="#book-halloween">Learning to Trick-or-Treat</a>
+          </li>
+          <li class="scene">
+            <img src="assets/friends/lilyan-plays.webp" alt="Lilyan puts a doll into Squish, who is a purple wagon, in her bedroom" width="560" height="420" loading="lazy" decoding="async">
+            <h4>She plays</h4>
+            <p>Even putting toys away is a game when your best friend is the wagon.</p>
+            <a href="#book-cleanup">Learning to Clean Up</a>
+          </li>
+          <li class="scene">
+            <img src="assets/friends/lilyan-explores.webp" alt="Lilyan in a sun hat waves beside Squish, who holds a rainbow umbrella" width="560" height="420" loading="lazy" decoding="async">
+            <h4>She explores</h4>
+            <p>Sun hat or snow boots? She learns what to wear for every kind of day.</p>
+            <a href="#book-weather">Learning Weather</a>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -2169,6 +2248,30 @@
     "use strict";
 
     document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+    // Meet the friends: tap POP! (or a picture) and Squish changes.
+    (function () {
+      var stage = document.getElementById("pal-stage"), img = document.getElementById("pal-img");
+      var line = document.getElementById("pal-line"), book = document.getElementById("pal-book");
+      var btns = [].slice.call(document.querySelectorAll(".form-btn")), at = 0;
+      if (!stage || !btns.length) return;
+      function show(i) {
+        at = i;
+        var b = btns[i], name = b.textContent.trim();
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        img.src = b.querySelector("img").getAttribute("src");
+        img.alt = i ? "Squish as a " + name.toLowerCase() : "Squish, a smiling purple block with short arms and legs";
+        line.textContent = (i ? name + "! " : "") + b.dataset.line;
+        book.hidden = !b.dataset.book;
+        if (b.dataset.book) {
+          book.href = "#book-" + b.dataset.book;
+          book.textContent = "See " + document.querySelector("#book-" + b.dataset.book + " .book-title").textContent;
+        }
+        stage.classList.remove("is-pop"); void stage.offsetWidth; stage.classList.add("is-pop");
+      }
+      document.getElementById("pal-btn").addEventListener("click", function () { show((at + 1) % btns.length); });
+      btns.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
+    })();
 
     // Cover wall: pause button (WCAG 2.2.2).
     var coverPause = document.getElementById("cover-pause");
