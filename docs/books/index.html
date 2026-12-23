@@ -192,7 +192,7 @@
     border-radius: 50%; background: #B98CF0; opacity: .3; filter: blur(95px);
     animation: drift 18s ease-in-out infinite 4s;
   }
-  .hero-top { position: relative; max-width: 1160px; margin: 0 auto; padding: 0 28px; text-align: center; }
+  .hero-top { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 28px; text-align: center; }
   .hero-badge {
     display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 800;
     font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
@@ -200,7 +200,7 @@
   }
   .hero-title {
     font-family: 'Baloo 2', sans-serif; font-weight: 800;
-    font-size: clamp(40px,5.4vw,74px); line-height: .99; letter-spacing: -.02em;
+    font-size: clamp(38px,5vw,66px); line-height: .99; letter-spacing: -.02em;
     color: #39205C; margin: 22px 0 0; text-wrap: balance;
   }
   .hero-subhead {
@@ -219,6 +219,10 @@
     padding: 18px 32px; border-radius: 999px; box-shadow: inset 0 0 0 3px rgba(75,45,111,.28);
     display: inline-block;
   }
+  .hero-pal { position: absolute; height: auto; pointer-events: none; filter: drop-shadow(0 14px 20px rgba(75,45,111,.28)); }
+  .hero-pal--lilyan { width: clamp(84px,9.6vw,128px); left: 36px; bottom: 6px; animation: floaty2 7.5s ease-in-out infinite; }
+  .hero-pal--squish { width: clamp(120px,14vw,180px); right: 20px; bottom: 34px; animation: floaty 6s ease-in-out infinite; }
+  @media (max-width: 1000px) { .hero-pal--lilyan { width: 76px; bottom: 0; } .hero-pal--squish { width: 118px; bottom: 4px; } .hero-subhead { max-width: calc(100% - 210px); } }
   .cover-wall { --w: max(clamp(132px,17vw,220px),12vw); --g: clamp(12px,1.4vw,20px); position: relative; margin-top: 18px; padding: 26px 0 84px; }
   .cover-tilt { transform: rotate(-3deg) scale(1.04); }
   .cover-row { overflow: hidden; padding: 10px 0 14px; }
@@ -236,15 +240,23 @@
   .is-paused .cover-pause .i-play { display: inline; }
   .cover-pause:hover { background: #39205C; }
   .book-card { scroll-margin-top: 96px; }
-  @media (max-width: 600px) {
+  @media (max-width: 720px) {
     .hero { padding-top: 112px; }
     .hero .hero-badge, .hero-more { display: none; }
     .hero-title { margin-top: 0; }
-    .hero-subhead { margin-top: 12px; }
-    .hero-actions { gap: 10px; margin-top: 18px; }
+    .hero-subhead { margin-top: 12px; max-width: none; }
+    .hero-actions { flex-direction: column; gap: 10px; margin-top: 18px; }
     .hero .btn-primary-lg, .hero .btn-secondary-lg { font-size: 16px; padding: 13px 20px; }
     .hero .proof-chip { font-size: 13px; padding: 8px 12px; white-space: nowrap; }
+    .hero-pal--lilyan { width: 50px; left: 22px; bottom: 46px; }
+    .hero-pal--squish { width: 88px; right: 8px; bottom: 58px; }
     .cover-wall { margin-top: 8px; padding-top: 16px; }
+  }
+  @media (max-width: 380px) {
+    .hero-title { font-size: 34px; }
+    .hero .btn-primary-lg, .hero .btn-secondary-lg { font-size: 15px; padding: 13px 16px; }
+    .hero .proof-chip { font-size: 12px; padding: 8px 10px; gap: 6px; }
+    .hero-pal--lilyan { left: 14px; } .hero-pal--squish { width: 68px; right: 4px; }
   }
   @media (prefers-reduced-motion: reduce) { .cover-row { overflow-x: auto; } .cover-set[aria-hidden] { display: none; } .cover-pause { display: none; } }
 
@@ -872,6 +884,8 @@
     <div class="hero-blob-b" aria-hidden="true"></div>
 
     <div class="hero-top">
+      <img src="assets/lilyan-mascot.png" alt="" class="hero-pal hero-pal--lilyan" width="500" height="1192">
+      <img src="assets/squish-mascot-hello.png" alt="" class="hero-pal hero-pal--squish" width="500" height="500">
       <span class="hero-badge">Ages 1–4 · Read-aloud picture books</span>
       <h1 class="hero-title">Little books. Two best friends.</h1>
       <p class="hero-subhead">Short read-aloud books that help toddlers ages 1 to 4 with one everyday thing at a time. <span class="hero-more">Made by a Marine-veteran dad and his daughter.</span></p>
