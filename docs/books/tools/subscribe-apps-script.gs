@@ -515,7 +515,7 @@ function sendWelcome(email, firstName, status) {
       "And here are free Squish and Lilyan coloring pages:",
       PRINTABLES_URL,
       "",
-      "I'll email you at most 4 times a month with new books, free printables and a heads-up when Squish ebooks are free on Amazon."
+      "I'll send a few gift emails in your first month, then about one email a week with new books, free printables and a heads-up when Squish ebooks are free on Amazon."
     ]);
   } else {
     lines = lines.concat([
