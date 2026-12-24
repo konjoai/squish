@@ -203,16 +203,12 @@
   .hero-pal--lilyan { width: clamp(96px,11.6vw,154px); left: 24px; bottom: 6px; animation: floaty2 7.5s ease-in-out infinite; }
   .hero-pal--squish { width: clamp(120px,14vw,180px); right: 20px; bottom: 34px; animation: floaty 6s ease-in-out infinite; }
   @media (max-width: 1000px) { .hero-pal--lilyan { width: 92px; bottom: 0; left: 18px; } .hero-pal--squish { width: 104px; bottom: 4px; } .hero-subhead { max-width: calc(100% - 210px); } }
-  .cover-wall { --w: max(clamp(132px,17vw,220px),12vw); --g: clamp(12px,1.4vw,20px); position: relative; margin-top: 18px; padding: 26px 0 84px; }
+  .cover-wall { --w: max(clamp(132px,17vw,220px),12vw); --g: clamp(12px,1.4vw,20px); position: relative; margin-top: 18px; padding: 26px 0 40px; }
   .cover-tilt { transform: rotate(-3deg) scale(1.04); }
   .cover-row.rail { padding: 10px 0 14px; }
   .cover-set a { display: block; border-radius: 16px; background: #fff; box-shadow: 0 10px 20px rgba(75,45,111,.24); }
   .cover-set a:focus-visible { outline: 4px solid #4B2D6F; outline-offset: -4px; }
   .cover-set img { display: block; width: var(--w); height: var(--w); object-fit: cover; border-radius: 16px; }
-  .cover-pause { position: absolute; right: 20px; bottom: 18px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0;
-    border: 0; border-radius: 50%; background: #4B2D6F; color: #fff; cursor: pointer; }
-  .cover-pause .i-play { display: none; }
-  .cover-pause:hover { background: #39205C; }
   @media (max-width: 720px) {
     .hero { padding-top: 112px; }
     .hero .hero-badge, .hero-more { display: none; }
@@ -229,7 +225,6 @@
     .hero .btn-primary-lg, .hero .btn-secondary-lg { font-size: 15px; padding: 13px 16px; }
     .hero-pal--lilyan { width: 58px; left: 8px; } .hero-pal--squish { width: 68px; right: 4px; }
   }
-  @media (prefers-reduced-motion: reduce) { .cover-pause { display: none; } }
 
   /* ============ meet the friends ============ */
   .pal-stage { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 28px; background: radial-gradient(circle at 50% 45%,#fff 0%,#F6EEFF 62%,#DCC6F7 100%); }
@@ -435,8 +430,8 @@
   .rail-ctl { position: relative; z-index: 2; display: flex; justify-content: center; gap: 10px; }
   .rail-ctl button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #4B2D6F; color: #fff; cursor: pointer; }
   .rail-ctl button:hover { background: #39205C; }
-  .rail-ctl .i-play, .motion-off .rail-ctl .i-pause, .motion-off .cover-pause .i-pause { display: none; }
-  .motion-off .rail-ctl .i-play, .motion-off .cover-pause .i-play { display: inline; }
+  .rail-ctl .i-play, .motion-off .rail-ctl .i-pause { display: none; }
+  .motion-off .rail-ctl .i-play { display: inline; }
   :is(.rail-ctl button, .card-open, .form-btn, .ask summary):focus-visible { outline: 4px solid #4B2D6F; outline-offset: 3px; }
 
   /* ---------- cards in the rows ---------- */
@@ -825,9 +820,6 @@
             <a href="#book-activity"><img src="assets/covers/wall/activity.webp" alt="The Learning with Squish Activity Book" width="400" height="400" decoding="async"></a>
           </div></div></div>
       </div>
-      <button type="button" class="cover-pause" id="cover-pause" aria-label="Pause the moving pictures">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
-      </button>
     </div>
   </section>
 
@@ -1854,7 +1846,6 @@
         add("Pause the moving pictures", '<path class="i-pause" fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="i-play" fill="currentColor" d="M8 5l11 7-11 7z"/>');
         if (!only) add("Next: " + name, arrow(ICON.next), function () { rail.slide(-page()); });
       });
-      document.getElementById("cover-pause").dataset.pause = "";
       document.querySelectorAll("[data-pause]").forEach(function (b) { b.addEventListener("click", function () { setMotion(!root.classList.contains("motion-off")); }); });
 
       // Leaves on the Halloween side, snow on the Christmas side.
