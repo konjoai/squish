@@ -79,6 +79,11 @@
  *   TURNSTILE_SECRET       Cloudflare Turnstile secret key; turns the bot check on.
  *   PAUSED                 "true" stops all processing (answers ok, does nothing).
  *   EXTRA_BLOCKED_DOMAINS  comma-separated domains to drop, e.g. "spam.io,bad.net".
+ *   SENDER_SENDS_WELCOME   "true" once the Sender welcome automation is active.
+ *                          Then a subscriber added to Sender gets only Sender's
+ *                          welcome, and this script stops sending its own Gmail
+ *                          welcome to them (no double welcome). If the Sender add
+ *                          fails, the Gmail welcome still goes out as a backup.
  *
  * Sheet columns: Timestamp | First name | Email | Source | Page | Consent | Status | Welcome sent
  * Status values: Subscribed, Printables only, Unsubscribed.
@@ -95,7 +100,6 @@ var SITE = "https://squish.run/books/";
 var DOWNLOAD_KEYS = ["story", "coloring", "potty", "bedtime", "brushing"];
 var PRINTABLES_KEYS = ["coloring"]; // what a printables-only request may download
 var SENDER_GROUP_ID = "egGW5G"; // Sender group ID for the Squish List
-var SENDER_SENDS_WELCOME = false; // true once the Sender welcome automation is live
 var SHEET_NAME = ""; // empty = first sheet tab
 var TIME_ZONE = "America/New_York";
 var HEADERS = ["Timestamp", "First name", "Email", "Source", "Page", "Consent", "Status", "Welcome sent"];
@@ -259,7 +263,7 @@ function doPost(e) {
       if (result.status === "Subscribed") {
         inSender = addToSender(email, firstName);
       }
-      var sent = (inSender && SENDER_SENDS_WELCOME) ? true : sendWelcome(email, firstName, result.status);
+      var sent = (inSender && senderSendsWelcome()) ? true : sendWelcome(email, firstName, result.status);
       setWelcomeCell(result.row, email, sent ? new Date() : HELD);
     }
 
@@ -835,6 +839,11 @@ function downloadsFor(purpose) {
   var out = {};
   keys.forEach(function (key) { if (links[key]) { out[key] = links[key]; } });
   return out;
+}
+
+/** True when the SENDER_SENDS_WELCOME script property is "true" (see the header). */
+function senderSendsWelcome() {
+  return String(getProp("SENDER_SENDS_WELCOME") || "").trim().toLowerCase() === "true";
 }
 
 function getProp(name) {
