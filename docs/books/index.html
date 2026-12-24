@@ -96,13 +96,13 @@
   @media (max-width: 1150px) { .side-mascot { display: none; } }
 
   /* ============ hover interactions: cards, pills, buttons ============ */
-  .book-card, .loyalty-card, .idea-card, .about-card,
-  .stat-card, .faq-item, .format-row, .audience-card, .order-thumb-link {
+  .book-card, .loyalty-card, .about-card,
+  .faq-item, .format-row, .audience-card {
     transition: transform .22s ease, box-shadow .22s ease;
   }
-  .book-card:hover, .loyalty-card:hover, .idea-card:hover,
-  .about-card:hover, .stat-card:hover, .faq-item:hover, .format-row:hover,
-  .audience-card:hover, .order-thumb-link:hover {
+  .book-card:hover, .loyalty-card:hover,
+  .about-card:hover, .faq-item:hover, .format-row:hover,
+  .audience-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 20px 34px rgba(0,0,0,.16);
   }
@@ -418,48 +418,6 @@
   .loyalty-content { display: flex; align-items: center; padding: 20px 22px; }
   .loyalty-text { margin: 0; font-weight: 700; font-size: 16px; color: #25493F; }
 
-  /* ============ what's inside ============ */
-  .ideas-section { background: #FFF9E3; padding: 105px 0; }
-  .ideas-container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
-  .ideas-head { margin-bottom: 34px; }
-  .ideas-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(32px,3.8vw,50px); line-height: 1.02; color: #4A3208; margin: 16px 0 0; max-width: 20ch; }
-  .ideas-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-  .idea-card { display: flex; align-items: stretch; flex: 1 1 280px; max-width: 360px; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 20px rgba(138,90,0,.09); }
-  .idea-icon-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; width: 84px; padding: 20px 8px; background: #FFEEB8; }
-  .idea-icon-chip { width: 38px; height: 38px; background: #fff; color: #8A5A00; }
-  .idea-number { flex-shrink: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; line-height: 1; color: #8A5A00; }
-  .idea-content { padding: 20px 22px 20px 18px; }
-  .idea-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; color: #4A3208; margin: 0 0 4px; }
-  .idea-text { margin: 0; font-size: 14.5px; font-weight: 600; color: #7A6440; }
-
-  /* ============ reading order ============ */
-  .order-section { position: relative; background: #FDEBF3; padding: 105px 0; }
-  .order-container { max-width: 900px; margin: 0 auto; padding: 0 28px; }
-  .order-head { text-align: center; margin-bottom: 40px; }
-  .order-heading { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(30px,3.6vw,46px); line-height: 1.04; color: #6E1F45; margin: 16px 0 10px; }
-  .order-lead { margin: 0 auto; max-width: 48ch; font-size: 17px; font-weight: 600; color: #8A5372; }
-  .order-track { position: relative; padding-left: 8px; }
-  .order-rail { position: absolute; left: 35px; top: 10px; bottom: 10px; width: 4px; border-radius: 999px; background: #F7CFE0; }
-  .order-fill {
-    position: absolute; left: 35px; top: 10px; width: 4px; height: 0%; border-radius: 999px;
-    background: linear-gradient(180deg,#FFD34D,#FF7DAE,#7B3FBF); transition: height 1.2s ease-out;
-  }
-  .order-item { position: relative; display: flex; align-items: center; gap: 22px; padding: 10px 0 30px; }
-  .order-badge {
-    position: relative; z-index: 1; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%;
-    background: #fff; border: 4px solid #FF7DAE; display: flex; align-items: center; justify-content: center;
-    font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; color: #B33670;
-  }
-  .order-body { padding-top: 6px; flex: 1 1 auto; }
-  .order-title { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #6E1F45; margin: 0 0 4px; }
-  .order-text { margin: 0; font-size: 16px; font-weight: 600; color: #8A5372; }
-  .order-thumb-link { display: block; flex-shrink: 0; border-radius: 14px; box-shadow: 0 6px 14px rgba(110,31,69,.2); }
-  .order-thumb { display: block; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
-  @media (max-width: 560px) {
-    .order-item { gap: 14px; }
-    .order-thumb, .order-thumb-link { width: 52px; height: 52px; border-radius: 12px; }
-  }
-
   /* ============ who it's for ============ */
   .audience { background: #EAF1FF; padding: 100px 0; }
   .audience-container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
@@ -525,7 +483,7 @@
   .about-card {
     position: relative; background: #fff; border-radius: 32px; padding: clamp(28px,4vw,52px);
     box-shadow: 0 20px 44px rgba(123,63,191,.14); display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 44px; align-items: center;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 44px; align-items: center;
   }
   .about-mascot {
     position: absolute; top: -26px; right: 28px; width: 74px; height: auto;
@@ -536,13 +494,12 @@
   .about-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 4px solid #D9BFF5; }
   .about-author-name { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; color: #7B3FBF; margin: 0; }
   .about-author-role { font-weight: 700; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: #6B5580; }
+  .about-photo { margin: 0; justify-self: center; width: min(100%,380px); padding: 12px 12px 10px; background: #fff; border-radius: 20px; box-shadow: 0 14px 30px rgba(75,45,111,.2); transform: rotate(2deg); text-align: center; }
+  .about-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .about-photo figcaption { margin-top: 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; color: #5A2794; }
   .about-copy { font-size: 16.5px; font-weight: 600; color: #4A3B52; display: flex; flex-direction: column; gap: 14px; }
   .about-copy p { margin: 0; }
   .about-copy em { font-style: normal; font-weight: 800; color: #5A2794; }
-  .about-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
-  .stat-card { text-align: center; background: #F7F1FE; border-radius: 20px; padding: 22px 14px; }
-  .stat-number { display: block; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #7B3FBF; }
-  .stat-label { font-size: 13px; font-weight: 700; color: #6B5580; }
 
   /* ============ FAQ ============ */
   .faq-section { position: relative; background: #FFF6EC; padding: 100px 0; }
@@ -891,7 +848,6 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <a href="#books" class="nav-link">Books</a>
-      <a href="#reading-order" class="nav-link">Where to Start</a>
       <a href="#read-alouds" class="nav-link">Videos</a>
       <a href="#printables" class="nav-link">Free Printables</a>
       <a href="#about" class="nav-link">About</a>
@@ -1004,7 +960,7 @@
         </form>
         <p class="form-error" id="quick-join-error" role="alert" hidden></p>
         <p class="form-success" id="quick-join-success" role="status" hidden></p>
-        <p class="privacy-note">Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
+        <p class="privacy-note">At most 4 emails a month. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
       </div>
     </div>
   </section>
@@ -1079,7 +1035,7 @@
             <iframe src="https://www.youtube-nocookie.com/embed/QT3IURVAL4I" title="Learning the 12 Days of Christmas with Squish read aloud by Mr. L_ementary" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <h3 class="video-title">Learning the 12 Days of Christmas with Squish</h3>
-          <p class="video-credit">Read aloud by <a href="https://www.youtube.com/@Mr.L_ementary" target="_blank" rel="noopener">Mr. L_ementary</a> &middot; <a href="https://youtu.be/QT3IURVAL4I" target="_blank" rel="noopener" aria-label="Watch Learning the 12 Days of Christmas with Squish by Mr. L_ementary on YouTube">Watch on YouTube</a></p>
+          <p class="video-credit">Read aloud by <a href="https://www.youtube.com/@Mr.L_ementary" target="_blank" rel="noopener">Mr. L_ementary</a> &middot; <a href="https://youtu.be/QT3IURVAL4I" target="_blank" rel="noopener" aria-label="Watch Learning the 12 Days of Christmas with Squish by Mr. L_ementary on YouTube">Watch on YouTube</a> &middot; Free copy from the author</p>
         </div>
         <div class="video-card">
           <div class="video-frame">
@@ -1106,7 +1062,7 @@
       <div data-reveal class="podcast-card">
         <span class="press-meta">Mumsjourney &middot; November 24, 2026</span>
         <h3 class="press-title">Not Feeling Christmassy as a Mum? 7 Things That Really Help</h3>
-        <p class="press-copy">Ivana Poku suggests one day of the 12 Days of Christmas with Squish each night from December 13, so the book ends on Christmas Eve.</p>
+        <p class="press-copy">Ivana Poku suggests one day of the 12 Days of Christmas with Squish each night from December 13, so the book ends on Christmas Eve. She read a free copy from the author.</p>
         <a class="press-link" href="https://mumsjourney.com/not-feeling-christmassy-as-a-mum/" target="_blank" rel="noopener">Read the post</a>
       </div>
     </div>
@@ -1206,7 +1162,7 @@
           <span class="eyebrow eyebrow--violet">The series</span>
           <h2 class="books-heading">All the Squish books</h2>
         </div>
-        <p class="books-lead">You can start with any book. Tap a format to buy it on Amazon. These are list prices, and Amazon sometimes charges less.</p>
+        <p class="books-lead">Start with any book. If you’re not sure, try <a href="#book-habits">Good Habits</a> for routines or <a href="#book-colors">Colors</a> for first concepts. Prices are list prices, and Amazon sometimes charges less.</p>
       </div>
 
       <div class="books-grid">
@@ -1245,7 +1201,7 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Teaches</span><span>Numbers 1 to 20</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>20 number pages</span>
+            <span class="book-meta-label">Inside</span><span>20 number pages</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $2.99</span>
@@ -1268,7 +1224,7 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Teaches</span><span>24 colors</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>24 short rhymes</span>
+            <span class="book-meta-label">Inside</span><span>24 short rhymes</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $2.99</span>
@@ -1291,7 +1247,7 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Teaches</span><span>All three</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>3 books in one</span>
+            <span class="book-meta-label">Inside</span><span>3 books in one</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $5.99</span>
@@ -1315,7 +1271,7 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Teaches</span><span>12 shapes</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>12 shapes + 3 recaps</span>
+            <span class="book-meta-label">Inside</span><span>12 shapes + 3 recaps</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $2.99</span>
@@ -1337,7 +1293,7 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Teaches</span><span>12 pairs of opposites</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>12 pairs + 3 recaps</span>
+            <span class="book-meta-label">Inside</span><span>12 pairs + 3 recaps</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $2.99</span>
@@ -1359,7 +1315,7 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Teaches</span><span>26 letters</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>A to Z + review pages</span>
+            <span class="book-meta-label">Inside</span><span>A to Z + review pages</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $2.99</span>
@@ -1381,7 +1337,7 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Teaches</span><span>Shapes, opposites, ABCs</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>3 books in one</span>
+            <span class="book-meta-label">Inside</span><span>3 books in one</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $5.99</span>
@@ -1404,9 +1360,6 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Format</span><span>Paperback, 8.5 x 11</span>
           </div>
-          <div class="book-footer">
-            <span class="book-price">$9.99</span>
-          </div>
           <div class="book-formats">
             <a href="https://www.amazon.com/dp/B0HN3F1HX6" target="_blank" rel="noopener" class="format-chip"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-book"></use></svg>Paperback $9.99</a>
           </div>
@@ -1424,9 +1377,6 @@
             <span class="book-meta-label">Teaches</span><span>Mazes, tracing, dot-to-dot</span>
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Length</span><span>108 pages</span>
-          </div>
-          <div class="book-footer">
-            <span class="book-price">$9.99</span>
           </div>
           <div class="book-formats">
             <a href="https://www.amazon.com/dp/B0HN3K8938" target="_blank" rel="noopener" class="format-chip"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-book"></use></svg>Paperback $9.99</a>
@@ -1510,9 +1460,6 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Format</span><span>Paperback, 8.5 x 11</span>
           </div>
-          <div class="book-footer">
-            <span class="book-price">$9.99</span>
-          </div>
           <div class="book-formats">
             <a href="https://www.amazon.com/dp/B0HR1TLK5V" target="_blank" rel="noopener" class="format-chip"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-book"></use></svg>Paperback $9.99</a>
           </div>
@@ -1551,7 +1498,7 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Teaches</span><span>Three holidays</span>
             <span class="book-meta-sep">·</span>
-            <span class="book-meta-label">Length</span><span>3 books in one</span>
+            <span class="book-meta-label">Inside</span><span>3 books in one</span>
           </div>
           <div class="book-footer">
             <span class="book-price">From $5.99</span>
@@ -1574,9 +1521,6 @@
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Format</span><span>Paperback, 8.5 x 11</span>
           </div>
-          <div class="book-footer">
-            <span class="book-price">$9.99</span>
-          </div>
           <div class="book-formats">
             <a href="https://www.amazon.com/dp/B0HSPHFPRS" target="_blank" rel="noopener" class="format-chip"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-book"></use></svg>Paperback $9.99</a>
           </div>
@@ -1592,9 +1536,6 @@
             <span class="book-meta-label">Ages</span><span>4 to 8</span>
             <span class="book-meta-sep">·</span>
             <span class="book-meta-label">Format</span><span>Paperback, 8.5 x 11</span>
-          </div>
-          <div class="book-footer">
-            <span class="book-price">$14.99</span>
           </div>
           <div class="book-formats">
             <a href="https://www.amazon.com/dp/B0HTXRHFXP" target="_blank" rel="noopener" class="format-chip"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-book"></use></svg>Paperback $14.99</a>
@@ -1648,28 +1589,28 @@
           <span class="holiday-tag">Halloween</span>
           <h3 class="holiday-title">Learning to Trick-or-Treat with Squish</h3>
           <p class="holiday-text">Practice before the big night: knock, say “Trick or treat!” and remember “Thank you!” There’s a kid inside every costume.</p>
-          <span class="holiday-cta">Paperback on Amazon</span>
+          <span class="holiday-cta">Paperback on Amazon, $9.99</span>
         </a>
         <a data-reveal class="holiday-card" href="https://www.amazon.com/dp/B0HRMZ5GBD" target="_blank" rel="noopener">
           <picture><source type="image/webp" srcset="assets/covers/thanksgiving.webp"><img src="assets/covers/thanksgiving.jpg" alt="Learning to Give Thanks with Squish cover" class="holiday-cover" width="900" height="900" loading="lazy" decoding="async"></picture>
           <span class="holiday-tag">Thanksgiving</span>
           <h3 class="holiday-title">Learning to Give Thanks with Squish</h3>
           <p class="holiday-text">Everyone at the table says what they are thankful for. The last question is for your child.</p>
-          <span class="holiday-cta">Paperback on Amazon</span>
+          <span class="holiday-cta">Paperback on Amazon, $9.99</span>
         </a>
         <a data-reveal class="holiday-card" href="https://www.amazon.com/dp/B0HPBBKBZ9" target="_blank" rel="noopener">
           <picture><source type="image/webp" srcset="assets/covers/christmas.webp"><img src="assets/covers/christmas.jpg" alt="Learning the 12 Days of Christmas with Squish cover" class="holiday-cover" width="900" height="900" loading="lazy" decoding="async"></picture>
           <span class="holiday-tag">Christmas</span>
           <h3 class="holiday-title">Learning the 12 Days of Christmas with Squish</h3>
           <p class="holiday-text">You sing the verse, and your toddler gets to shout “ME!”</p>
-          <span class="holiday-cta">Paperback on Amazon</span>
+          <span class="holiday-cta">Paperback on Amazon, $9.99</span>
         </a>
         <a data-reveal class="holiday-card" href="https://www.amazon.com/dp/B0HRX1X2GN" target="_blank" rel="noopener">
           <picture><source type="image/webp" srcset="assets/covers/holiday-collection.webp"><img src="assets/covers/holiday-collection.jpg" alt="The Learning with Squish Holiday Collection cover" class="holiday-cover" width="900" height="900" loading="lazy" decoding="async"></picture>
           <span class="holiday-tag">All three</span>
           <h3 class="holiday-title">The Learning with Squish Holiday Collection</h3>
           <p class="holiday-text">One book for the whole stretch from October to December.</p>
-          <span class="holiday-cta">Paperback on Amazon</span>
+          <span class="holiday-cta">Paperback on Amazon, $19.99</span>
         </a>
         <a data-reveal class="holiday-card holiday-card--soon" href="subscribe/?src=holiday-easter">
           <div class="holiday-soon-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></div>
@@ -1678,366 +1619,6 @@
           <p class="holiday-text">We’re planning an Easter egg hunt with Squish and Lilyan. Join the Squish List and we’ll tell you when it’s ready.</p>
           <span class="holiday-cta">Join the Squish List</span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ what's inside ============ -->
-  <section class="ideas-section">
-    <div class="ideas-container">
-      <div data-reveal class="ideas-head">
-        <span class="eyebrow eyebrow--amber">What's inside</span>
-        <h2 class="ideas-heading">What happens on the pages</h2>
-      </div>
-      <div class="ideas-grid">
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">1</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">Potty time and tidy-up time, too</h3>
-            <p class="idea-text">The Good Habits book covers more than teeth and pajamas. It has pages for the potty, sharing and putting toys away.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">2</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">“Why do we…?”</h3>
-            <p class="idea-text">Lilyan asks it on page after page, so your toddler can say it with you.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">3</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-fruit"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">Sour limes</h3>
-            <p class="idea-text">Squish scrunches up his face when he gets to the limes. Your toddler can copy him.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">4</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">“Let’s Count Again!”</h3>
-            <p class="idea-text">In the counting book, these words mean it’s time to go back and count every fruit so far.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">5</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-palette"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">Colors past the first box of crayons</h3>
-            <p class="idea-text">Red and blue are here, and so are colors like teal.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">6</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-paw"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">Animals to find</h3>
-            <p class="idea-text">Many of the colors come with an animal to point to, like a red ladybug.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">7</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-shapes"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">Shapes you already know</h3>
-            <p class="idea-text">Each shape sits beside something real, like a wheel, a slice of pizza or a stop sign.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">8</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-question"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">“What shape will Squish be next?”</h3>
-            <p class="idea-text">Stop here and let your toddler guess. Then turn the page.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">9</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">A page to look back</h3>
-            <p class="idea-text">Several books stop to ask what you’ve seen so far, so your toddler can point and name.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">10</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-gift"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">Free coloring pages</h3>
-            <p class="idea-text">Print Squish and Lilyan coloring pages from <a href="#printables">the form below</a>. You don’t need a book first.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">11</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-question"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">“Knock, knock! Who could it be?”</h3>
-            <p class="idea-text">A ghost? A wizard? A friendly monster? Guess before each door opens on Halloween night.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">12</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-palette"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">Pages to color, cut and fold</h3>
-            <p class="idea-text">The coloring, activity, craft and origami books are for the kitchen table, with a grown-up close by.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">13</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">“What’s the weather like today?”</h3>
-            <p class="idea-text">Lilyan’s question works at your window, too. Ask it before you pick out shoes.</p>
-          </div>
-        </div>
-        <div data-reveal class="idea-card">
-          <div class="idea-icon-col">
-            <span class="idea-number">14</span>
-            <div class="icon-chip idea-icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-gift"></use></svg></div>
-          </div>
-          <div class="idea-content">
-            <h3 class="idea-heading">A tune you already know</h3>
-            <p class="idea-text">The Christmas book is sung to “The Twelve Days of Christmas,” with toddler-sized gifts.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ reading order ============ -->
-  <section id="reading-order" class="order-section">
-    <img src="assets/lilyan-mascot.png" alt="" class="side-mascot side-mascot--left" width="500" height="1192">
-    <img src="assets/squish-mascot.png" alt="" class="side-mascot side-mascot--right" width="313" height="294">
-    <div class="order-container">
-      <div data-reveal class="order-head">
-        <span class="eyebrow eyebrow--pink">Where to start</span>
-        <h2 class="order-heading">Which Squish book should you read first?</h2>
-        <p class="order-lead">Any book works on its own. For daily routines, start with <a href="#book-habits">Good Habits</a>. For first concepts, try <a href="#book-colors">Colors</a>. For busy hands, pick the <a href="#book-coloring">Coloring Book</a>. Or go in this order:</p>
-      </div>
-      <div class="order-track" id="order-track">
-        <div class="order-rail" aria-hidden="true"></div>
-        <div class="order-fill" id="order-fill" aria-hidden="true"></div>
-
-        <div data-reveal class="order-item">
-          <div class="order-badge">1</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning Good Habits with Squish</h3>
-            <p class="order-text">The best place to meet Lilyan and all her questions.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HCX5RLW6" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning Good Habits with Squish on Amazon">
-            <img src="assets/covers/thumbs/habits.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">2</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning to Count with Squish</h3>
-            <p class="order-text">Good for snack time, since it’s full of fruit.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HDN4JZZV" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning to Count with Squish on Amazon">
-            <img src="assets/covers/thumbs/counting.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">3</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning Colors with Squish</h3>
-            <p class="order-text">Read it, then go on a color hunt around the house.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HDYP2P3T" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning Colors with Squish on Amazon">
-            <img src="assets/covers/thumbs/colors.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">4</div>
-          <div class="order-body">
-            <h3 class="order-title">The Learning with Squish Collection</h3>
-            <p class="order-text">The first three stories, if you’d rather have one book.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HFC8SNB6" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy The Learning with Squish Collection on Amazon">
-            <img src="assets/covers/thumbs/collection.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">5</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning Shapes with Squish</h3>
-            <p class="order-text">Squish’s first big POP! book.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HHJW1W4W" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning Shapes with Squish on Amazon">
-            <img src="assets/covers/thumbs/shapes.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">6</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning Opposites with Squish</h3>
-            <p class="order-text">The one with the fewest words on each page.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HJSPP81V" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning Opposites with Squish on Amazon">
-            <img src="assets/covers/thumbs/opposites.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">7</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning ABCs with Squish</h3>
-            <p class="order-text">For the toddler who already sings the alphabet song.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HLVYYDW8" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning ABCs with Squish on Amazon">
-            <img src="assets/covers/thumbs/abcs.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">8</div>
-          <div class="order-body">
-            <h3 class="order-title">The Learning with Squish Shapeshifter Collection</h3>
-            <p class="order-text">Shapes, Opposites and ABCs, all in one book.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HMFGYNF2" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy The Learning with Squish Shapeshifter Collection on Amazon">
-            <img src="assets/covers/thumbs/shapeshifter-collection.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">9</div>
-          <div class="order-body">
-            <h3 class="order-title">The Learning with Squish Coloring Book</h3>
-            <p class="order-text">Fits in anywhere. Just add crayons.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HN3F1HX6" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy The Learning with Squish Coloring Book on Amazon">
-            <img src="assets/covers/thumbs/coloring.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">10</div>
-          <div class="order-body">
-            <h3 class="order-title">The Learning with Squish Activity Book</h3>
-            <p class="order-text">A next step after coloring, for ages 2 to 5.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HN3K8938" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy The Learning with Squish Activity Book on Amazon">
-            <img src="assets/covers/thumbs/activity.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">11</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning to Trick-or-Treat with Squish</h3>
-            <p class="order-text">Read it a week or two before Halloween.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HN6KVQ1K" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning to Trick-or-Treat with Squish on Amazon">
-            <img src="assets/covers/thumbs/halloween.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">12</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning Weather with Squish</h3>
-            <p class="order-text">Handy any morning you’re arguing about a coat.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HNFKHBY1" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning Weather with Squish on Amazon">
-            <img src="assets/covers/thumbs/weather.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">13</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning the 12 Days of Christmas with Squish</h3>
-            <p class="order-text">Sing one day each night from December 13, and you finish on Christmas Eve.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HPBBKBZ9" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning the 12 Days of Christmas with Squish on Amazon">
-            <img src="assets/covers/thumbs/christmas.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">14</div>
-          <div class="order-body">
-            <h3 class="order-title">The Learning with Squish Craft Book</h3>
-            <p class="order-text">For ages 2 to 5, with a grown-up doing the tricky cuts.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HR1TLK5V" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy The Learning with Squish Craft Book on Amazon">
-            <img src="assets/covers/thumbs/craft.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">15</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning to Give Thanks with Squish</h3>
-            <p class="order-text">Read it before the family arrives.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HRMZ5GBD" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning to Give Thanks with Squish on Amazon">
-            <img src="assets/covers/thumbs/thanksgiving.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">16</div>
-          <div class="order-body">
-            <h3 class="order-title">The Learning with Squish Holiday Collection</h3>
-            <p class="order-text">All three holiday stories together.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HRX1X2GN" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy The Learning with Squish Holiday Collection on Amazon">
-            <img src="assets/covers/thumbs/holiday-collection.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">17</div>
-          <div class="order-body">
-            <h3 class="order-title">The Learning with Squish Craft Book 2</h3>
-            <p class="order-text">More to make once the first Craft Book is used up.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HSPHFPRS" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy The Learning with Squish Craft Book 2 on Amazon">
-            <img src="assets/covers/thumbs/craft-2.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">18</div>
-          <div class="order-body">
-            <h3 class="order-title">The Learning with Squish Origami Book</h3>
-            <p class="order-text">For big brothers and sisters, ages 4 to 8.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HTXRHFXP" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy The Learning with Squish Origami Book on Amazon">
-            <img src="assets/covers/thumbs/origami.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div data-reveal class="order-item">
-          <div class="order-badge">19</div>
-          <div class="order-body">
-            <h3 class="order-title">Learning to Clean Up with Squish</h3>
-            <p class="order-text">Read it when the toys are all over the floor.</p>
-          </div>
-          <a href="https://www.amazon.com/dp/B0HXCSVVBJ" target="_blank" rel="noopener" class="order-thumb-link" aria-label="Buy Learning to Clean Up with Squish on Amazon">
-            <img src="assets/covers/thumbs/cleanup.jpg" alt="" class="order-thumb" width="160" height="160" loading="lazy" decoding="async">
-          </a>
-        </div>
       </div>
     </div>
   </section>
@@ -2088,32 +1669,10 @@
             <p>I still read every new draft to her first.</p>
           </div>
         </div>
-        <div class="about-stats" id="stats-grid">
-          <div class="stat-card">
-            <span class="stat-number" data-count="12">12</span>
-            <span class="stat-label">Days of Christmas to sing</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number" data-count="20">20</span>
-            <span class="stat-label">Fruits to count</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number" data-count="24">24</span>
-            <span class="stat-label">Colors to discover</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number" data-count="12">12</span>
-            <span class="stat-label">Shapes Squish becomes</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number" data-count="12">12</span>
-            <span class="stat-label">Pairs of opposites</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number" data-count="26">26</span>
-            <span class="stat-label">Letters from A&nbsp;to&nbsp;Z</span>
-          </div>
-        </div>
+        <figure class="about-photo">
+          <img src="assets/press/wes-and-lilyan.jpg" alt="Wes and his daughter Lilyan smiling, with Lilyan holding up Learning Colors with Squish" width="600" height="600" loading="lazy" decoding="async">
+          <figcaption>Wes and Lilyan</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -2188,7 +1747,7 @@
         <p class="form-error" id="email-error" role="alert" hidden></p>
         <p class="form-success" id="form-success" role="status" hidden></p>
 
-        <p class="privacy-note">Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
+        <p class="privacy-note">One email with your pages. If you join the Squish List, at most 4 a month. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
         <p class="printables-charts">Routine charts: the <a href="potty-chart/">potty</a>, <a href="bedtime-chart/">bedtime</a> and <a href="brushing-chart/">brushing</a> charts are free when you join the Squish List. The <a href="morning-checklist/">morning checklist</a> opens right away.</p>
       </div>
       <figure class="printables-sample-figure">
@@ -2217,7 +1776,7 @@
       </form>
       <p class="form-error" id="sl-error" role="alert" hidden></p>
       <p class="form-success" id="sl-success" role="status" hidden></p>
-      <p class="privacy-note">Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
+      <p class="privacy-note">At most 4 emails a month. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
       <button type="button" class="sl-later" data-sl-dismiss id="sl-later">No thanks</button>
     </div>
   </div>
@@ -2239,7 +1798,6 @@
   </div>
   <div class="footer-links">
     <a href="#books">Books</a>
-    <a href="#reading-order">Where to Start</a>
     <a href="#read-alouds">Read-Aloud Videos</a>
     <a href="#printables">Free Printables</a>
     <a href="#about">About</a>
@@ -2409,60 +1967,6 @@
       );
       revealTargets.forEach(function (el) { io.observe(el); });
     }
-
-    // ---------------------------------------------------------------
-    // Reading-order timeline fill, once the track scrolls into view.
-    // ---------------------------------------------------------------
-    var orderTrack = document.getElementById("order-track");
-    var orderFill = document.getElementById("order-fill");
-    if (orderTrack && orderFill && "IntersectionObserver" in window) {
-      var trackObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              orderFill.style.height = "calc(100% - 20px)";
-              trackObserver.disconnect();
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-      trackObserver.observe(orderTrack);
-    }
-
-    // ---------------------------------------------------------------
-    // Stat counters ease from 0 to their target over 1100ms once the
-    // stats grid scrolls into view.
-    // ---------------------------------------------------------------
-    var statsGrid = document.getElementById("stats-grid");
-    if (statsGrid && "IntersectionObserver" in window) {
-      var statsObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            statsObserver.disconnect();
-            entry.target.querySelectorAll("[data-count]").forEach(function (node) {
-              var target = parseInt(node.getAttribute("data-count"), 10);
-              if (reduceMotion) {
-                node.textContent = String(target);
-                return;
-              }
-              var start = performance.now();
-              var duration = 1100;
-              var tick = function (now) {
-                var progress = Math.min((now - start) / duration, 1);
-                node.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
-                if (progress < 1) requestAnimationFrame(tick);
-              };
-              requestAnimationFrame(tick);
-            });
-          });
-        },
-        { threshold: 0.4 }
-      );
-      statsObserver.observe(statsGrid);
-    }
-
 
     // ---------------------------------------------------------------
     // Squish List prompt. Remembers people who joined (on this page, the
@@ -2644,9 +2148,8 @@
     })();
 
     // ---------------------------------------------------------------
-    // Printables signup: posts straight to FormSubmit.co (this site is
-    // static GitHub Pages hosting, no serverless backend), which emails
-    // the submission to wesleyscholl@gmail.com. A failed request surfaces
+    // Printables signup: posts to the Google Apps Script web app (this site
+    // is static GitHub Pages hosting), which records it and sends the pages. A failed request surfaces
     // a real error instead of a fake success (Konjo: no silent failures).
     // ---------------------------------------------------------------
     var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -2737,7 +2240,7 @@
     // ---------------------------------------------------------------
     // Contact modal: opens from the footer "Contact" button, closes on
     // the close button, Escape, or a click on the backdrop. The form
-    // posts to FormSubmit.co the same way the printables signup does.
+    // posts to the Apps Script the same way the printables signup does.
     // ---------------------------------------------------------------
     var contactOverlay = document.getElementById("contact-overlay");
     var contactOpenBtn = document.getElementById("contact-open");

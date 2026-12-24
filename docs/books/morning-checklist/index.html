@@ -78,7 +78,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><img src="../assets/favicon.png" alt="" width="36" height="36">Learning with Squish</div>
+  <a class="brand" href="../" style="text-decoration:none"><img src="../assets/favicon.png" alt="" width="36" height="36">Learning with Squish</a>
 </header>
 <main>
   <div class="card">
@@ -95,14 +95,13 @@
         <a class="buy" href="https://www.amazon.com/dp/B0HCX5RLW6" target="_blank" rel="noopener">See Learning Good Habits on Amazon</a> &middot; <a class="buy" href="../#books">All Squish books</a>
       </div>
     </div>
-    <p class="fine">Free for personal home and classroom use. &copy; <span id="year"></span> Konjo Publishing</p>
+    <p class="fine">Free for personal home and classroom use.</p>
   </div>
 </main>
 <footer>&copy; <span id="year2"></span> Konjo Publishing &middot; <a href="../">squish.run/books</a></footer>
 <script>
   (function () {
     var y = new Date().getFullYear();
-    document.getElementById("year").textContent = y;
     document.getElementById("year2").textContent = y;
   })();
 </script>
