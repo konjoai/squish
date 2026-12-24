@@ -245,12 +245,12 @@
   .cover-set a { display: block; border-radius: 16px; background: #fff; box-shadow: 0 10px 20px rgba(75,45,111,.24); }
   .cover-set a:focus-visible { outline: 4px solid #4B2D6F; outline-offset: -4px; }
   .cover-set img { display: block; width: var(--w); height: var(--w); object-fit: cover; border-radius: 16px; }
-  .cover-wall.is-paused .cover-track, .cover-row:focus-within .cover-track { animation-play-state: paused; }
+  .cover-row:focus-within .cover-track { animation-play-state: paused; }
   @media (hover: hover) { .cover-row:hover .cover-track { animation-play-state: paused; } }
   .cover-pause { position: absolute; right: 20px; bottom: 18px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0;
     border: 0; border-radius: 50%; background: #4B2D6F; color: #fff; cursor: pointer; }
-  .cover-pause .i-play, .is-paused .i-pause { display: none; }
-  .is-paused .cover-pause .i-play { display: inline; }
+  .cover-pause .i-play, .motion-off .i-pause { display: none; }
+  .motion-off .cover-pause .i-play { display: inline; }
   .cover-pause:hover { background: #39205C; }
   .book-card { scroll-margin-top: 96px; }
   @media (max-width: 720px) {
@@ -269,7 +269,7 @@
     .hero .btn-primary-lg, .hero .btn-secondary-lg { font-size: 15px; padding: 13px 16px; }
     .hero-pal--lilyan { width: 58px; left: 8px; } .hero-pal--squish { width: 68px; right: 4px; }
   }
-  @media (prefers-reduced-motion: reduce) { .cover-row { overflow-x: auto; } .cover-set[aria-hidden] { display: none; } .cover-pause { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #motion-toggle { display: none; } .cover-row { overflow-x: auto; } .cover-set[aria-hidden] { display: none; } .cover-pause { display: none; } }
 
   /* ============ meet the friends ============ */
   .friends { padding: 95px 0; background: linear-gradient(180deg,#FFF6EC 0%,#F6EEFF 100%); }
@@ -724,6 +724,42 @@
   .contact-textarea { resize: vertical; min-height: 110px; }
   .contact-input:focus-visible, .contact-textarea:focus-visible { outline: 3px solid #5A2794; outline-offset: 2px; }
   .contact-form .submit-btn { margin-top: 4px; }
+
+  /* ============ gentle movement in every section ============
+     These use the separate scale / rotate / translate properties, so they
+     never fight an element's own transform. New section: add one element to
+     a group below AND to the list that follows. Movement runs only on screen,
+     stops with the pause buttons, and is off under reduced motion. */
+  @keyframes m-breathe { 0%,100% { scale: 1; } 50% { scale: var(--grow,1.07); } }
+  @keyframes m-bob { 0%,100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -9px; rotate: 2deg; } }
+  @keyframes m-sway { 0%,100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+  @keyframes m-wiggle { 0%,100% { rotate: -7deg; scale: 1; } 50% { rotate: 7deg; scale: 1.1; } }
+  .press-zoom { display: block; overflow: hidden; border-radius: 20px; margin-bottom: 22px; }
+  .press-zoom .press-photo { margin-bottom: 0; border-radius: 0; }
+  .mentions-row { display: flex; align-items: center; gap: 22px; margin-top: 20px; }
+  .mentions-row .podcast-card { flex: 1 1 auto; margin-top: 0; }
+  .mentions-pal { flex: 0 0 auto; width: 130px; height: auto; }
+  @media (max-width: 700px) { .mentions-row { flex-direction: column; gap: 14px; } .mentions-pal { width: 104px; } }
+  .quick-join-cover { animation: m-breathe 5s ease-in-out infinite; }
+  .press-photo { --grow: 1.05; animation: m-breathe 12s ease-in-out infinite; }
+  .videos-mascot, .mentions-pal, .footer-mascot { animation: m-bob 5.5s ease-in-out infinite; }
+  .friends-hug { --grow: 1.025; animation: m-breathe 6s ease-in-out infinite; }
+  .pal-stage img { animation: m-bob 6s ease-in-out infinite; }
+  .book-cover-img { --grow: 1.035; animation: m-breathe 8s ease-in-out infinite; }
+  .holiday-char-img { transform-origin: 50% 100%; animation: m-sway 5s ease-in-out infinite; }
+  .holiday-soon-art .icon, .idea-icon-chip .icon, .faq-icon-chip .icon { animation: m-wiggle 4.5s ease-in-out infinite; }
+  .audience-icon { animation: m-wiggle 5s ease-in-out infinite; }
+  .order-thumb-link { animation: m-breathe 5s ease-in-out infinite; }
+  .about-avatar { animation: m-breathe 5s ease-in-out infinite; }
+  .side-mascot { animation: m-bob 7s ease-in-out infinite; }
+  .printables-sample-figure { animation: m-sway 7s ease-in-out infinite; }
+  /* neighbours take turns instead of moving in step */
+  .book-card:nth-child(3n+2) .book-cover-img, .idea-card:nth-child(3n+2) .icon, .faq-item:nth-child(3n+2) .icon, .order-item:nth-child(3n+2) .order-thumb-link, .audience-list li:nth-child(even) .audience-icon, .holiday-char-img--squish { animation-delay: -1.7s; }
+  .book-card:nth-child(3n) .book-cover-img, .idea-card:nth-child(3n) .icon, .faq-item:nth-child(3n) .icon, .order-item:nth-child(3n) .order-thumb-link, .pal-stage--lilyan img, .side-mascot--right { animation-delay: -3.4s; }
+  .hero-blob-a, .hero-blob-b, .hero-pal, .hero .btn-primary-lg, .cover-track, .quick-join-cover, .press-photo, .videos-mascot, .mentions-pal, .footer-mascot, .friends-hug,
+  .pal-stage img, .book-cover-img, .holiday-char-img, .holiday-soon-art .icon, .idea-icon-chip .icon, .faq-icon-chip .icon, .audience-icon, .order-thumb-link, .about-mascot,
+  .about-avatar, .side-mascot, .printables-sample-figure, .printables-mascot, .printables-blob { animation-play-state: var(--play,running); }
+  .is-offscreen, html.motion-off { --play: paused; }
 </style>
 </head>
 <body>
@@ -983,7 +1019,7 @@
         </div>
       </div>
       </div>
-      <button type="button" class="cover-pause" id="cover-pause" aria-label="Pause the moving covers">
+      <button type="button" class="cover-pause" id="cover-pause" aria-label="Pause all movement">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
       </button>
     </div>
@@ -1017,7 +1053,7 @@
         <h2 class="press-heading">Squish on TV and podcasts</h2>
       </div>
       <a data-reveal class="press-card" href="https://wjla.com/good-morning-washington/chapter-chats/alexandria-dads-learning-with-squish-books-turn-lessons-with-daughter-into-a-series" target="_blank" rel="noopener">
-        <img src="assets/abc7-chapter-chats.jpg" alt="Wesley Scholl on the Chapter Chats set of ABC7 Good Morning Washington" class="press-photo" width="1400" height="766" loading="lazy" decoding="async">
+        <span class="press-zoom"><img src="assets/abc7-chapter-chats.jpg" alt="Wesley Scholl on the Chapter Chats set of ABC7 Good Morning Washington" class="press-photo" width="1400" height="766" loading="lazy" decoding="async"></span>
         <div class="press-body">
         <div>
           <span class="press-meta">Chapter Chats &middot; October 29, 2026</span>
@@ -1103,11 +1139,14 @@
   <section id="mentions" class="press-section mentions-section" aria-labelledby="mentions-heading">
     <div class="press-container">
       <h2 data-reveal class="mentions-heading" id="mentions-heading">Squish on other sites</h2>
-      <div data-reveal class="podcast-card">
+      <div data-reveal class="mentions-row">
+        <img src="assets/squish-christmas.png" alt="" class="mentions-pal" width="579" height="520" loading="lazy" decoding="async">
+      <div class="podcast-card">
         <span class="press-meta">Mumsjourney &middot; November 24, 2026</span>
         <h3 class="press-title">Not Feeling Christmassy as a Mum? 7 Things That Really Help</h3>
         <p class="press-copy">Ivana Poku suggests one day of the 12 Days of Christmas with Squish each night from December 13, so the book ends on Christmas Eve.</p>
         <a class="press-link" href="https://mumsjourney.com/not-feeling-christmassy-as-a-mum/" target="_blank" rel="noopener">Read the post</a>
+      </div>
       </div>
     </div>
   </section>
@@ -2250,6 +2289,7 @@
     <a href="https://www.pinterest.com/learningwithsquish/" rel="noopener">Pinterest</a>
     <a href="privacy/">Privacy</a>
     <button type="button" id="contact-open">Contact</button>
+    <button type="button" id="motion-toggle">Pause movement</button>
   </div>
   <p class="footer-copy">© <span id="footer-year"></span> Konjo Publishing. Learning with Squish.</p>
 </footer>
@@ -2318,12 +2358,27 @@
       btns.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
     })();
 
-    // Cover wall: pause button (WCAG 2.2.2).
-    var coverPause = document.getElementById("cover-pause");
-    if (coverPause) coverPause.addEventListener("click", function () {
-      var paused = document.getElementById("cover-wall").classList.toggle("is-paused");
-      coverPause.setAttribute("aria-label", paused ? "Play the moving covers" : "Pause the moving covers");
-    });
+    // Movement: both pause buttons stop everything (WCAG 2.2.2).
+    // Sections off screen are paused to save battery.
+    (function () {
+      var root = document.documentElement, cover = document.getElementById("cover-pause"), foot = document.getElementById("motion-toggle");
+      function set(off) {
+        root.classList.toggle("motion-off", off);
+        cover.setAttribute("aria-label", off ? "Play all movement" : "Pause all movement");
+        foot.textContent = off ? "Play movement" : "Pause movement";
+      }
+      function flip() {
+        set(!root.classList.contains("motion-off"));
+      }
+      cover.addEventListener("click", flip);
+      foot.addEventListener("click", flip);
+      if ("IntersectionObserver" in window) {
+        var seen = new IntersectionObserver(function (list) {
+          list.forEach(function (e) { e.target.classList.toggle("is-offscreen", !e.isIntersecting); });
+        }, { rootMargin: "120px" });
+        document.querySelectorAll("main > section, .site-footer").forEach(function (el) { seen.observe(el); });
+      }
+    })();
 
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
