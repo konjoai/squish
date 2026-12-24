@@ -62,6 +62,15 @@
  *     which starts the Sender welcome automation. Sender adds count against the
  *     same welcome limits, so a flood can't burn the Sender account either.
  *
+ * Meta lead ads (free, no Zapier):
+ *   - importMetaLeads() reads new leads from the Meta instant form every 15
+ *     minutes and treats each one like a web sign-up with consent: a sheet row
+ *     (source "meta"), the Sender group, and the welcome rules above.
+ *   - Setup: add META_PAGE_TOKEN and META_FORM_ID, run testMetaLeads() once to
+ *     see the lead count without saving anything, then run
+ *     installMetaLeadsTrigger() once and approve the permissions prompt.
+ *   - If Meta refuses the token, Wes gets one alert a day until it is fixed.
+ *
  * Required script properties:
  *   POSTAL_ADDRESS         the mailing address printed in every welcome email
  *                          (CAN-SPAM). It lives only here, never in GitHub.
@@ -79,6 +88,11 @@
  *   TURNSTILE_SECRET       Cloudflare Turnstile secret key; turns the bot check on.
  *   PAUSED                 "true" stops all processing (answers ok, does nothing).
  *   EXTRA_BLOCKED_DOMAINS  comma-separated domains to drop, e.g. "spam.io,bad.net".
+ *   META_PAGE_TOKEN        Page access token for the Learning with Squish Page, with the
+ *                          leads_retrieval permission (see "Meta lead ads" below).
+ *                          Never paste it into this file or into GitHub.
+ *   META_FORM_ID           ID of the Meta instant form whose leads join the Squish List.
+ *   META_LEADS_SINCE       Set by the script: Unix time of the newest lead imported.
  *   SENDER_SENDS_WELCOME   "true" once the Sender welcome automation is active.
  *                          Then a subscriber added to Sender gets only Sender's
  *                          welcome, and this script stops sending its own Gmail
@@ -445,7 +459,8 @@ function doGet(e) {
   return htmlPage("You're unsubscribed from the Squish List. Thanks for reading with Squish!");
 }
 
-function upsertRow(email, firstName, source, page, consent) {
+function upsertRow(email, firstName, source, page, consent, consentLabel) {
+  var optIn = consentLabel || "Yes (web form)";
   var sheet = getSheet();
   ensureHeaders(sheet);
   var status = consent ? "Subscribed" : "Printables only";
@@ -453,7 +468,7 @@ function upsertRow(email, firstName, source, page, consent) {
   if (!row) {
     row = sheet.getLastRow() + 1;
     writeRow(sheet, row, [new Date(), firstName, email, source, page,
-      consent ? "Yes (web form)" : "No (printables only)", status, ""]);
+      consent ? optIn : "No (printables only)", status, ""]);
     return { row: row, isNew: true, status: status, sendWelcome: true, changed: true };
   }
   var current = String(sheet.getRange(row, COL.status).getValue() || "Subscribed");
@@ -465,7 +480,7 @@ function upsertRow(email, firstName, source, page, consent) {
   var changed = false;
   // A new opt-in upgrades a printables-only row; it never downgrades.
   if (consent && current !== "Subscribed") {
-    writeCell(sheet, row, COL.consent, "Yes (web form)");
+    writeCell(sheet, row, COL.consent, optIn);
     writeCell(sheet, row, COL.status, "Subscribed");
     current = "Subscribed";
     changed = true;
@@ -839,6 +854,160 @@ function downloadsFor(purpose) {
   var out = {};
   keys.forEach(function (key) { if (links[key]) { out[key] = links[key]; } });
   return out;
+}
+
+// ---------------------------------------------------------------- Meta lead ads
+
+var META_API = "https://graph.facebook.com/v25.0/";
+var META_OVERLAP_SECONDS = 120; // re-read the last 2 minutes; upsertRow skips repeats
+
+/** Time-driven: imports new Meta lead form sign-ups into the sheet and Sender. */
+function importMetaLeads() {
+  if (getProp("PAUSED") === "true") {
+    return;
+  }
+  var leads = fetchMetaLeads();
+  if (!leads) {
+    return;
+  }
+  var props = PropertiesService.getScriptProperties();
+  var since = Number(props.getProperty("META_LEADS_SINCE") || 0);
+  var newest = since;
+  var added = 0;
+  leads.forEach(function (lead) {
+    var t = metaTime(lead.created_time);
+    if (t > newest) {
+      newest = t;
+    }
+    if (handleMetaLead(lead)) {
+      added++;
+    }
+  });
+  props.setProperty("META_LEADS_SINCE", String(newest));
+  if (added > 0) {
+    sendAlert("Squish List: " + added + " new sign-up" + (added === 1 ? "" : "s") + " from Meta",
+      "Added to the Squish Subscribers sheet (source \"meta\") and sent to Sender.");
+  }
+}
+
+/** Run once from the editor: shows how many leads Meta returns, saves nothing. */
+function testMetaLeads() {
+  var leads = fetchMetaLeads();
+  console.log(leads ? "Meta returned " + leads.length + " lead(s) since the last import." :
+    "Meta lead import is not working yet. See the log above.");
+}
+
+/** Run once from the editor: runs importMetaLeads() every 15 minutes. */
+function installMetaLeadsTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === "importMetaLeads") {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+  ScriptApp.newTrigger("importMetaLeads").timeBased().everyMinutes(15).create();
+  console.log("importMetaLeads will run every 15 minutes.");
+}
+
+/** Returns the leads created since META_LEADS_SINCE (minus a small overlap), or null. */
+function fetchMetaLeads() {
+  var token = getProp("META_PAGE_TOKEN");
+  var formId = getProp("META_FORM_ID");
+  if (!token || !formId || !/^\d+$/.test(formId)) {
+    console.warn("Meta lead import is not set up: add META_PAGE_TOKEN and META_FORM_ID.");
+    return null;
+  }
+  var since = Number(getProp("META_LEADS_SINCE") || 0);
+  var after = Math.max(0, since - META_OVERLAP_SECONDS);
+  var url = META_API + formId + "/leads?fields=created_time,field_data&limit=100" +
+    "&filtering=" + encodeURIComponent(JSON.stringify([
+      { field: "time_created", operator: "GREATER_THAN", value: after }])) +
+    "&access_token=" + encodeURIComponent(token);
+  var all = [];
+  for (var page = 0; url && page < 20; page++) {
+    var res;
+    try {
+      res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    } catch (err) {
+      console.warn("Meta lead fetch error: " + err);
+      return null;
+    }
+    var code = res.getResponseCode();
+    if (code !== 200) {
+      var detail = "";
+      try {
+        var e = JSON.parse(res.getContentText()).error || {};
+        detail = " (Meta error " + e.code + (e.error_subcode ? "/" + e.error_subcode : "") + ")";
+      } catch (ignored) {
+        console.warn("Meta error body was not JSON");
+      }
+      console.warn("Meta lead fetch failed: HTTP " + code + detail);
+      if (bumpDaily("metaFail") === 1) {
+        sendAlert("Squish List: Meta lead import failed",
+          "Meta answered HTTP " + code + detail + ". New Meta sign-ups are waiting in Meta and are not reaching the " +
+          "Squish List. Usually the META_PAGE_TOKEN expired or lost the leads_retrieval permission. " +
+          "Make a new Page token and replace it in Script properties, then run testMetaLeads().");
+      }
+      return null;
+    }
+    var body = JSON.parse(res.getContentText());
+    all = all.concat(body.data || []);
+    url = body.paging && body.paging.next ? body.paging.next : null;
+  }
+  return all;
+}
+
+/** Adds one Meta lead like a web sign-up with consent. Returns true if it was new. */
+function handleMetaLead(lead) {
+  var fields = {};
+  (lead.field_data || []).forEach(function (f) {
+    fields[String(f.name || "").toLowerCase()] = asString((f.values || [])[0]);
+  });
+  var rawEmail = (fields.email || "").trim();
+  var rawName = fields.first_name || fields.full_name || "";
+  if (FORMULA_START.test(rawEmail) || /[\s,;<>"()\\=]/.test(rawEmail)) {
+    noteSuspicious("attack-looking Meta lead");
+    return false;
+  }
+  var email = rawEmail.toLowerCase();
+  if (!email || email.length > 254 || email.indexOf("..") !== -1 || !EMAIL_PATTERN.test(email)) {
+    console.warn("Skipped a Meta lead with no valid email");
+    return false;
+  }
+  if (isBlockedDomain(email)) {
+    noteSuspicious("throwaway or test domain (Meta lead)");
+    return false;
+  }
+  var firstName = (ATTACK_PATTERN.test(rawName) || FORMULA_START.test(rawName.trim())) ? "" :
+    cleanName(rawName.split(/\s+/)[0]);
+
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    console.warn("Meta lead import busy; the lead is re-read on the next run");
+    return false;
+  }
+  var result, mayEmail;
+  try {
+    result = upsertRow(email, firstName, "meta", "meta-lead-form", true, "Yes (Meta lead form)");
+    mayEmail = result.sendWelcome && reserveWelcomeSlot();
+    if (result.sendWelcome && !mayEmail) {
+      getSheet().getRange(result.row, COL.welcome).setValue(HELD);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  if (mayEmail) {
+    var inSender = result.status === "Subscribed" && addToSender(email, firstName);
+    var sent = (inSender && senderSendsWelcome()) ? true : sendWelcome(email, firstName, result.status);
+    setWelcomeCell(result.row, email, sent ? new Date() : HELD);
+  }
+  return result.isNew;
+}
+
+/** Meta times look like 2026-12-25T08:49:14+0000; returns Unix seconds. */
+function metaTime(text) {
+  var iso = String(text || "").replace(/([+-]\d\d)(\d\d)$/, "$1:$2");
+  var ms = new Date(iso).getTime();
+  return isNaN(ms) ? 0 : Math.floor(ms / 1000);
 }
 
 /** True when the SENDER_SENDS_WELCOME script property is "true" (see the header). */
