@@ -432,7 +432,7 @@
   .rail-ctl button:hover { background: #39205C; }
   .rail-ctl .i-play, .motion-off .rail-ctl .i-pause { display: none; }
   .motion-off .rail-ctl .i-play { display: inline; }
-  :is(.rail-ctl button, .card-open, .form-btn, .ask summary):focus-visible { outline: 4px solid #4B2D6F; outline-offset: 3px; }
+  :is(.rail-ctl button, .card-open, .card-buy, .card-learn, .form-btn, .ask summary):focus-visible { outline: 4px solid #4B2D6F; outline-offset: 3px; }
 
   /* ---------- cards in the rows ---------- */
   .card { position: relative; flex: none; width: var(--c, 230px); }
@@ -449,7 +449,16 @@
   .card-more { padding: 14px 16px; }
   .rail--wide { --c: clamp(268px,24vw,340px); }
   .rail--wide .card-pic { aspect-ratio: 16/9; }
-  .rail--books { --c: clamp(190px,18vw,250px); }
+  .rail--books { --c: clamp(226px,19vw,258px); }
+  .rail--vids { --c: clamp(190px,18vw,250px); }
+  .card--book { display: flex; flex-direction: column; border-radius: 22px; background: #fff; box-shadow: 0 10px 22px rgba(75,45,111,.24); }
+  .card--book .card-open { flex: 1 0 auto; height: auto; padding-bottom: 0; border-radius: 22px 22px 0 0; background: none; box-shadow: none; }
+  .nb { white-space: nowrap; }
+  .card--book .card-note { display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .card-acts { display: flex; gap: 8px; padding: 12px 14px 18px; }
+  .card-buy, .card-learn { flex: 1 1 auto; min-height: 44px; display: grid; place-items: center; padding: 0 10px; border: 0; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .card-buy { background: #FFD34D; color: #3B1F5C; box-shadow: 0 4px 0 #E0AB00; } .card-buy:hover { background: #FFC940; color: #3B1F5C; }
+  .card-learn { background: #F0E4FC; color: #4B2D6F; box-shadow: 0 4px 0 #D3BDF0; } .card-learn:hover { background: #E6D6FA; }
   .card-badge { position: absolute; z-index: 1; top: calc(var(--c) - 34px); left: 10px; padding: 4px 12px; border-radius: 999px; background: #FFD34D; color: #3B1F5C; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; pointer-events: none; }
 
   /* ---------- free story ---------- */
@@ -525,6 +534,11 @@
   .talk-one:last-child .bubble::after { left: auto; right: 62px; border-width: 28px 0 0 26px; }
   .bubble h3 { margin: 0 0 12px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1; color: #4B2D6F; }
   .bubble ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 17px; font-weight: 600; line-height: 1.42; color: #43305A; }
+  .bubble li { position: relative; padding-left: 30px; }
+  .bubble li::before { content: ""; position: absolute; left: 0; top: .16em; width: 19px; height: 19px; background: #E0568F;
+    -webkit-mask: var(--star) center/contain no-repeat; mask: var(--star) center/contain no-repeat;
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23000' stroke-width='2' stroke-linejoin='round' d='M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z'/%3E%3C/svg%3E"); }
+  .talk-one:last-child .bubble li::before { background: #7B3FBF; }
   .talk-one > .pal-art { width: 150px; margin: 0 20px; } .talk-one > .pal-art--tall { width: 86px; }
   @media (max-width: 760px) { .talk { grid-template-columns: 1fr; gap: 34px; } .talk-one > .pal-art { width: 116px; } .talk-one > .pal-art--tall { width: 66px; } .bubble { padding: 24px 22px; } }
 
@@ -893,7 +907,7 @@
   <!-- ============ read-aloud videos ============ -->
   <section id="read-alouds" class="sky" aria-labelledby="read-alouds-heading">
     <div class="sky-head" data-reveal>
-      <h2 class="sky-title" id="read-alouds-heading">Press play for story time</h2>
+      <h2 class="sky-title" id="read-alouds-heading">Press play for <span class="nb">read-aloud</span> story time</h2>
       <p class="sky-lead">Hear Squish read out loud by storytellers on YouTube, and follow along with your little one.</p>
     </div>
     <div class="tilt"><div class="rail rail--books rail--vids" data-rail="left" role="group" aria-label="Read-aloud videos"><div class="rail-track"><div class="rail-set">
@@ -1014,17 +1028,21 @@
   <section id="books" class="sky books">
     <div class="sky-head" data-reveal>
       <h2 class="sky-title">All the Squish books</h2>
-      <p class="sky-lead">Tap a cover to read about the book and buy it. Not sure where to start? Try <a href="#book-habits">Good Habits</a> or <a href="#book-colors">Colors</a>.</p>
+      <p class="sky-lead">Tap Buy now to get the book on Amazon, or Learn more to read about it first. Not sure where to start? Try <a href="#book-habits">Good Habits</a> or <a href="#book-colors">Colors</a>.</p>
     </div>
     <div class="shelf">
       <div class="shelf-bar"><h3 class="shelf-name">Every day with Squish</h3><div class="rail-ctl" data-ctl></div></div>
       <div class="tilt"><div class="rail rail--books" data-rail="left" role="group" aria-label="Every day with Squish"><div class="rail-track"><div class="rail-set">
-            <article class="card" id="book-habits">
+            <article class="card card--book" id="book-habits">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/habits.webp" data-big="assets/covers/habits.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning Good Habits with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HCX5RLW6" target="_blank" rel="noopener" aria-label="Buy now: Learning Good Habits with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning Good Habits with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Why do we brush our teeth? Why do we wash our hands? Lilyan asks about everything from waking up to bedtime, and Squish has a silly, simple answer each time.</p>
               <div class="book-meta">
@@ -1041,12 +1059,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-cleanup"><span class="card-badge">New</span>
+            <article class="card card--book" id="book-cleanup"><span class="card-badge">New</span>
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/cleanup.webp" data-big="assets/covers/cleanup.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning to Clean Up with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HXCSVVBJ" target="_blank" rel="noopener" aria-label="Buy now: Learning to Clean Up with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning to Clean Up with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">“No, I don’t want to clean up!” So Squish goes POP! and turns into a little wagon. Lilyan fills him with toys, and they sing while they work.</p>
               <div class="book-meta">
@@ -1063,12 +1085,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-weather">
+            <article class="card card--book" id="book-weather">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/weather.webp" data-big="assets/covers/weather.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning Weather with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HNFKHBY1" target="_blank" rel="noopener" aria-label="Buy now: Learning Weather with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning Weather with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Do we need a sun hat or snow boots? Squish and Lilyan go out in sun, wind, rain, fog, ice and snow, and learn what to wear in each.</p>
               <div class="book-meta">
@@ -1085,12 +1111,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-collection">
+            <article class="card card--book" id="book-collection">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/collection.webp" data-big="assets/covers/collection.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">The Learning with Squish Collection</span>
-                <span class="card-note card-note--push">From $5.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $5.99</span> <span class="nb">Paperback $19.99</span> <span class="nb">Hardback $29.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HFC8SNB6" target="_blank" rel="noopener" aria-label="Buy now: The Learning with Squish Collection, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: The Learning with Squish Collection">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Good Habits, Counting and Colors in one book. It makes an easy first gift.</p>
               <div class="book-meta">
@@ -1113,12 +1143,16 @@
     <div class="shelf">
       <div class="shelf-bar"><h3 class="shelf-name">First concepts</h3><div class="rail-ctl" data-ctl></div></div>
       <div class="tilt"><div class="rail rail--books" data-rail="right" role="group" aria-label="First concepts"><div class="rail-track"><div class="rail-set">
-            <article class="card" id="book-counting">
+            <article class="card card--book" id="book-counting">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/counting.webp" data-big="assets/covers/counting.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning to Count with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HDN4JZZV" target="_blank" rel="noopener" aria-label="Buy now: Learning to Count with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning to Count with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Start with one red apple and count all the way to a watermelon cut into twenty slices. Every five numbers, you stop and count again.</p>
               <div class="book-meta">
@@ -1135,12 +1169,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-colors">
+            <article class="card card--book" id="book-colors">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/colors.webp" data-big="assets/covers/colors.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning Colors with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HDYP2P3T" target="_blank" rel="noopener" aria-label="Buy now: Learning Colors with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning Colors with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Each of the 24 colors gets a short rhyme and a picture to point to, from a red ladybug to a teal ocean wave.</p>
               <div class="book-meta">
@@ -1157,12 +1195,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-shapes">
+            <article class="card card--book" id="book-shapes">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/shapes.webp" data-big="assets/covers/shapes.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning Shapes with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HHJW1W4W" target="_blank" rel="noopener" aria-label="Buy now: Learning Shapes with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning Shapes with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">POP! Squish turns into a circle, a triangle, a heart, an octagon and more. There are 12 shapes to name.</p>
               <div class="book-meta">
@@ -1179,12 +1221,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-opposites">
+            <article class="card card--book" id="book-opposites">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/opposites.webp" data-big="assets/covers/opposites.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning Opposites with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HJSPP81V" target="_blank" rel="noopener" aria-label="Buy now: Learning Opposites with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning Opposites with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Hot is hard to explain, so Squish turns into a flame. Then he turns into ice for cold. He acts out both sides of every pair.</p>
               <div class="book-meta">
@@ -1201,12 +1247,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-abcs">
+            <article class="card card--book" id="book-abcs">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/abcs.webp" data-big="assets/covers/abcs.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning ABCs with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HLVYYDW8" target="_blank" rel="noopener" aria-label="Buy now: Learning ABCs with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning ABCs with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Squish becomes a giant A beside an apple, then a B beside a ball, and keeps going until he is a Z.</p>
               <div class="book-meta">
@@ -1223,12 +1273,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-shapeshifter-collection">
+            <article class="card card--book" id="book-shapeshifter-collection">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/shapeshifter-collection.webp" data-big="assets/covers/shapeshifter-collection.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">The Learning with Squish Shapeshifter Collection</span>
-                <span class="card-note card-note--push">From $5.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $5.99</span> <span class="nb">Paperback $19.99</span> <span class="nb">Hardback $29.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HMFGYNF2" target="_blank" rel="noopener" aria-label="Buy now: The Learning with Squish Shapeshifter Collection, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: The Learning with Squish Shapeshifter Collection">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Three books in one: Shapes, Opposites and ABCs. This is the one to pick if your toddler loves shouting POP!</p>
               <div class="book-meta">
@@ -1251,12 +1305,16 @@
     <div class="shelf">
       <div class="shelf-bar"><h3 class="shelf-name">Coloring and crafts</h3><div class="rail-ctl" data-ctl></div></div>
       <div class="tilt"><div class="rail rail--books" data-rail="left" role="group" aria-label="Coloring and crafts"><div class="rail-track"><div class="rail-set">
-            <article class="card" id="book-coloring">
+            <article class="card card--book" id="book-coloring">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/coloring.webp" data-big="assets/covers/coloring.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">The Learning with Squish Coloring Book</span>
-                <span class="card-note card-note--push">Paperback $9.99</span>
+                <span class="card-note card-note--push"><span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HN3F1HX6" target="_blank" rel="noopener" aria-label="Buy now: The Learning with Squish Coloring Book, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: The Learning with Squish Coloring Book">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Big, simple pictures of Squish and Lilyan with bold lines for first crayons. The backs are blank.</p>
               <div class="book-meta">
@@ -1270,12 +1328,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-activity">
+            <article class="card card--book" id="book-activity">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/activity.webp" data-big="assets/covers/activity.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">The Learning with Squish Activity Book</span>
-                <span class="card-note card-note--push">Paperback $9.99</span>
+                <span class="card-note card-note--push"><span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HN3K8938" target="_blank" rel="noopener" aria-label="Buy now: The Learning with Squish Activity Book, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: The Learning with Squish Activity Book">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Help Squish find Lilyan in a maze, trace a path and connect the dots. The 50 activities start easy and get a little harder.</p>
               <div class="book-meta">
@@ -1291,12 +1353,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-craft">
+            <article class="card card--book" id="book-craft">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/craft.webp" data-big="assets/covers/craft.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">The Learning with Squish Craft Book</span>
-                <span class="card-note card-note--push">Paperback $9.99</span>
+                <span class="card-note card-note--push"><span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HR1TLK5V" target="_blank" rel="noopener" aria-label="Buy now: The Learning with Squish Craft Book, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: The Learning with Squish Craft Book">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Build it with scissors, glue and a grown-up. Each of the 40 crafts has its own page, so cutting one out never spoils the next.</p>
               <div class="book-meta">
@@ -1310,12 +1376,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-craft-2">
+            <article class="card card--book" id="book-craft-2">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/craft-2.webp" data-big="assets/covers/craft-2.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">The Learning with Squish Craft Book 2</span>
-                <span class="card-note card-note--push">Paperback $9.99</span>
+                <span class="card-note card-note--push"><span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HSPHFPRS" target="_blank" rel="noopener" aria-label="Buy now: The Learning with Squish Craft Book 2, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: The Learning with Squish Craft Book 2">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Another 40 crafts, now with some easy origami. Make a Squish sun, a folded puppy and a paper lantern.</p>
               <div class="book-meta">
@@ -1329,12 +1399,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-origami">
+            <article class="card card--book" id="book-origami">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/origami.webp" data-big="assets/covers/origami.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">The Learning with Squish Origami Book</span>
-                <span class="card-note card-note--push">Paperback $14.99</span>
+                <span class="card-note card-note--push"><span class="nb">Paperback $14.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HTXRHFXP" target="_blank" rel="noopener" aria-label="Buy now: The Learning with Squish Origami Book, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: The Learning with Squish Origami Book">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">32 paper models in four levels, from a cat face to a crane. Every model has a free fold-along video at <a href="../origami/">squish.run/origami</a>.</p>
               <div class="book-meta">
@@ -1364,12 +1438,16 @@
       <p class="sky-lead">Knock on ten doors, bake a pumpkin pie, or sing the twelve days of Christmas. Pick the holiday that’s next at your house.</p>
     </div>
     <div class="tilt"><div class="rail rail--books" data-rail="right" role="group" aria-label="Holiday books"><div class="rail-track"><div class="rail-set">
-            <article class="card" id="book-halloween">
+            <article class="card card--book" id="book-halloween">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/halloween.webp" data-big="assets/covers/halloween.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning to Trick-or-Treat with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HNFQP9B6" target="_blank" rel="noopener" aria-label="Buy now: Learning to Trick-or-Treat with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning to Trick-or-Treat with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">“What is trick-or-treating?” asks Lilyan. Squish turns into a pumpkin and goes with her. They knock on ten doors and count the candy from one to ten.</p>
               <div class="book-meta">
@@ -1386,12 +1464,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-thanksgiving">
+            <article class="card card--book" id="book-thanksgiving">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/thanksgiving.webp" data-big="assets/covers/thanksgiving.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning to Give Thanks with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HRMZ5GBD" target="_blank" rel="noopener" aria-label="Buy now: Learning to Give Thanks with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning to Give Thanks with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">A parade, a pumpkin pie, a pile of leaves and a table full of family. By dinner, Lilyan knows why we say thank you.</p>
               <div class="book-meta">
@@ -1408,12 +1490,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-christmas">
+            <article class="card card--book" id="book-christmas">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/christmas.webp" data-big="assets/covers/christmas.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">Learning the 12 Days of Christmas with Squish</span>
-                <span class="card-note card-note--push">From $2.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $2.99</span> <span class="nb">Paperback $9.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HPBBKBZ9" target="_blank" rel="noopener" aria-label="Buy now: Learning the 12 Days of Christmas with Squish, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: Learning the 12 Days of Christmas with Squish">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Sing your way from one star on the tree to twelve bells a-ringing. But on Christmas morning, Squish’s present for Lilyan is empty. What will he give her now?</p>
               <div class="book-meta">
@@ -1430,12 +1516,16 @@
               <p class="list-price">List prices. Amazon sometimes charges less.</p>
               </div>
             </article>
-            <article class="card" id="book-holiday-collection">
+            <article class="card card--book" id="book-holiday-collection">
               <button type="button" class="card-open" aria-haspopup="dialog">
                 <span class="card-pic"><img src="assets/covers/wall/holiday-collection.webp" data-big="assets/covers/holiday-collection.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <span class="card-name">The Learning with Squish Holiday Collection</span>
-                <span class="card-note card-note--push">From $5.99</span>
+                <span class="card-note card-note--push"><span class="nb">Ebook $5.99</span> <span class="nb">Paperback $19.99</span> <span class="nb">Hardback $29.99</span></span>
               </button>
+              <div class="card-acts">
+                <a class="card-buy" href="https://www.amazon.com/dp/B0HRX1X2GN" target="_blank" rel="noopener" aria-label="Buy now: The Learning with Squish Holiday Collection, paperback on Amazon">Buy now</a>
+                <button type="button" class="card-learn" aria-haspopup="dialog" aria-label="Learn more: The Learning with Squish Holiday Collection">Learn more</button>
+              </div>
               <div class="card-more">
               <p class="book-desc">Halloween, Thanksgiving and Christmas in one book, so you have a story ready for each one.</p>
               <div class="book-meta">
@@ -1467,7 +1557,7 @@
     <div class="sky-head" data-reveal><h2 class="sky-title">What your toddler gets, and what you get</h2></div>
     <div class="talk">
       <div class="talk-one" data-reveal>
-        <div class="bubble"><h3>Your toddler gets</h3><ul>
+        <div class="bubble"><h3>Your toddler gets</h3><ul role="list">
             <li>Lines that come back again and again, so they can say them with you.</li>
             <li>Things to point at, count and name.</li>
             <li>A purple friend who goes POP! and turns into something new in many of the books.</li>
@@ -1476,7 +1566,7 @@
         <img src="assets/lilyan-mascot.png" alt="" class="pal-art pal-art--tall float float--b" width="500" height="1192" loading="lazy" decoding="async">
       </div>
       <div class="talk-one" data-reveal>
-        <div class="bubble"><h3>You get</h3><ul>
+        <div class="bubble"><h3>You get</h3><ul role="list">
             <li>A <strong>Note for Grown-Ups</strong> in most of the story books, with simple tips for reading it together.</li>
             <li>Short lines, written to be read out loud when you’re tired.</li>
             <li>A cleanup song to the tune of “Pop Goes the Weasel,” for when it’s time to put toys away.</li>
@@ -1491,7 +1581,7 @@
   <section id="about" class="sky">
     <div class="dad">
       <div class="dad-pic">
-        <img src="assets/press/wes-and-lilyan.jpg" alt="Wes and his daughter Lilyan smiling, with Lilyan holding up Learning Colors with Squish" width="600" height="600" loading="lazy" decoding="async">
+        <img src="assets/press/wes-and-lilyan.jpg" alt="Wes and his daughter Lilyan smiling, with Lilyan holding up Learning Colors with Squish" width="1000" height="1000" loading="lazy" decoding="async">
         <img src="assets/friends/squish.webp" alt="" class="pal-art float" width="480" height="480" loading="lazy" decoding="async">
       </div>
       <div data-reveal>
@@ -1905,7 +1995,7 @@
         if (form) { var same = form.closest(".rail-track").firstElementChild.children[[].indexOf.call(form.parentNode.children, form)]; same.click(); return; }
         var link = e.target.closest('a[href^="#book-"]'), book = link && bookFor(link.getAttribute("href"));
         if (book) { e.preventDefault(); open(book); return; }
-        var opener = e.target.closest(".card-open");
+        var opener = e.target.closest(".card-open, .card-learn");
         if (opener && (opener.dataset.embed || opener.tagName === "BUTTON")) { e.preventDefault(); open(opener.closest(".card")); }
       });
       function fromHash() {
