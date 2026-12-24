@@ -63,7 +63,7 @@
  *     same welcome limits, so a flood can't burn the Sender account either.
  *
  * Meta lead ads (free, no Zapier):
- *   - importMetaLeads() reads new leads from the Meta instant form every 15
+ *   - importMetaLeads() reads new leads from the Meta instant form every 5
  *     minutes and treats each one like a web sign-up with consent: a sheet row
  *     (source "meta"), the Sender group, and the welcome rules above.
  *   - Setup: add META_PAGE_TOKEN and META_FORM_ID, run testMetaLeads() once to
@@ -897,15 +897,15 @@ function testMetaLeads() {
     "Meta lead import is not working yet. See the log above.");
 }
 
-/** Run once from the editor: runs importMetaLeads() every 15 minutes. */
+/** Run once from the editor: runs importMetaLeads() every 5 minutes. */
 function installMetaLeadsTrigger() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === "importMetaLeads") {
       ScriptApp.deleteTrigger(t);
     }
   });
-  ScriptApp.newTrigger("importMetaLeads").timeBased().everyMinutes(15).create();
-  console.log("importMetaLeads will run every 15 minutes.");
+  ScriptApp.newTrigger("importMetaLeads").timeBased().everyMinutes(5).create();
+  console.log("importMetaLeads will run every 5 minutes.");
 }
 
 /** Returns the leads created since META_LEADS_SINCE (minus a small overlap), or null. */
