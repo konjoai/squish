@@ -133,6 +133,35 @@
     ul.books { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* Printing this page makes the press kit PDF: open it in Chrome, Print, Save as PDF, US Letter, background graphics on. */
+  @page { size: Letter; margin: 13mm 14mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 10pt; line-height: 1.42; background: #fff; }
+    .skip, .back, .index, .actions, #downloads, .copy button, .slab::before, .slab::after, .snap.two::before { display: none !important; }
+    .slab { border-radius: 16px; padding: 14px 20px 12px; }
+    .bar { display: none; }
+    .hero { grid-template-columns: 1.5fr 1fr; gap: 18px; padding: 0 0 12px; }
+    .hero h1 { font-size: 30pt; margin-bottom: 8px; } .hero p { font-size: 10.5pt; margin-bottom: 4px; } .updated { font-size: 8.5pt; margin: 6px 0 0; }
+    .snaps { height: 150px; } .snap { width: 118px; padding: 5px 5px 4px; box-shadow: none; } .snap figcaption { font-size: 9pt; margin-top: 2px; }
+    .snap.one { left: 0; top: 4px; } .snap.two { right: 0; top: 4px; }
+    .shelf { overflow: visible; padding: 0; } .shelf li { flex: 1 1 0; } .shelf img { border-width: 1.5px; border-radius: 4px; box-shadow: none; }
+    .body { display: block; padding: 14px 0 0; }
+    section { padding: 0; margin: 0 0 13px; border: 0; }
+    h2 { font-size: 15pt; margin-bottom: 6px; gap: 7px; break-after: avoid; } h2 .glyph { width: 15px; height: 15px; } h3 { font-size: 11pt; margin-bottom: 2px; break-after: avoid; }
+    p { margin-bottom: 6px; max-width: none; } .meta { font-size: 8.5pt; margin-bottom: 1px; }
+    dl.facts { grid-template-columns: 1fr 1fr; } dl.facts div { padding: 4px 0; border-top-width: 1px; } dt { font-size: 8.5pt; } dd { margin: 0; }
+    .bios { grid-template-columns: 1fr; gap: 6px; } .copy { padding: 0; } #short-bio { display: none; }
+    .story { grid-template-columns: 74px 1fr; gap: 14px; } .story img { width: 74px; } .story p:first-child { font-size: 12pt; }
+    ul.plain { grid-template-columns: 1fr 1fr; gap: 8px 22px; } ul.plain li, .copy, .story, ol.qs li, ul.books li { break-inside: avoid; }
+    ul.appear { margin-top: 8px; }
+    ol.qs { margin-top: 10px; padding: 0 0 0 22px; gap: 2px; border-radius: 0; } ol.qs::before { font-size: 11pt; margin-left: -22px; }
+    ul.books { grid-template-columns: 1fr 1fr; gap: 9px 22px; margin-top: 8px; }
+    ul.books li { display: grid; grid-template-columns: 50px 1fr; column-gap: 10px; align-content: start; } ul.books li > * { grid-column: 2; }
+    ul.books .cover { grid-column: 1; grid-row: 1 / span 4; margin: 0; } ul.books img { border-radius: 5px; box-shadow: none; }
+    ul.books h3 { font-size: 10pt; } ul.books p { font-size: 9pt; margin-bottom: 0; } ul.books .meta { font-size: 8.5pt; }
+    .note { font-size: 10pt; } footer { padding: 4px 0 0; font-size: 8.5pt; }
+  }
 </style>
 </head>
 <body>
@@ -238,10 +267,12 @@
 <li><h3><a href="https://wjla.com/good-morning-washington/chapter-chats/alexandria-dads-learning-with-squish-books-turn-lessons-with-daughter-into-a-series" target="_blank" rel="noopener">ABC7 Good Morning Washington, Chapter Chats<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">October 29, 2026</p><p>Wes talked about the series and the new Halloween book in the studio.</p></li>
 <li><h3><a href="https://youtu.be/4QnUb0982mM" target="_blank" rel="noopener">Books Beyond Borders read-aloud (YouTube)<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">November 8, 2026</p><p>Melissa Briones read Learning to Trick-or-Treat with Squish aloud on her channel.</p></li>
 <li><h3><a href="https://youtu.be/IQfujKpKLQ4" target="_blank" rel="noopener">Books Beyond Borders Thanksgiving read-aloud (YouTube)<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">November 2026</p><p>Books Beyond Borders read Learning to Give Thanks with Squish aloud on the channel.</p></li>
-<li><h3><a href="https://podcasts.apple.com/us/podcast/learning-with-squish-how-a-dad-turned-his/id1347577167?i=1000802105476" target="_blank" rel="noopener">The Teaching Your Toddler Podcast (Apple Podcasts)<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">November 15, 2026</p><p>&ldquo;Learning with Squish: How a Dad Turned His Toddler&rsquo;s Favorite Character into a Book Series.&rdquo; Wes talked about making the series with his two-year-old daughter as his toughest editor.</p></li>
+<li><h3><a href="https://podcasts.apple.com/us/podcast/learning-with-squish-how-a-dad-turned-his/id1347577167?i=1000802105476" target="_blank" rel="noopener">The Teaching Your Toddler Podcast (Apple Podcasts)<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">November 15, 2026</p><p>&ldquo;Learning with Squish: How a Dad Turned His Toddler&rsquo;s Favorite Character into a Book Series.&rdquo; Wes talked about making the series with his toddler daughter as his toughest editor.</p></li>
 <li><h3><a href="https://www.youtube.com/live/PaXo4D0auCQ" target="_blank" rel="noopener">HomeFront Sitrep Podcast (YouTube)<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">November 23, 2026</p><p>&ldquo;From the Marine Corps to Children&rsquo;s Storytime: The Story of Wes Scholl.&rdquo; Wes talked about going from Marine veteran and engineer to writing Squish stories.</p></li>
 <li><h3><a href="https://mumsjourney.com/not-feeling-christmassy-as-a-mum/" target="_blank" rel="noopener">Mumsjourney: Not Feeling Christmassy as a Mum?<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">November 24, 2026</p><p>Ivana Poku recommends Learning the 12 Days of Christmas with Squish, reading one day each night from December 13 so the book ends on Christmas Eve.</p></li>
 <li><h3><a href="https://youtu.be/ybDM10vPbGo" target="_blank" rel="noopener">The NJ Dad Podcast (YouTube)<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">November 26, 2026</p><p>&ldquo;From Marine to Making Books for His Daughter with Wes Scholl.&rdquo; Wes joined host Andrew Parise for the Thanksgiving episode.</p></li>
+<li><h3><a href="https://youtu.be/tLbG0IEIzO0" target="_blank" rel="noopener">Books Beyond Borders Christmas read-aloud (YouTube)<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">December 2026</p><p>Melissa Briones sang Learning the 12 Days of Christmas with Squish on her channel.</p></li>
+<li><h3><a href="https://youtu.be/QT3IURVAL4I" target="_blank" rel="noopener">Mr. L_ementary Christmas read-aloud (YouTube)<span class="sr"> (opens in a new tab)</span></a></h3><p class="meta">December 21, 2026</p><p>Mr. L read Learning the 12 Days of Christmas with Squish aloud, from a free copy.</p></li>
     </ul>
     <ul class="appear"><li>Book table at the Runnymede Fall Festival, Alexandria, Virginia</li></ul>
   </section>
@@ -358,7 +389,7 @@
   <section id="use" aria-labelledby="h-use">
     <h2 id="h-use"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#FF9A3C"><path d="M10.5 2h11L30 10.5v11L21.5 30h-11L2 21.5v-11z"/></g></svg><span>Copies and permissions</span></h2>
     <ul class="plain">
-<li><h3>Review and feature copies</h3><p>Free ebooks or print copies are available for reviewers, journalists, podcasters and creators. Ask by email and say which book and format you&#x27;d like.</p></li>
+<li><h3>Review and feature copies</h3><p>Free ebook copies are available for reviewers, journalists, podcasters and creators. Ask by email and say which book you&#x27;d like.</p></li>
 <li><h3>Read-alouds and storytimes</h3><p>Wes gives free, non-exclusive permission for read-aloud videos and live storytimes, confirmed in writing. Please email before you record.</p></li>
 <li><h3>Photos and covers</h3><p>Covers, the headshot and the family photo may be used with coverage of the books. Please credit “Learning with Squish / Konjo Publishing.”</p></li>
 <li><h3>Suggested disclosure line</h3><p>“I received a free copy of this book from the author. All opinions are my own.”</p></li>
@@ -368,7 +399,7 @@
   <section id="downloads" aria-labelledby="h-downloads">
     <h2 id="h-downloads"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#2C56A8"><ellipse cx="16" cy="16" rx="14" ry="10"/></g></svg><span>Downloads</span></h2>
     <ul class="dl">
-      <li><a class="main" href="learning-with-squish-press-kit.pdf" download>Press kit PDF<small>November 2026 edition. This page is newer.</small></a></li>
+      <li><a class="main" href="learning-with-squish-press-kit.pdf" download>Press kit PDF<small>The same information, ready to print</small></a></li>
       <li><a href="../assets/press/wes-scholl-headshot.jpg" download>Headshot<small>JPEG, 420 x 420</small></a></li>
       <li><a href="../assets/press/wes-and-lilyan.jpg" download>Wes and Lilyan<small>JPEG, 600 x 600</small></a></li>
       <li><a href="learning-with-squish-covers.zip" download>All covers<small>ZIP of JPEGs, 900 x 900</small></a></li>
