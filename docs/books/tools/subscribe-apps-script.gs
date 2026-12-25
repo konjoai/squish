@@ -873,21 +873,61 @@ function importMetaLeads() {
   var props = PropertiesService.getScriptProperties();
   var since = Number(props.getProperty("META_LEADS_SINCE") || 0);
   var newest = since;
-  var added = 0;
+  var added = [];
   leads.forEach(function (lead) {
     var t = metaTime(lead.created_time);
     if (t > newest) {
       newest = t;
     }
-    if (handleMetaLead(lead)) {
-      added++;
+    var person = handleMetaLead(lead);
+    if (person) {
+      added.push(person);
     }
   });
   props.setProperty("META_LEADS_SINCE", String(newest));
-  if (added > 0) {
-    sendAlert("Squish List: " + added + " new sign-up" + (added === 1 ? "" : "s") + " from Meta",
-      "Added to the Squish Subscribers sheet (source \"meta\") and sent to Sender.");
+  if (added.length > 0) {
+    sendAlert(metaAlertSubject(added), metaAlertBody(added));
   }
+}
+
+function metaAlertSubject(people) {
+  return "Squish List: " + people.length + " new sign-up" + (people.length === 1 ? "" : "s") + " from Meta";
+}
+
+/** One line per person: name and email. */
+function metaAlertBody(people) {
+  return people.map(function (p) {
+    return "Name: " + (p.firstName || "(not given)") + "\nEmail: " + p.email;
+  }).join("\n\n") +
+    "\n\nAdded to the Squish Subscribers sheet (source \"meta\") and sent to Sender.\n" +
+    "Time: " + Utilities.formatDate(new Date(), TIME_ZONE, "EEE MMM d, yyyy h:mm a z") + "\n" +
+    "Sheet: " + SpreadsheetApp.getActiveSpreadsheet().getUrl();
+}
+
+/**
+ * Run once from the editor: emails a preview of the Meta sign-up alert,
+ * built from the newest "meta" row on the sheet, to the address in
+ * TEST_ALERT_EMAIL (default wes@squish.run). Changes nothing.
+ */
+function testMetaAlert() {
+  var to = getProp("TEST_ALERT_EMAIL") || "wes@squish.run";
+  var sheet = getSheet();
+  var last = sheet.getLastRow();
+  var person = null;
+  if (last >= 2) {
+    var rows = sheet.getRange(2, 1, last - 1, 4).getDisplayValues();
+    for (var i = rows.length - 1; i >= 0 && !person; i--) {
+      if (String(rows[i][3]).trim() === "meta") {
+        person = { firstName: rows[i][1], email: rows[i][2] };
+      }
+    }
+  }
+  if (!person) {
+    console.log("No meta rows on the sheet yet; nothing to preview.");
+    return;
+  }
+  MailApp.sendEmail({ to: to, subject: "[TEST] " + metaAlertSubject([person]), body: metaAlertBody([person]) });
+  console.log("Sent a test Meta alert to " + to);
 }
 
 /** Run once from the editor: shows how many leads Meta returns, saves nothing. */
@@ -956,7 +996,7 @@ function fetchMetaLeads() {
   return all;
 }
 
-/** Adds one Meta lead like a web sign-up with consent. Returns true if it was new. */
+/** Adds one Meta lead like a web sign-up with consent. Returns {email, firstName} if it was new, else null. */
 function handleMetaLead(lead) {
   var fields = {};
   (lead.field_data || []).forEach(function (f) {
@@ -966,16 +1006,16 @@ function handleMetaLead(lead) {
   var rawName = fields.first_name || fields.full_name || "";
   if (FORMULA_START.test(rawEmail) || /[\s,;<>"()\\=]/.test(rawEmail)) {
     noteSuspicious("attack-looking Meta lead");
-    return false;
+    return null;
   }
   var email = rawEmail.toLowerCase();
   if (!email || email.length > 254 || email.indexOf("..") !== -1 || !EMAIL_PATTERN.test(email)) {
     console.warn("Skipped a Meta lead with no valid email");
-    return false;
+    return null;
   }
   if (isBlockedDomain(email)) {
     noteSuspicious("throwaway or test domain (Meta lead)");
-    return false;
+    return null;
   }
   var firstName = (ATTACK_PATTERN.test(rawName) || FORMULA_START.test(rawName.trim())) ? "" :
     cleanName(rawName.split(/\s+/)[0]);
@@ -983,7 +1023,7 @@ function handleMetaLead(lead) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) {
     console.warn("Meta lead import busy; the lead is re-read on the next run");
-    return false;
+    return null;
   }
   var result, mayEmail;
   try {
@@ -1000,7 +1040,7 @@ function handleMetaLead(lead) {
     var sent = (inSender && senderSendsWelcome()) ? true : sendWelcome(email, firstName, result.status);
     setWelcomeCell(result.row, email, sent ? new Date() : HELD);
   }
-  return result.isNew;
+  return result.isNew ? { email: email, firstName: firstName } : null;
 }
 
 /** Meta times look like 2026-12-25T08:49:14+0000; returns Unix seconds. */
