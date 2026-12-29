@@ -78,7 +78,8 @@
  *   DOWNLOAD_LINKS         JSON with the share links of the free PDFs, kept in
  *                          Google Drive (never in GitHub, which is public), e.g.
  *                          {"story":"https://drive.google.com/file/d/.../view",
- *                           "coloring":"...","potty":"...","bedtime":"...","brushing":"..."}
+ *                           "coloring":"...","potty":"...","bedtime":"...","brushing":"...",
+ *                           "kit":"..."}
  *                          story and coloring are needed for welcome emails; until
  *                          they are set, welcome emails are held. A successful
  *                          sign-up answers with the links the page needs, so the
@@ -111,7 +112,7 @@ var SENDER_NAME = "Wes from Learning with Squish";
 var SITE = "https://squish.run/books/";
 // The free PDFs live in Google Drive; their links come from the DOWNLOAD_LINKS
 // script property (see the header), never from this file.
-var DOWNLOAD_KEYS = ["story", "coloring", "potty", "bedtime", "brushing"];
+var DOWNLOAD_KEYS = ["story", "coloring", "potty", "bedtime", "brushing", "kit"];
 var PRINTABLES_KEYS = ["coloring"]; // what a printables-only request may download
 var SENDER_GROUP_ID = "egGW5G"; // Sender group ID for the Squish List
 var SHEET_NAME = ""; // empty = first sheet tab
