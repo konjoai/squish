@@ -2181,8 +2181,7 @@ around 10 K in practice. The same workload at INT2 KV is <strong>264 MB</strong>
 <hr />
 <h2 id="5-throughput-quantized-gemv-w101-w102">5. Throughput — quantized GEMV (W101 / W102)<a class="headerlink" href="#5-throughput-quantized-gemv-w101-w102" title="Permanent link">&para;</a></h2>
 <p>INT4 group-32 GEMV, M3 16 GB, single-thread baseline numbers from
-<code>squish bench --format int4</code> on <code>(batch=1, in=4096, out=4096, group=32,
-iters=200, warmup=50)</code>. Rust path released the GIL via
+<code>squish bench --format int4</code> on <code>(batch=1, in=4096, out=4096, group=32, iters=200, warmup=50)</code>. Rust path released the GIL via
 <code>py.allow_threads()</code> and parallelised across output features with
 Rayon; NumPy path kept as a portable fallback.</p>
 <table>
@@ -2209,9 +2208,7 @@ Rayon; NumPy path kept as a portable fallback.</p>
 </tr>
 </tbody>
 </table>
-<p>(Exact numbers depend on host; reproduce with <code>squish bench --format
-int4 --in-features 4096 --out-features 4096 --group-size 32 --iters
-200</code>.)</p>
+<p>(Exact numbers depend on host; reproduce with <code>squish bench --format int4 --in-features 4096 --out-features 4096 --group-size 32 --iters 200</code>.)</p>
 <hr />
 <h2 id="6-reproduce-these-numbers">6. Reproduce these numbers<a class="headerlink" href="#6-reproduce-these-numbers" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Cold load + TTFT</span>

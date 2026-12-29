@@ -1888,12 +1888,8 @@ need the measurement protocol below.</p>
 <p><strong>Phantom — registry cleanup only, nothing to benchmark</strong> (confirmed: none of these
 files exist anywhere in the repo or its git history, despite being registered with
 claimed speedups in <code>squish/__init__.py</code>'s <code>_LAZY_IMPORTS</code> dict, line 88+):
-<code>squish.attention.{cla,duo_decoding,flash_attention,sage_attention,sage_attention2,
-sparge_attn,squeeze_attention,yoco}</code>, <code>squish.kv.{diffkv,kv_slab,kvsharer,kvtuner,
-paris_kv,shadow_kv,smallkv}</code>, <code>squish.speculative.{conf_spec,dovetail,fr_spec,long_spec,
-mirror_sd,qspec,sparse_spec,sparse_verify,spec_reason,specontext,sub_spec,trail}</code>,
-<code>squish.token.*</code> (all 6), <code>squish.moe.pipo</code>, <code>squish.quant.{vptq,svdq,squeeze_llm,
-dfloat11}</code>, <code>squish.serving.{ada_serve,robust_scheduler}</code>, <code>squish.streaming.seq_packing</code>,
+<code>squish.attention.{cla,duo_decoding,flash_attention,sage_attention,sage_attention2, sparge_attn,squeeze_attention,yoco}</code>, <code>squish.kv.{diffkv,kv_slab,kvsharer,kvtuner, paris_kv,shadow_kv,smallkv}</code>, <code>squish.speculative.{conf_spec,dovetail,fr_spec,long_spec, mirror_sd,qspec,sparse_spec,sparse_verify,spec_reason,specontext,sub_spec,trail}</code>,
+<code>squish.token.*</code> (all 6), <code>squish.moe.pipo</code>, <code>squish.quant.{vptq,svdq,squeeze_llm, dfloat11}</code>, <code>squish.serving.{ada_serve,robust_scheduler}</code>, <code>squish.streaming.seq_packing</code>,
 <code>squish.hardware.layerwise_loader</code>, <code>squish.lora.lora_manager</code>. Delete every one of
 these dict entries following the <a href="#removal-recipe">Removal Recipe</a> (skip steps
 2/wiring-side of it — there's no source file to purge strings from, just the
@@ -2419,8 +2415,7 @@ confirmed-working <code>--draft-model</code> pattern:</p>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>artifact-status-update: &lt;new status this module should carry going forward&gt;
 </code></pre></div>
 <h2 id="final-summary-table">Final Summary Table<a class="headerlink" href="#final-summary-table" title="Permanent link">&para;</a></h2>
-<p>One row per module worked: <code>name | old status | new status | decision | key metric
-delta</code>. This table is what reconciles back into the source audit artifact.</p>
+<p>One row per module worked: <code>name | old status | new status | decision | key metric delta</code>. This table is what reconciles back into the source audit artifact.</p>
 <h2 id="execution-strategy">Execution Strategy<a class="headerlink" href="#execution-strategy" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Pass 1 — Wire</strong> (no hardware dependency — this part <em>can</em> run anywhere, including

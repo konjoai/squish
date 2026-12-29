@@ -3396,9 +3396,7 @@ pass across all phases) remains — see <code>NEXT_SESSION_PROMPT.md</code>.</p>
   wraps and adds headers to the 503 responses this emits — added-middleware
   order in Starlette makes the most-recently-added middleware outermost;
   registering this one first keeps it innermost). Rejects every request
-  with <code>503 {"detail": "Server under critical memory pressure — request
-  rejected. Try again shortly."}</code> while <code>governor.pressure_level ==
-  LEVEL_CRITICAL</code>, except <code>/health</code> and <code>/v1/metrics</code> (see Ledger). This is
+  with <code>503 {"detail": "Server under critical memory pressure — request rejected. Try again shortly."}</code> while <code>governor.pressure_level == LEVEL_CRITICAL</code>, except <code>/health</code> and <code>/v1/metrics</code> (see Ledger). This is
   shedding, not queueing: a rejected request is never held or retried
   server-side. Because it's a request-dispatch middleware, anything already
   past it when CRITICAL is entered (an in-flight generation) is unaffected
@@ -3741,8 +3739,7 @@ explicit non-goal.</p>
   script (used by the e2e harness and CI).</li>
 <li><strong>Code-coverage reporting</strong>: a <code>Coverage (Apple Silicon + MLX)</code> CI job runs the
   full suite where MLX paths execute and uploads to Codecov (badge in the
-  README, <code>codecov.yml</code> for informational, non-blocking PR status). <code>make
-  coverage</code> / <code>make coverage-html</code> reproduce it locally. (The pre-existing
+  README, <code>codecov.yml</code> for informational, non-blocking PR status). <code>make coverage</code> / <code>make coverage-html</code> reproduce it locally. (The pre-existing
   konjo-gate coverage step produced no report — its <code>pytest -x</code> aborted before
   <code>coverage.json</code> was written and both steps were <code>continue-on-error</code>; the new
   job is the source of truth.)</li>
@@ -3880,8 +3877,7 @@ explicit non-goal.</p>
   compatible — <code>target_dtype=None</code> preserves the legacy fp16 restore.</li>
 <li><code>squish/kv/prompt_kv_cache.py</code>: new <code>infer_kv_dtype(model)</code>;
     <code>restore_kv_state(cache, entry, target_dtype=None)</code> casts each array.</li>
-<li><code>squish/kv/block_kv_cache.py</code>: <code>restore_blocks_to_cache(cache, blocks,
-    target_dtype=None)</code> casts each block <strong>before</strong> concat (same-dtype concat).</li>
+<li><code>squish/kv/block_kv_cache.py</code>: <code>restore_blocks_to_cache(cache, blocks, target_dtype=None)</code> casts each block <strong>before</strong> concat (same-dtype concat).</li>
 <li><code>squish/server.py</code>: <code>_ModelState.kv_dtype</code> computed once after model load
     via <code>_infer_kv_dtype_safe</code>; passed at all four restore call sites
     (pkv deferred + legacy, block deferred + eager).</li>
@@ -4348,8 +4344,7 @@ any HTTP client and get a deterministic recommendation.</p>
 <ul>
 <li>
 <p><strong><code>pyproject.toml</code></strong> — <code>mlx&gt;=0.18</code> and <code>mlx-lm&gt;=0.19</code> are now gated
-  behind environment markers <code>sys_platform == 'darwin' and
-  platform_machine == 'arm64'</code>. Backward-compatible on Apple Silicon
+  behind environment markers <code>sys_platform == 'darwin' and platform_machine == 'arm64'</code>. Backward-compatible on Apple Silicon
   (the markers evaluate true, mlx is required as before); unblocks
   <code>pip install squish</code> on the Linux x86_64 HF Space runner. The lazy
   imports inside <code>squish/kv/kv_cache.py:57</code> already handle the
@@ -4996,8 +4991,7 @@ sparse correction (for real transformer weight outliers) is W103.3 scope.</p>
 <h2 id="9170-2026-04-28-w102-ci-health-squish-bench-throughput-subcommand">[9.17.0] — 2026-04-28 — W102: CI Health + <code>squish bench</code> throughput subcommand<a class="headerlink" href="#9170-2026-04-28-w102-ci-health-squish-bench-throughput-subcommand" title="Permanent link">&para;</a></h2>
 <h3 id="added_26">Added<a class="headerlink" href="#added_26" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong><code>squish bench</code> subcommand</strong> — <code>squish bench [--format int4|int8] [--batch N]
-  [--in-features F] [--out-features F] [--group-size G] [--iters N] [--warmup N]</code>.
+<li><strong><code>squish bench</code> subcommand</strong> — <code>squish bench [--format int4|int8] [--batch N] [--in-features F] [--out-features F] [--group-size G] [--iters N] [--warmup N]</code>.
   Benchmarks the quantized GEMV kernel (Rust when built, NumPy fallback otherwise) and
   prints p50/p95/p99 latency, GOPS, and GB/s. Provides a user-facing validation path for
   the W101 Rust inference bridge.</li>
@@ -5128,8 +5122,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
 <h3 id="added_30">Added<a class="headerlink" href="#added_30" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong><code>CloudDB.read_conformance_report()</code></strong> — platform-wide EU AI Act conformance aggregate;
-  returns <code>{total_tenants, conformant_tenants, non_conformant_tenants, conformance_rate,
-  at_risk_tenants}</code> where <code>at_risk_tenants</code> lists up to 5 non-conformant tenants sorted
+  returns <code>{total_tenants, conformant_tenants, non_conformant_tenants, conformance_rate, at_risk_tenants}</code> where <code>at_risk_tenants</code> lists up to 5 non-conformant tenants sorted
   by compliance score ascending.</li>
 <li><strong><code>_db_read_conformance_report()</code></strong> API helper with SQLite + in-memory fallback;
   in-memory path iterates <code>_tenants</code> and invokes <code>_db_read_tenant_conformance()</code> per tenant.</li>
@@ -5153,8 +5146,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
   path composes score, grade, and attestation data from existing helpers.</li>
 <li><strong><code>GET /cloud/tenants/{tenant_id}/conformance</code></strong> — per-tenant EU AI Act conformance status
   endpoint; supports Art. 9 HRMS documentation and Art. 17 QMS implementation evidence.
-  Always HTTP 200; returns <code>{tenant_id, conformant, score, grade, attestation_pass_rate,
-  non_conformant_policies}</code>.</li>
+  Always HTTP 200; returns <code>{tenant_id, conformant, score, grade, attestation_pass_rate, non_conformant_policies}</code>.</li>
 <li><strong><code>tests/test_squash_w71.py</code></strong> — 18 tests: 9 CloudDB unit + 9 API integration; all pass.</li>
 </ul>
 <h3 id="test-count-4174-passed-12-skipped-18-from-w70">Test count: 4174 passed, 12 skipped (↑ 18 from W70)<a class="headerlink" href="#test-count-4174-passed-12-skipped-18-from-w70" title="Permanent link">&para;</a></h3>
@@ -5163,8 +5155,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
 <h3 id="added_32">Added<a class="headerlink" href="#added_32" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>CloudDB.read_attestation_overview()</code> — aggregates vertex + ADO attestation scores across
-  all registered tenants; returns <code>{total_attestations, tenants_covered, platform_pass_rate,
-  tenants_with_failures}</code>.  Empty platform returns zeros.</li>
+  all registered tenants; returns <code>{total_attestations, tenants_covered, platform_pass_rate, tenants_with_failures}</code>.  Empty platform returns zeros.</li>
 <li><code>_db_read_attestation_overview()</code> API helper — SQLite path delegates to CloudDB;
   in-memory path iterates <code>_tenants.keys()</code> mirroring the compliance-overview pattern.</li>
 <li><code>GET /cloud/attestation-overview</code> (W70) — always HTTP 200; supports EU AI Act Art. 9
@@ -5181,8 +5172,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
   <code>ts</code>, and source-specific fields (<code>model_resource_name</code>/<code>labels</code> or
   <code>pipeline_run_id</code>/<code>variables</code>).</li>
 <li><code>_db_read_attestations()</code> internal helper with SQLite + in-memory fallback.</li>
-<li><code>GET /cloud/tenants/{tenant_id}/attestations</code> (200) — returns <code>{tenant_id,
-  attestations: [...]}</code>.  Empty list for tenants with no records.
+<li><code>GET /cloud/tenants/{tenant_id}/attestations</code> (200) — returns <code>{tenant_id, attestations: [...]}</code>.  Empty list for tenants with no records.
   Satisfies EU AI Act Art. 12 + Art. 18 technical-documentation and record-keeping.</li>
 <li>16 new tests in <code>tests/test_squash_w69.py</code> (8 unit + 8 API integration).</li>
 </ul>
@@ -5194,8 +5184,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
   <code>ado_results</code> (W67) into <code>{total, passed, failed, pass_rate}</code>.  Returns zeros for
   unknown tenants; <code>pass_rate</code> is rounded to 4 decimal places.</li>
 <li><code>_db_read_attestation_score()</code> internal helper with SQLite + in-memory fallback.</li>
-<li><code>GET /cloud/tenants/{tenant_id}/attestation-score</code> (200) — returns <code>{tenant_id, total,
-  passed, failed, pass_rate}</code>.  Always 200; no data returns <code>pass_rate=0.0</code>.
+<li><code>GET /cloud/tenants/{tenant_id}/attestation-score</code> (200) — returns <code>{tenant_id, total, passed, failed, pass_rate}</code>.  Always 200; no data returns <code>pass_rate=0.0</code>.
   Supports EU AI Act Art. 9 supply-chain integrity audits.</li>
 <li>16 new tests in <code>tests/test_squash_w68.py</code> (8 unit + 8 API integration).</li>
 </ul>
@@ -5327,9 +5316,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
   <code>"iso-42001"</code> (ISO/IEC 42001:2023 AI management system record),
   and <code>"all"</code> (generates all three files simultaneously).  Stdlib-only — no
   external dependencies.</li>
-<li><strong><code>squash model-card</code> CLI command</strong> — <code>squash model-card &lt;model_dir&gt;
-  [--format hf|eu-ai-act|iso-42001|all] [--output-dir &lt;dir&gt;]
-  [--model-id &lt;id&gt;] [--license &lt;spdx&gt;] [--quiet]</code>.
+<li><strong><code>squash model-card</code> CLI command</strong> — <code>squash model-card &lt;model_dir&gt; [--format hf|eu-ai-act|iso-42001|all] [--output-dir &lt;dir&gt;] [--model-id &lt;id&gt;] [--license &lt;spdx&gt;] [--quiet]</code>.
   Writes <code>squash-model-card-&lt;suffix&gt;.md</code> alongside existing squash artifacts.
   Exits <code>0</code> on success, <code>1</code> on user error, <code>2</code> on import error.</li>
 </ul>
@@ -5616,8 +5603,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
   <code>ShadowAiScanResult</code> aggregates hits across all pods with <code>ok</code> bool and
   human-readable <code>summary</code>.  <code>scan_pod_for_model_files(pod_spec, config)</code>
   inspects a single pod manifest dict — no Kubernetes SDK required, fully
-  mockable in CI.  <code>ShadowAiScanner</code> batches across a <code>kubectl get pods -o
-  json</code> pod list via <code>scan_pod_list()</code> and <code>scan_namespace()</code>.  <code>WebhookConfig</code>
+  mockable in CI.  <code>ShadowAiScanner</code> batches across a <code>kubectl get pods -o json</code> pod list via <code>scan_pod_list()</code> and <code>scan_namespace()</code>.  <code>WebhookConfig</code>
   gains <code>shadow_ai_scan_mode: bool = False</code> for future webhook enforcement.
   <code>ANNOTATION_SHADOW_AI = "squash.ai/shadow-ai-detected"</code> constant added.</p>
 </li>
@@ -5656,8 +5642,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
   and writes a 128-char hex signature to <code>&lt;bom_stem&gt;.sig</code>;
   <code>OmsSigner.pack_offline(model_dir, output_path)</code> creates a
   <code>.squash-bundle.tar.gz</code> bundle of the entire model directory for
-  air-gapped transfer.  <code>OmsVerifier.verify_local(bom_path, pub_key_path,
-  sig_path)</code> verifies an offline Ed25519 signature.  All three require
+  air-gapped transfer.  <code>OmsVerifier.verify_local(bom_path, pub_key_path, sig_path)</code> verifies an offline Ed25519 signature.  All three require
   <code>cryptography&gt;=42.0</code> and raise <code>ImportError</code> with a <code>pip install</code> hint when
   absent.</p>
 </li>
@@ -5665,8 +5650,7 @@ directly — require <code>pip install squish</code>; pass in Python 3.10 CI).</
 <p><strong><code>squish/squash/attest.py</code></strong> — <code>AttestConfig</code> gains two new fields:
   <code>offline: bool = False</code> (also triggered by <code>SQUASH_OFFLINE=1</code>) and
   <code>local_signing_key: Path | None = None</code>.  Step 7 of the attestation pipeline
-  dispatches on these: <code>offline + key → sign_local</code>, <code>offline + no key →
-  warning/skip</code>, online → original Sigstore path.</p>
+  dispatches on these: <code>offline + key → sign_local</code>, <code>offline + no key → warning/skip</code>, online → original Sigstore path.</p>
 </li>
 <li>
 <p><strong><code>squish/squash/cli.py</code></strong> — Three new top-level subcommands:
@@ -5713,8 +5697,7 @@ Set <code>SQUASH_OFFLINE=1</code> or pass <code>--offline</code> to activate.</p
   dataclasses, datetime, getpass, socket, uuid, logging).</p>
 </li>
 <li>
-<p><strong><code>squish/squash/cli.py</code></strong> — <code>squash lineage record &lt;model_dir&gt;
-  --operation OP [--model-id] [--input-dir] [--params KEY=VALUE...]</code>,
+<p><strong><code>squish/squash/cli.py</code></strong> — <code>squash lineage record &lt;model_dir&gt; --operation OP [--model-id] [--input-dir] [--params KEY=VALUE...]</code>,
   <code>squash lineage show &lt;model_dir&gt; [--json]</code>, and
   <code>squash lineage verify &lt;model_dir&gt;</code>.  Exit codes: 0 = success / chain
   intact, 1 = user/input error, 2 = chain tampered or missing.</p>
@@ -7490,8 +7473,7 @@ behind after <code>--agent-kv-sink</code> / <code>--agent-kv-window</code> were 
 </tbody>
 </table>
 <ul>
-<li><strong>2 orphaned section comments removed</strong>: <code># ── Phase 13A: Asymmetric INT2 KV
-  Cache ──</code> and <code># Phase 2 retrieval attention</code> — only contained dead-flag blocks.</li>
+<li><strong>2 orphaned section comments removed</strong>: <code># ── Phase 13A: Asymmetric INT2 KV Cache ──</code> and <code># Phase 2 retrieval attention</code> — only contained dead-flag blocks.</li>
 </ul>
 <h3 id="preserved-false-positives">Preserved (false positives)<a class="headerlink" href="#preserved-false-positives" title="Permanent link">&para;</a></h3>
 <ul>
@@ -8720,8 +8702,7 @@ on high-RAM configs.</p>
 <ul>
 <li>Default <code>server_url</code> in <code>OpenAPISchemaBuilder</code> and <code>V1Router.openapi_schema()</code>
   was hardcoded to <code>http://localhost:11434</code> (Ollama's port). Changed to use
-  module-level <code>_DEFAULT_SERVER_URL = os.environ.get("SQUISH_SERVER_URL",
-  "http://localhost:11435")</code> so it respects env-var overrides.</li>
+  module-level <code>_DEFAULT_SERVER_URL = os.environ.get("SQUISH_SERVER_URL", "http://localhost:11435")</code> so it respects env-var overrides.</li>
 </ul>
 <h3 id="documentation-readme-accuracy">Documentation — README Accuracy<a class="headerlink" href="#documentation-readme-accuracy" title="Permanent link">&para;</a></h3>
 <h4 id="3-readme-accuracy-pass">3. README Accuracy Pass<a class="headerlink" href="#3-readme-accuracy-pass" title="Permanent link">&para;</a></h4>
@@ -8804,8 +8785,7 @@ on high-RAM configs.</p>
 default <code>mlx_lm.stream_generate</code> inference path and the <code>--kv-cache</code> decode loop.</p>
 <h4 id="1-text-space-stop-sequence-matching-mlx_lm-path">1. Text-Space Stop Sequence Matching (<code>mlx_lm</code> path)<a class="headerlink" href="#1-text-space-stop-sequence-matching-mlx_lm-path" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Before</strong>: Every output token re-encoded via <code>tokenizer.encode(tok_text,
-  add_special_tokens=False)</code> to build a rolling token-ID buffer, then checked
+<li><strong>Before</strong>: Every output token re-encoded via <code>tokenizer.encode(tok_text, add_special_tokens=False)</code> to build a rolling token-ID buffer, then checked
   against stop-sequence token-ID lists. For a 200-token response this was 200
   unnecessary <code>encode()</code> calls.</li>
 <li><strong>After</strong>: Stop sequences are matched directly in text space using a rolling
@@ -10365,8 +10345,7 @@ stubs for <code>mamba2_scan</code>, <code>hawk_rglr</code>, <code>medusa_verify<
 </li>
 <li>
 <p><strong>MojoTernaryGEMV</strong> (<code>squish/kernels/mojo/ternary_gemv_mojo.py</code>) + stub
-  <code>ternary_gemv.mojo</code> — <code>parallelize[compute_row](out_features)</code>; <code>if w == 1:
-  acc += a elif -1: acc -= a</code> avoiding multiply for zero elements.</p>
+  <code>ternary_gemv.mojo</code> — <code>parallelize[compute_row](out_features)</code>; <code>if w == 1: acc += a elif -1: acc -= a</code> avoiding multiply for zero elements.</p>
 </li>
 </ul>
 <hr />
@@ -10494,8 +10473,7 @@ added (79 Wave 58a + 71 Wave 58b).</p>
 </li>
 <li>
 <p><strong>RustFP6BitPack</strong> (<code>squish/kernels/rs_fp6_bitpack.py</code>) — FP6 encoder/decoder
-  wrapping <code>fp6_encode_f32</code> and <code>fp6_decode_f32</code>. Configurable <code>(exp_bits,
-  man_bits)</code> validated at construction; processes 4 f32 → 3 bytes per iteration
+  wrapping <code>fp6_encode_f32</code> and <code>fp6_decode_f32</code>. Configurable <code>(exp_bits, man_bits)</code> validated at construction; processes 4 f32 → 3 bytes per iteration
   using compile-time bit-field extraction; replaces triple nested Python loop
   in <code>fp6_quant.py</code>; ~40× encode, ~30× decode for matrices ≥ 4096 elements.</p>
 </li>
@@ -12761,8 +12739,7 @@ TTFT, memory bandwidth, on-disk weight size, and per-token compute overheads.</p
   group-wise weight-only quantization inspired by QuIP# (Chee et al., NeurIPS
   2024) and AQLM (Egiazarian et al., ICLR 2024).  Pack-4 scheme (4 weights/byte);
   per-group asymmetric or symmetric scale/zero-point; optional percentile
-  clipping.  8× compression vs FP16.  <code>Int2QuantConfig</code>, <code>WeightOnlyInt2Quant.
-  quantize()</code> → (packed, scale, zero); <code>.dequantize()</code>; <code>.compression_ratio()</code>.</p>
+  clipping.  8× compression vs FP16.  <code>Int2QuantConfig</code>, <code>WeightOnlyInt2Quant. quantize()</code> → (packed, scale, zero); <code>.dequantize()</code>; <code>.compression_ratio()</code>.</p>
 </li>
 <li>
 <p><strong>SkipLayerPredictor</strong> (<code>squish/token/skip_layer_predictor.py</code>) — Online
