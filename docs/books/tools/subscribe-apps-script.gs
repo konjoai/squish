@@ -103,7 +103,8 @@
  * Sheet columns: Timestamp | First name | Email | Source | Page | Consent | Status | Welcome sent
  * Status values: Subscribed, Printables only, Unsubscribed.
  * "Welcome sent" holds the send time, or "Held (limits)" when a limit or a
- * pause stopped the email. Send those by hand if the person looks real.
+ * pause stopped the email. Held Meta sign-ups are retried on later imports;
+ * send the others by hand if the person looks real.
  */
 
 var NOTIFY_EMAIL = "wesleyscholl@gmail.com";
@@ -122,10 +123,12 @@ var COL = { email: 3, consent: 6, status: 7, welcome: 8 };
 var HELD = "Held (limits)";
 
 var LIMITS = {
-  welcomePerHour: 15,        // welcome emails (or Sender adds) per hour
-  welcomePerDay: 40,         // welcome emails (or Sender adds) per day
+  welcomePerHour: 60,        // welcome emails (or Sender adds) per hour
+  welcomePerDay: 200,        // welcome emails (or Sender adds) per day
   signupsPerHour: 60,        // past this, emails pause; past 4x, sign-ups are dropped
-  alertsPerDay: 20,          // emails to Wes per day (plus one "limit reached" note)
+  alertsPerDay: 20,          // problem alerts to Wes per day (plus one "limit reached" note)
+  signupAlertsPerDay: 50,    // new sign-up emails to Wes per day, counted separately
+  heldRetriesPerRun: 5,      // held Meta sign-ups retried on each import
   suspiciousPerHour: 5,      // dropped attack-looking requests before emails pause
   pauseSeconds: 21600,       // 6 hours (the longest CacheService allows)
   repeatSeconds: 21600,      // the same address is ignored for 6 hours after a sign-up
@@ -565,7 +568,7 @@ function notifyWes(email, firstName, source, page, result, emailed) {
     return; // nothing new to report
   }
   var welcome = result.sendWelcome ? (emailed ? "sent" : "held by limits; send by hand if real") : "not needed";
-  sendAlert(subject,
+  sendSignupAlert(subject,
     "Name: " + (firstName || "(not given)") + "\n" +
     "Email: " + email + "\n" +
     "Status: " + result.status + "\n" +
@@ -606,15 +609,29 @@ function reserveWelcomeSlot() {
   return true;
 }
 
-/** Emails Wes unless today's alert limit is used up. */
+/** Emails Wes about a problem, unless today's problem-alert limit is used up. */
 function sendAlert(subject, body) {
-  var count = bumpDaily("alerts");
-  if (count > LIMITS.alertsPerDay + 1 || MailApp.getRemainingDailyQuota() < 2) {
+  mailWes("alerts", LIMITS.alertsPerDay, 2, subject, body, "problem alerts");
+}
+
+/**
+ * Emails Wes about a new sign-up. Counted apart from problem alerts, so a good
+ * day for sign-ups can't hide a real problem. Stops early enough to leave the
+ * email sends that welcome emails need (LIMITS.quotaReserve).
+ */
+function sendSignupAlert(subject, body) {
+  mailWes("signupAlerts", LIMITS.signupAlertsPerDay, LIMITS.quotaReserve + 5, subject, body, "sign-up emails");
+}
+
+function mailWes(counter, limit, minQuota, subject, body, label) {
+  var count = bumpDaily(counter);
+  if (count > limit + 1 || MailApp.getRemainingDailyQuota() < minQuota) {
     return;
   }
-  if (count === LIMITS.alertsPerDay + 1) {
-    subject = "Squish: alert limit reached for today";
-    body = "More than " + LIMITS.alertsPerDay + " Squish sign-up alerts today, so the rest are skipped until tomorrow. Check the sheet for new rows.";
+  if (count === limit + 1) {
+    subject = "Squish: no more " + label + " today";
+    body = "You've had " + limit + " Squish " + label + " today, so the rest are skipped until tomorrow. " +
+      "New sign-ups are still saved in the sheet.";
   }
   MailApp.sendEmail({ to: NOTIFY_EMAIL, subject: String(subject).replace(/[\r\n]+/g, " ").slice(0, 200), body: body });
 }
@@ -887,7 +904,55 @@ function importMetaLeads() {
   });
   props.setProperty("META_LEADS_SINCE", String(newest));
   if (added.length > 0) {
-    sendAlert(metaAlertSubject(added), metaAlertBody(added));
+    sendSignupAlert(metaAlertSubject(added), metaAlertBody(added));
+  }
+  retryHeldMetaLeads();
+}
+
+/**
+ * Meta sign-ups held by a limit are not returned by Meta again, so pick them
+ * up from the sheet once there is room. Web sign-ups are left for Wes, because
+ * a hold there can mean an attack. Each address is tried at most once in six hours.
+ */
+function retryHeldMetaLeads() {
+  if (emailsPaused()) {
+    return;
+  }
+  var sheet = getSheet();
+  var last = sheet.getLastRow();
+  if (last < 2) {
+    return;
+  }
+  var cache = CacheService.getScriptCache();
+  var rows = sheet.getRange(2, 1, last - 1, HEADERS.length).getDisplayValues();
+  var tried = 0;
+  for (var i = 0; i < rows.length && tried < LIMITS.heldRetriesPerRun; i++) {
+    var email = String(rows[i][COL.email - 1]).trim().toLowerCase();
+    if (rows[i][3] !== "meta" || rows[i][COL.status - 1] !== "Subscribed" || rows[i][COL.welcome - 1] !== HELD) {
+      continue;
+    }
+    var key = "retry:" + hashKey(email);
+    if (cache.get(key)) {
+      continue;
+    }
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(10000)) {
+      return;
+    }
+    var room;
+    try {
+      room = reserveWelcomeSlot();
+    } finally {
+      lock.releaseLock();
+    }
+    if (!room) {
+      return; // still at the limit; the next run tries again
+    }
+    cache.put(key, "1", LIMITS.repeatSeconds);
+    tried++;
+    var firstName = String(rows[i][1]).trim();
+    var sent = (addToSender(email, firstName) && senderSendsWelcome()) ? true : sendWelcome(email, firstName, "Subscribed");
+    setWelcomeCell(i + 2, email, sent ? new Date() : HELD);
   }
 }
 
