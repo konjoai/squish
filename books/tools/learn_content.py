@@ -337,8 +337,12 @@ add(
                     "https://www.nationwidechildrens.org/family-resources-education/700childrens/2018/03/6-things-every-parent-should-know-about-toilet-training",
                 ),
                 (
-                    "Nationwide Children's, pooping fears",
-                    "https://www.nationwidechildrens.org/family-resources-education/700childrens/2021/06/pooping-scary-potty-trained-kids",
+                    "Seattle Children's, potty training",
+                    "https://www.seattlechildrens.org/health-safety/parenting/toliet-potty-training/",
+                ),
+                (
+                    "Mayo Clinic, potty training",
+                    "https://www.mayoclinic.org/healthy-lifestyle/infant-and-toddler-health/in-depth/potty-training/art-20045230",
                 ),
             ],
         ),
@@ -443,8 +447,8 @@ add(
                     "https://parenting.mountsinai.org/providers/wp-content/uploads/2023/10/Toilet-Training-Approaches-2.pdf",
                 ),
                 (
-                    "Mount Sinai Parenting Center, choices",
-                    "https://parenting.mountsinai.org/tip-of-the-week/toddler-choices-2",
+                    "American Academy of Pediatrics (HealthyChildren.org)",
+                    "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/Praise-and-Reward-Your-Childs-Success.aspx",
                 ),
             ],
         ),
@@ -1667,8 +1671,8 @@ add(
                     "https://greatergood.berkeley.edu/article/item/how_to_foster_little_moments_of_gratitude_with_your_kids",
                 ),
                 (
-                    "Greater Good Science Center, forcing gratitude",
-                    "https://greatergood.berkeley.edu/article/item/why_forcing_gratitude_in_kids_backfiresand_what_to_do_instead",
+                    "American Academy of Pediatrics (HealthyChildren.org)",
+                    "https://www.healthychildren.org/English/healthy-living/emotional-wellness/Building-Resilience/Pages/How-to-Practice-Gratitude.aspx",
                 ),
             ],
         ),
