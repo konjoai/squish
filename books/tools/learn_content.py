@@ -64,7 +64,7 @@ BOOKS = {
         "name": "Learning to Trick-or-Treat with Squish",
         "asin": "B0HNFQP9B6",
         "cover": "halloween",
-        "line": "Squish turns into a pumpkin, and he and Lilyan count ten doors of trick-or-treat.",
+        "line": "Squish and Lilyan go trick-or-treating and count from one to ten along the way.",
     },
     "thanksgiving": {
         "name": "Learning to Give Thanks with Squish",
@@ -97,7 +97,7 @@ PRINTABLES = {
         "name": "Squish bedtime starter kit",
         "short": "bedtime kit",
         "path": "bedtime-kit/",
-        "line": "A bedtime story, a routine chart and a certificate, all in one free kit.",
+        "line": "A bedtime story and a routine chart in one free kit.",
     },
     "brushing": {
         "name": "Squish toothbrushing chart",
@@ -118,7 +118,7 @@ PILLARS = {
         "name": "Potty training",
         "printable": "potty",
         "book": "habits",
-        "desc": "Readiness, the first days, accidents, refusals and scary public toilets.",
+        "desc": "Readiness, starting out, accidents, refusals and scary public toilets.",
         "intro": "Potty training is a big step for a toddler and a lot of laundry for a grown-up. These pages cover the parts that trip families up most, from knowing when to start to the potty stall at bedtime.",
     },
     "bedtime": {
@@ -132,14 +132,14 @@ PILLARS = {
         "name": "Daily routines",
         "printable": "morning",
         "book": "habits",
-        "desc": "Mornings, getting dressed, cleanup and the small steps of a toddler's day.",
+        "desc": "Why routines help, and the two-choices trick for getting dressed.",
         "intro": "Toddlers do best when they know what comes next. These pages help you build simple routines and get through the daily battles with less fuss.",
     },
     "feelings": {
         "name": "Big feelings",
         "printable": None,
         "book": None,
-        "desc": "Tantrums, NO to everything, waiting, sharing and naming feelings.",
+        "desc": "Naming feelings, waiting for a turn, and what toddlers can't do yet.",
         "intro": "Big feelings live in small bodies. These pages help you stay calm, name what your toddler feels and hold the limit kindly.",
     },
     "reading": {
@@ -160,7 +160,7 @@ PILLARS = {
         "name": "Play and learning",
         "printable": None,
         "book": "activity",
-        "desc": "Scribbles, tracing, counting, shapes and active play.",
+        "desc": "Scribbles, tracing, everyday math and active play.",
         "intro": "Toddlers learn by playing. These pages show simple ways to build early writing, math and movement into the day.",
     },
     "holidays": {
@@ -674,7 +674,7 @@ add(
     title="A bedtime routine that sticks",
     desc="Same steps, same order, a picture chart and two good choices.",
     short="Do the same few calm steps, in the same order, at about the same time each night. The time can shift a little; the order should not.",
-    moment="Squish began as a bedtime story for Lilyan, told at the end of the same routine every night.",
+    moment="At our house, a Squish story comes at the very end of the same routine every night.",
     sections=[
         {
             "h": "How to build it",
@@ -1341,7 +1341,7 @@ add(
             ],
         ),
         (
-            "Under 5: no more than one hour of sitting screen time a day; less is better.",
+            "Ages 2 to 4: no more than one hour of sitting screen time a day, and less is better. For 1-year-olds, the WHO recommends none.",
             [
                 (
                     "World Health Organization",
