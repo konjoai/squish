@@ -126,7 +126,7 @@ PILLARS = {
         "printable": "bedtime",
         "book": "habits",
         "desc": "How much sleep toddlers need and a bedtime routine that sticks.",
-        "intro": "Squish started as a bedtime story for Lilyan, so bedtime is close to our hearts. Here is what helps a toddler wind down and stay down.",
+        "intro": "Bedtime is where a lot of our Squish reading happens. Here is what helps a toddler wind down and stay down.",
     },
     "routines": {
         "name": "Daily routines",
@@ -313,7 +313,7 @@ add(
     book="habits",
     title="When nothing comes out: short sits, no pressure",
     desc="How long to sit, how to help a toddler relax, and why you praise the sitting anyway.",
-    short="Keep sits to about 3 to 5 minutes, sit with your child, and praise the sitting even when nothing happens.",
+    short="Keep sits to about 3 to 5 minutes, sit with your child, and praise the sitting even when nothing happens. If your child holds in poop or has hard or painful poops, ask your pediatrician.",
     moment="Lilyan sat on the potty again and again, and many times nothing came out. We learned to praise the sitting and try again later.",
     sections=[
         {
@@ -376,7 +376,7 @@ add(
     book="habits",
     title="Potty accidents and refusals: stay calm, offer two choices",
     desc="What to do when your toddler refuses the potty or has an accident after learning.",
-    short="Accidents are a normal part of learning. Stay calm, clean up together, and turn a standoff into two small choices.",
+    short="Accidents are a normal part of learning. Stay calm, clean up together, and turn a standoff into two small choices. If your child holds in poop or has hard or painful poops, ask your pediatrician.",
     moment="Lilyan once refused the potty for hours while drinking a lot. It ended in a tantrum and a puddle on the floor, twice. Staying calm and cleaning up together is what got us through.",
     sections=[
         {
@@ -471,7 +471,7 @@ add(
     book="habits",
     title="\u201cI need to go potty!\u201d The bedtime stall and the one-time potty pass",
     desc="Why newly trained toddlers use the potty to stretch out bedtime, and a simple fix.",
-    short="Make a potty stop part of the bedtime routine. After lights out, allow one trip with a \u201cpotty pass\u201d, and keep any trips short and boring.",
+    short="Make a potty stop part of the bedtime routine. After lights out, allow one trip with a \u201cpotty pass\u201d, and keep any trips short and boring. If your child really needs to go again, let them, and ask your pediatrician if night trips suddenly increase or hurt.",
     moment="Once Lilyan learned the potty, \u201cI need to go potty!\u201d became her favorite way to stretch out bedtime.",
     sections=[
         {
