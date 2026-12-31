@@ -171,7 +171,7 @@ def printable_box(key, root):
 def signup_box(root):
     return f"""<div class="box">
 <div class="txt"><p class="kicker">Free for grown-ups</p><h3>Join the Squish List</h3>
-<p>A free Squish story when you join, then one short email a week with a new printable and one tip like this.</p>
+<p>A free Squish story when you join, a few gift emails in your first month, then about one short email a week with a tip like this.</p>
 <a class="btn" href="{root}subscribe/">Get the free story</a></div>
 </div>"""
 
@@ -291,7 +291,7 @@ def build_hub():
     parts = [
         "<h1>Parents' Corner</h1>",
         '<p class="lead">Short, practical help for the hard parts of life with a toddler: potty, bedtime, big feelings and more. '
-        "Every tip is checked against at least two trusted sources, and most pages end with a free printable.</p>",
+        "Every tip links to the sources behind it, and many pages end with a free printable.</p>",
         '<div class="cards">',
     ]
     for key, p in PILLARS.items():
