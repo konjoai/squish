@@ -70,6 +70,11 @@
  *     see the lead count without saving anything, then run
  *     installMetaLeadsTrigger() once and approve the permissions prompt.
  *   - If Meta refuses the token, Wes gets one alert a day until it is fixed.
+ *   - Each Meta row also records which ad set, ad and campaign brought the
+ *     sign-up, the platform (Facebook or Instagram), whether it was unpaid
+ *     ("Organic"), Meta's sign-up time and the Meta IDs. Run
+ *     backfillMetaLeadDetails() once to fill these for older rows; set the
+ *     optional META_OLD_FORM_IDS property to include earlier forms.
  *
  * Required script properties:
  *   POSTAL_ADDRESS         the mailing address printed in every welcome email
@@ -101,7 +106,8 @@
  *                          fails, the Gmail welcome still goes out as a backup.
  *
  * Sheet columns: Timestamp | First name | Email | Source | Page | Consent | Status | Welcome sent
- *   | Ad set | Ad   (the last two are filled only for Meta lead form sign-ups)
+ *   | Ad set | Ad | Campaign | Platform | Organic | Meta time | Lead ID | Ad ID | Ad set ID
+ *   | Campaign ID | Form ID   (these are filled only for Meta lead form sign-ups)
  * Status values: Subscribed, Printables only, Unsubscribed.
  * "Welcome sent" holds the send time, or "Held (limits)" when a limit or a
  * pause stopped the email. Held Meta sign-ups are retried on later imports;
@@ -120,8 +126,10 @@ var SENDER_GROUP_ID = "egGW5G"; // Sender group ID for the Squish List
 var SHEET_NAME = ""; // empty = first sheet tab
 var TIME_ZONE = "America/New_York";
 var HEADERS = ["Timestamp", "First name", "Email", "Source", "Page", "Consent", "Status", "Welcome sent",
-  "Ad set", "Ad"];
-var COL = { email: 3, consent: 6, status: 7, welcome: 8, adset: 9, ad: 10 };
+  "Ad set", "Ad", "Campaign", "Platform", "Organic", "Meta time", "Lead ID", "Ad ID", "Ad set ID",
+  "Campaign ID", "Form ID"];
+var COL = { email: 3, consent: 6, status: 7, welcome: 8, adset: 9, ad: 10, leadId: 15 };
+var META_DETAIL_COUNT = 11; // columns "Ad set" through "Form ID"
 var HELD = "Held (limits)";
 
 var LIMITS = {
@@ -1016,6 +1024,17 @@ function installMetaLeadsTrigger() {
   console.log("importMetaLeads will run every 5 minutes.");
 }
 
+/**
+ * What we ask Meta for, richest first. If Meta refuses a set (the token may
+ * lack a permission), the import tries the next one, so sign-ups still reach
+ * the list with whatever Meta allows.
+ */
+var META_FIELD_TIERS = [
+  "created_time,field_data,id,ad_id,ad_name,adset_id,adset_name,campaign_id,campaign_name,form_id,platform,is_organic",
+  "created_time,field_data,ad_name,adset_name",
+  "created_time,field_data"
+];
+
 /** Returns the leads created since META_LEADS_SINCE (minus a small overlap), or null. */
 function fetchMetaLeads() {
   var token = getProp("META_PAGE_TOKEN");
@@ -1025,18 +1044,19 @@ function fetchMetaLeads() {
     return null;
   }
   var since = Number(getProp("META_LEADS_SINCE") || 0);
-  var after = Math.max(0, since - META_OVERLAP_SECONDS);
-  // Ad and ad set names say which ad brought each sign-up. If Meta refuses
-  // them (the token may lack ad permissions), fall back to the basic fields
-  // so sign-ups still reach the list.
-  var withAdNames = true;
+  return fetchMetaLeadsFrom(formId, Math.max(0, since - META_OVERLAP_SECONDS), token);
+}
+
+/** Reads one form's leads created after a Unix time. Returns an array, or null on failure. */
+function fetchMetaLeadsFrom(formId, after, token) {
+  var tier = 0;
   var buildUrl = function (fields) {
     return META_API + formId + "/leads?fields=" + fields + "&limit=100" +
       "&filtering=" + encodeURIComponent(JSON.stringify([
         { field: "time_created", operator: "GREATER_THAN", value: after }])) +
       "&access_token=" + encodeURIComponent(token);
   };
-  var url = buildUrl("created_time,field_data,ad_name,adset_name");
+  var url = buildUrl(META_FIELD_TIERS[tier]);
   var all = [];
   for (var page = 0; url && page < 20; page++) {
     var res;
@@ -1047,10 +1067,10 @@ function fetchMetaLeads() {
       return null;
     }
     var code = res.getResponseCode();
-    if (code !== 200 && withAdNames && page === 0) {
-      console.warn("Meta refused ad names (HTTP " + code + "); importing without them");
-      withAdNames = false;
-      url = buildUrl("created_time,field_data");
+    if (code !== 200 && page === 0 && tier < META_FIELD_TIERS.length - 1) {
+      tier++;
+      console.warn("Meta refused some lead details (HTTP " + code + "); trying a shorter list (" + tier + ")");
+      url = buildUrl(META_FIELD_TIERS[tier]);
       page = -1;
       continue;
     }
@@ -1076,6 +1096,92 @@ function fetchMetaLeads() {
     url = body.paging && body.paging.next ? body.paging.next : null;
   }
   return all;
+}
+
+/** The sheet values for "Ad set" through "Form ID", in column order, all as short plain text. */
+function metaLeadDetails(lead) {
+  var t = metaTime(lead.created_time);
+  var when = t ? Utilities.formatDate(new Date(t * 1000), Session.getScriptTimeZone(), "yyyy-MM-dd HH:mm:ss") : "";
+  var organic = lead.is_organic === true ? "yes" : (lead.is_organic === false ? "no" : "");
+  return [lead.adset_name, lead.ad_name, lead.campaign_name, lead.platform, organic, when,
+    lead.id, lead.ad_id, lead.adset_id, lead.campaign_id, lead.form_id].map(cleanAdLabel);
+}
+
+/** Writes the Meta details for one row. IDs are long numbers, so the cells are set to plain text first. */
+function writeMetaDetails(sheet, row, lead) {
+  var range = sheet.getRange(row, COL.adset, 1, META_DETAIL_COUNT);
+  range.setNumberFormat("@");
+  range.setValues([metaLeadDetails(lead).map(asText)]);
+}
+
+/** The cleaned email address from a lead's form answers, or "". */
+function metaLeadEmail(lead) {
+  var email = "";
+  (lead.field_data || []).forEach(function (f) {
+    if (String(f.name || "").toLowerCase() === "email") {
+      email = asString((f.values || [])[0]).trim().toLowerCase();
+    }
+  });
+  return email;
+}
+
+/**
+ * Run once from the editor: fills the Meta detail columns for sign-ups that
+ * are already on the sheet. It reads every lead from the current form and
+ * from META_OLD_FORM_IDS (a script property, form IDs separated by commas),
+ * matches them to rows by email, and writes only rows whose "Lead ID" cell is
+ * empty. It sends no email and adds no rows. A person who filled in more than
+ * one form gets the details of their first sign-up.
+ */
+function backfillMetaLeadDetails() {
+  var token = getProp("META_PAGE_TOKEN");
+  var ids = [getProp("META_FORM_ID")].concat(String(getProp("META_OLD_FORM_IDS") || "").split(","))
+    .map(function (id) { return String(id || "").trim(); })
+    .filter(function (id) { return /^\d+$/.test(id); });
+  if (!token || !ids.length) {
+    console.warn("Backfill needs META_PAGE_TOKEN and META_FORM_ID.");
+    return;
+  }
+  var first = {};
+  var read = 0;
+  for (var i = 0; i < ids.length; i++) {
+    var leads = fetchMetaLeadsFrom(ids[i], 0, token);
+    if (!leads) {
+      console.warn("Could not read form " + ids[i] + "; nothing was changed.");
+      return;
+    }
+    read += leads.length;
+    leads.forEach(function (lead) {
+      var email = metaLeadEmail(lead);
+      if (email && (!first[email] || metaTime(lead.created_time) < metaTime(first[email].created_time))) {
+        first[email] = lead;
+      }
+    });
+  }
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) {
+    console.warn("Sheet is busy; run the backfill again in a minute.");
+    return;
+  }
+  var filled = 0;
+  try {
+    var sheet = getSheet();
+    ensureHeaders(sheet);
+    var last = sheet.getLastRow();
+    if (last >= 2) {
+      var rows = sheet.getRange(2, 1, last - 1, HEADERS.length).getDisplayValues();
+      for (var r = 0; r < rows.length; r++) {
+        var rowEmail = String(rows[r][COL.email - 1]).trim().toLowerCase();
+        if (rows[r][3] === "meta" && !rows[r][COL.leadId - 1] && first[rowEmail]) {
+          writeMetaDetails(sheet, r + 2, first[rowEmail]);
+          filled++;
+        }
+      }
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  console.log("Backfill: read " + read + " lead(s) from " + ids.length + " form(s); filled " + filled + " row(s).");
 }
 
 /** Adds one Meta lead like a web sign-up with consent. Returns {email, firstName} if it was new, else null. */
@@ -1111,8 +1217,7 @@ function handleMetaLead(lead) {
   try {
     result = upsertRow(email, firstName, "meta", "meta-lead-form", true, "Yes (Meta lead form)");
     if (result.isNew) {
-      writeCell(getSheet(), result.row, COL.adset, cleanAdLabel(lead.adset_name));
-      writeCell(getSheet(), result.row, COL.ad, cleanAdLabel(lead.ad_name));
+      writeMetaDetails(getSheet(), result.row, lead);
     }
     mayEmail = result.sendWelcome && reserveWelcomeSlot();
     if (result.sendWelcome && !mayEmail) {
