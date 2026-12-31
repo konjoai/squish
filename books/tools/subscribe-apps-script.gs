@@ -101,6 +101,7 @@
  *                          fails, the Gmail welcome still goes out as a backup.
  *
  * Sheet columns: Timestamp | First name | Email | Source | Page | Consent | Status | Welcome sent
+ *   | Ad set | Ad   (the last two are filled only for Meta lead form sign-ups)
  * Status values: Subscribed, Printables only, Unsubscribed.
  * "Welcome sent" holds the send time, or "Held (limits)" when a limit or a
  * pause stopped the email. Held Meta sign-ups are retried on later imports;
@@ -118,8 +119,9 @@ var PRINTABLES_KEYS = ["coloring"]; // what a printables-only request may downlo
 var SENDER_GROUP_ID = "egGW5G"; // Sender group ID for the Squish List
 var SHEET_NAME = ""; // empty = first sheet tab
 var TIME_ZONE = "America/New_York";
-var HEADERS = ["Timestamp", "First name", "Email", "Source", "Page", "Consent", "Status", "Welcome sent"];
-var COL = { email: 3, consent: 6, status: 7, welcome: 8 };
+var HEADERS = ["Timestamp", "First name", "Email", "Source", "Page", "Consent", "Status", "Welcome sent",
+  "Ad set", "Ad"];
+var COL = { email: 3, consent: 6, status: 7, welcome: 8, adset: 9, ad: 10 };
 var HELD = "Held (limits)";
 
 var LIMITS = {
@@ -1024,10 +1026,17 @@ function fetchMetaLeads() {
   }
   var since = Number(getProp("META_LEADS_SINCE") || 0);
   var after = Math.max(0, since - META_OVERLAP_SECONDS);
-  var url = META_API + formId + "/leads?fields=created_time,field_data&limit=100" +
-    "&filtering=" + encodeURIComponent(JSON.stringify([
-      { field: "time_created", operator: "GREATER_THAN", value: after }])) +
-    "&access_token=" + encodeURIComponent(token);
+  // Ad and ad set names say which ad brought each sign-up. If Meta refuses
+  // them (the token may lack ad permissions), fall back to the basic fields
+  // so sign-ups still reach the list.
+  var withAdNames = true;
+  var buildUrl = function (fields) {
+    return META_API + formId + "/leads?fields=" + fields + "&limit=100" +
+      "&filtering=" + encodeURIComponent(JSON.stringify([
+        { field: "time_created", operator: "GREATER_THAN", value: after }])) +
+      "&access_token=" + encodeURIComponent(token);
+  };
+  var url = buildUrl("created_time,field_data,ad_name,adset_name");
   var all = [];
   for (var page = 0; url && page < 20; page++) {
     var res;
@@ -1038,6 +1047,13 @@ function fetchMetaLeads() {
       return null;
     }
     var code = res.getResponseCode();
+    if (code !== 200 && withAdNames && page === 0) {
+      console.warn("Meta refused ad names (HTTP " + code + "); importing without them");
+      withAdNames = false;
+      url = buildUrl("created_time,field_data");
+      page = -1;
+      continue;
+    }
     if (code !== 200) {
       var detail = "";
       try {
@@ -1094,6 +1110,10 @@ function handleMetaLead(lead) {
   var result, mayEmail;
   try {
     result = upsertRow(email, firstName, "meta", "meta-lead-form", true, "Yes (Meta lead form)");
+    if (result.isNew) {
+      writeCell(getSheet(), result.row, COL.adset, cleanAdLabel(lead.adset_name));
+      writeCell(getSheet(), result.row, COL.ad, cleanAdLabel(lead.ad_name));
+    }
     mayEmail = result.sendWelcome && reserveWelcomeSlot();
     if (result.sendWelcome && !mayEmail) {
       getSheet().getRange(result.row, COL.welcome).setValue(HELD);
@@ -1107,6 +1127,11 @@ function handleMetaLead(lead) {
     setWelcomeCell(result.row, email, sent ? new Date() : HELD);
   }
   return result.isNew ? { email: email, firstName: firstName } : null;
+}
+
+/** Ad and ad set names are typed by Wes in Ads Manager; keep them short plain text. */
+function cleanAdLabel(raw) {
+  return asString(raw).replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, 120);
 }
 
 /** Meta times look like 2026-12-25T08:49:14+0000; returns Unix seconds. */
