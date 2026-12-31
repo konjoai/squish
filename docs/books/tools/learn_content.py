@@ -140,7 +140,7 @@ PILLARS = {
         "printable": None,
         "book": None,
         "desc": "Naming feelings, waiting for a turn, and what toddlers can't do yet.",
-        "intro": "Big feelings live in small bodies. These pages help you stay calm, name what your toddler feels and hold the limit kindly.",
+        "intro": "These pages help you stay calm, name what your toddler feels and hold the limit kindly.",
     },
     "reading": {
         "name": "Reading together",
@@ -205,7 +205,7 @@ add(
         {
             "h": "If you see only one or two signs",
             "p": [
-                "Wait a few weeks and look again. Starting before a child is ready can turn the potty into a power struggle, and a few weeks makes a big difference at this age.",
+                "Wait a few weeks and look again. Starting before a child is ready can turn the potty into a power struggle.",
                 "It also helps to wait for a calm stretch. A new baby, a move or a new childcare can make learning harder.",
             ],
         },
@@ -484,7 +484,7 @@ add(
             "h": "The fix",
             "steps": [
                 "Build a potty stop into the bedtime routine, right before the story.",
-                "Put one card under the pillow: the potty pass. Your child hands it over to use one trip after lights out.",
+                "Put one card under the pillow: the potty pass. Your child hands it over to use one trip after lights out. Our free bedtime kit has two printable passes you can use.",
                 "Keep that trip quiet and boring: no chatting, no games, straight back to bed.",
             ],
         },
@@ -599,8 +599,8 @@ add(
         {
             "h": "Using the numbers",
             "p": [
-                "Count back from wake-up time. A toddler who wakes at 7 and naps for two hours needs a bedtime of about 7 to 8 to reach the range.",
-                "These are ranges, not targets. A child who is cheerful and growing well is usually getting enough.",
+                "Count back from wake-up time. A 1- or 2-year-old who wakes at 7 a.m. and naps for two hours reaches the range with a bedtime between 7 and 8 p.m.",
+                "These are ranges, not targets. If you are worried about your child's sleep, ask your pediatrician.",
             ],
         },
         {
@@ -680,10 +680,10 @@ add(
             "h": "How to build it",
             "steps": [
                 "Pick a bedtime and keep it.",
-                "Choose three or four calm steps, like bath, pajamas, teeth and one story.",
+                "Choose a few calm steps, like bath, pajamas, teeth and one story. Our chart has seven small ones your toddler can check off.",
                 "Put the steps on a picture chart, so your toddler can see what comes next.",
                 "Give two good choices inside the routine: \u201cBlue pajamas or the dinosaur ones?\u201d",
-                "Expect practice, not perfection. A new routine takes a few weeks.",
+                "Expect practice, not perfection. A new routine takes time, so keep going.",
             ],
         },
     ],
@@ -765,7 +765,7 @@ add(
             ],
         },
     ],
-    tonight="Ask your toddler to be the \u201cboss of the chart\u201d tomorrow morning and point to each step.",
+    tonight="Tonight, ask your toddler to be the \u201cboss\u201d of tomorrow's chart and point to each step.",
     why=[
         (
             "Routines help young children know what to expect, with fewer conflicts.",
@@ -1001,7 +1001,7 @@ add(
     book="colors",
     title="Read so they talk back",
     desc="Dialogic reading: small prompts that turn story time into a conversation.",
-    short="Ask, wait, add a little, and ask again. Turning the book into a back-and-forth helps toddlers' language more than reading straight through.",
+    short="Ask, wait, add a little, and ask again. Turning the book into a back-and-forth gives toddlers more chances to talk.",
     sections=[
         {
             "h": "The PEER steps",
@@ -1278,7 +1278,7 @@ add(
     book="habits",
     title="Sneeze into your elbow",
     desc="Teaching toddlers to cover sneezes and coughs, and to wash hands after.",
-    short="Teach sneezing into the elbow or a tissue, then washing hands. Toddlers learn it best by watching you do it.",
+    short="Teach sneezing into the elbow or a tissue, then washing hands. Toddlers learn it by watching you do it.",
     sections=[
         {
             "h": "How to teach it",
@@ -1474,7 +1474,7 @@ add(
     book="counting",
     title="Math is everywhere",
     desc="Why early number skills matter, and easy ways to count through the day.",
-    short="Early math matters a lot. In a large study, math skills at school entry were among the strongest predictors of later success in school.",
+    short="Early math matters. In six large studies, math skills at school entry predicted later school achievement better than reading or attention skills.",
     sections=[
         {
             "h": "Everyday math",
@@ -1506,7 +1506,7 @@ add(
     slug="active-play",
     title="Three hours of active play",
     desc="How much toddlers should move each day, and easy ways to get there.",
-    short="Children aged 1 to 4 do best with at least three hours of active play a day, spread out. Every hop, wiggle and spin counts.",
+    short="Children aged 1 to 4 should get at least three hours of active play a day, spread out. From age 3, an hour of it should get them puffing. Every hop, wiggle and spin counts.",
     sections=[
         {
             "h": "Easy ways to move",
@@ -1583,7 +1583,7 @@ add(
     book="halloween",
     title="Halloween candy: sort it at home",
     desc="Checking treats safely, and what to set aside for little ones.",
-    short="Wait until you get home to sort the treats together. For little ones, set aside hard candies, gum, small candies and tiny toys, which are choking hazards.",
+    short="Wait until you get home to sort the treats together. For children under 3, set aside hard candies, gum, small candies and tiny toys, which are choking hazards.",
     sections=[
         {
             "h": "At home",
