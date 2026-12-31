@@ -81,3 +81,6 @@ results/benchmarks_v5_1_1/*
 results/benchmarks_v5_1_1/thermal/*
 !results/benchmarks_v5_1_1/thermal/*.json
 !results/benchmarks_v5_1_1/thermal/*.log
+
+# Lulu pricing tool output (scripts/lulu/price_bundles.py)
+scripts/lulu/out/
