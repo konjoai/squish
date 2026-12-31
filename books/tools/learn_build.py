@@ -18,7 +18,8 @@ SITE = "https://squish.run/books"
 
 
 def esc(text):
-    return html.escape(text, quote=True)
+    # Typographic apostrophes in visible text (matches the home page). No source URL contains one.
+    return html.escape(text.replace("'", "\u2019"), quote=True)
 
 
 def inline(text):
@@ -120,14 +121,14 @@ def head(title, desc, path, og_image="assets/og-image.jpg"):
 <a class="skip" href="#main">Skip to the article</a>
 <header class="top"><div class="top-in">
 <a class="brand" href="{{root}}"><img src="{{root}}assets/favicon.png" alt="" width="36" height="36">Learning with Squish</a>
-<nav aria-label="Main"><a href="{{root}}learn/">Parents' Corner</a><a href="{{root}}printables/">Free printables</a><a href="{{root}}#books">The books</a></nav>
+<nav aria-label="Main"><a href="{{root}}learn/">Parents’ Corner</a><a href="{{root}}printables/">Free printables</a><a href="{{root}}#books">The books</a></nav>
 </div></header>
 """
 
 
 FOOT = """<footer>
 <p>General tips for families, not medical advice. Ask your pediatrician about your child.</p>
-<p><a href="{root}learn/">Parents' Corner</a> · <a href="{root}subscribe/">Join the Squish List</a> · <a href="{root}privacy/">Privacy</a></p>
+<p><a href="{root}learn/">Parents’ Corner</a> · <a href="{root}subscribe/">Join the Squish List</a> · <a href="{root}privacy/">Privacy</a></p>
 <p>Konjo Publishing · Learning with Squish</p>
 </footer>
 </body>
@@ -289,7 +290,7 @@ def build_pillar(key):
 def build_hub():
     root = "../"
     parts = [
-        "<h1>Parents' Corner</h1>",
+        "<h1>Parents’ Corner</h1>",
         '<p class="lead">Short, practical help for the hard parts of life with a toddler: potty, bedtime, big feelings and more, from Wes, the dad behind the Learning with Squish picture books for ages 1 to 4. '
         "Every tip links to the sources behind it, and many pages end with a free printable.</p>",
         '<div class="cards">',
