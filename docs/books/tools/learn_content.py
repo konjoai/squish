@@ -1078,15 +1078,15 @@ add(
             ],
         ),
         (
-            "Repeated reading of the same storybook supports word learning across several studies.",
+            "Hearing new words again and again during storybook reading helps young children learn them.",
             [
                 (
                     "Horst, Frontiers review",
                     "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00149/pdf",
                 ),
                 (
-                    "Sussex WORD Lab policy brief",
-                    "https://www.sussex.ac.uk/wordlab/documents/policy-brief-2017.pdf",
+                    "O'Fallon, Von Holzen and Newman, Journal of Speech, Language, and Hearing Research",
+                    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7229709/",
                 ),
             ],
         ),
