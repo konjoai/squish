@@ -1,0 +1,153 @@
+# Titles, page counts and bundles priced by price_bundles.py.
+#
+# pages:           interior page count, confirmed by source.
+# estimated_pages: used while pages is null. Every result that depends on it is
+#                  labeled as estimated. Replace it with the real page count.
+
+packages:
+  color_paperback: 0850X0850.FC.STD.PB.060UW444.GXX      # 8.5 x 8.5, 32 to 800 pages
+  color_hardcover: 0850X0850.FC.STD.CW.060UW444.GXX      # 8.5 x 8.5, 24 to 800 pages
+  bw_letter_paperback: 0850X1100.BW.STD.PB.060UW444.GXX  # 8.5 x 11, 32 to 800 pages
+  color_letter_paperback: 0850X1100.FC.STD.PB.060UW444.GXX
+
+titles:
+  # Singles
+  habits:
+    name: Learning Good Habits with Squish
+    package: color_paperback
+    pages: null
+    estimated_pages: 32  # the ebook has 30 interior pages; Lulu's paperback minimum is 32
+  count:
+    name: Learning to Count with Squish
+    package: color_paperback
+    pages: null
+    estimated_pages: 34  # interior pages in the ebook
+  colors:
+    name: Learning Colors with Squish
+    package: color_paperback
+    pages: 36
+    source: interior_5.pdf
+  shapes:
+    name: Learning Shapes with Squish
+    package: color_paperback
+    pages: 36
+    source: Learning_Shapes_with_Squish_interior_BLEED_v5_fixed.pdf
+  opposites:
+    name: Learning Opposites with Squish
+    package: color_paperback
+    pages: 35
+    source: Learning_Opposites_with_Squish_paperback_interior_8.5x8.5_bleed_35pp_v2_shapeshifter.pdf
+  abcs:
+    name: Learning ABCs with Squish
+    package: color_paperback
+    pages: 41
+    source: ABCs_interior_KDP_8.5x8.5_bleed_41pp_v6.1.pdf
+  halloween:
+    name: Learning to Trick-or-Treat with Squish
+    package: color_paperback
+    pages: 36
+    source: Learning_to_Trick-or-Treat_with_Squish_paperback_interior_8.5x8.5_bleed_36pp_v12_lucy.pdf
+  thanksgiving:
+    name: Learning to Give Thanks with Squish
+    package: color_paperback
+    pages: 41
+    source: UPLOAD_2_Give_Thanks_paperback_INTERIOR_v32.pdf
+  christmas:
+    name: Learning the 12 Days of Christmas with Squish
+    package: color_paperback
+    pages: 36
+    source: Squish_12_Days_of_Christmas_paperback_interior_8.5x8.5_bleed_36pp_v3-1.pdf
+  weather:
+    name: Learning Weather with Squish
+    package: color_paperback
+    pages: 36
+    source: Learning_Weather_with_Squish_paperback_interior_8.5x8.5_bleed_36pp_v4.pdf
+  bath:
+    name: Learning to Take a Bath with Squish
+    package: color_paperback
+    pages: 51
+    source: Learning_to_Take_a_Bath_with_Squish_paperback_interior_v3.pdf
+  cleanup:
+    name: Learning to Clean Up with Squish
+    package: color_paperback
+    pages: 39
+    source: Learning_to_Clean_Up_with_Squish_paperback_interior_v9.pdf
+
+  # Collections
+  learning_collection:
+    name: The Learning with Squish Collection
+    package: color_paperback
+    pages: 95
+    source: KDP printing cost ($1.00 + $0.08 x 95 pages = $8.60) and KDP 95-page cover template
+  shapeshifter_collection:
+    name: The Squish Shapeshifter Collection
+    package: color_paperback
+    pages: 112
+    source: Shapeshifter_Collection_paperback_interior_8.5x8.5_112pp_v7_shapeshifter.pdf
+  holiday_collection:
+    name: The Squish Holiday Collection
+    package: color_paperback
+    pages: 111
+    source: Holiday_Collection_paperback_interior_8.5x8.5_bleed_111pp_v6.pdf
+
+  # Activity books (8.5 x 11)
+  coloring:
+    name: Learning with Squish Coloring Book
+    package: bw_letter_paperback
+    pages: 50
+    source: Learning_with_Squish_Coloring_Book_interior_50p_bleed.pdf
+  activity:
+    name: Learning with Squish Activity Book
+    package: bw_letter_paperback
+    pages: 108
+    source: Learning_with_Squish_Activity_Book_interior_108p.pdf
+  craft:
+    name: Learning with Squish Craft Book
+    package: bw_letter_paperback
+    pages: 110
+    source: Craft_Book_interior_v13.pdf
+  origami:
+    name: Learning with Squish Origami Book
+    package: color_letter_paperback
+    pages: 109
+    source: The_Learning_with_Squish_Origami_Book_interior_paperback_8.5x11_bleed_109pp_v18.pdf
+
+  # What-if: not a real book yet. Pages are estimated as
+  #   sum(from) - repeated_pages_per_book * (number of books - 1)
+  # The repeated pages are Meet Squish, Meet Lilyan, the dedication and the copyright page.
+  master_paperback:
+    name: Master Collection (paperback, estimated)
+    package: color_paperback
+    estimate: &master_estimate
+      from: [habits, count, colors, shapes, opposites, abcs, halloween, thanksgiving, christmas]
+      repeated_pages_per_book: 4
+  master_hardcover:
+    name: Master Collection (hardcover, estimated)
+    package: color_hardcover
+    estimate: *master_estimate
+
+bundles:
+  - name: Shapeshifter trio
+    price: "34.95"
+    titles: [shapes, opposites, abcs]
+  - name: Five singles
+    price: "54.95"
+    titles: [habits, count, colors, shapes, abcs]
+  - name: Three Collections
+    price: "49.99"
+    titles: [learning_collection, shapeshifter_collection, holiday_collection]
+  - name: Master Collection paperback
+    price: "49.99"
+    titles: [master_paperback]
+  - name: Master Collection hardcover
+    price: "69.99"
+    titles: [master_hardcover]
+  - name: Gift Library
+    price: "99.99"
+    titles: [habits, count, colors, shapes, opposites, abcs, halloween, thanksgiving, christmas, weather, bath, cleanup]
+  - name: Complete Library
+    price: "99.99"
+    titles: [learning_collection, shapeshifter_collection, holiday_collection, weather, bath, cleanup, coloring, activity, craft, origami]
+  - name: Gift Library Plus
+    price: "129.99"
+    titles: [habits, count, colors, shapes, opposites, abcs, halloween, thanksgiving, christmas, weather, bath, cleanup, coloring, activity, craft, origami]
