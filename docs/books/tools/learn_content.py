@@ -253,6 +253,7 @@ add(
 
 add(
     pillar="potty",
+    medical=True,
     slug="its-potty-time",
     featured=True,
     printable="potty",
@@ -307,6 +308,7 @@ add(
 
 add(
     pillar="potty",
+    medical=True,
     slug="nothing-comes-out",
     featured=True,
     printable="potty",
@@ -374,6 +376,7 @@ add(
 
 add(
     pillar="potty",
+    medical=True,
     slug="accidents-and-refusals",
     featured=True,
     printable="potty",
@@ -470,6 +473,7 @@ add(
 
 add(
     pillar="potty",
+    medical=True,
     slug="bedtime-potty-stall",
     printable="bedtime",
     book="habits",
@@ -536,6 +540,7 @@ add(
 
 add(
     pillar="potty",
+    medical=True,
     slug="scary-auto-flush",
     printable="potty",
     book="habits",
