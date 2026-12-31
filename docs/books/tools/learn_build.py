@@ -290,7 +290,7 @@ def build_hub():
     root = "../"
     parts = [
         "<h1>Parents' Corner</h1>",
-        '<p class="lead">Short, practical help for the hard parts of life with a toddler: potty, bedtime, big feelings and more. '
+        '<p class="lead">Short, practical help for the hard parts of life with a toddler: potty, bedtime, big feelings and more, from Wes, the dad behind the Learning with Squish picture books for ages 1 to 4. '
         "Every tip links to the sources behind it, and many pages end with a free printable.</p>",
         '<div class="cards">',
     ]
@@ -331,7 +331,7 @@ def build_printables():
             f'<a class="card" href="{root}{p["path"]}"><h2>{esc(p["name"])}</h2><p>{esc(p["line"])}</p></a>'
         )
     parts.append("</div>")
-    desc = "Free printable toddler charts and kits from Learning with Squish: potty chart, bedtime chart, brushing chart, morning checklist and more."
+    desc = "Free printable toddler charts and kits from Learning with Squish: potty chart, bedtime chart, brushing chart, morning checklist and bedtime kit."
     return page("printables/", "\n".join(parts), "Free printables for toddlers", desc, 1, wide=True)
 
 
