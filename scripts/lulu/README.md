@@ -89,6 +89,12 @@ Put the order file in `scripts/lulu/orders/`, which git ignores because it holds
 **`--live` uses the real account.** If a card is saved there, Lulu may charge it without asking
 again.
 
-Lulu downloads the print files, so each `interior_url` and `cover_url` must be an `https` link
-that opens without a login. Covers need Lulu's own size: its spine is wider than KDP's, and
+Lulu downloads the print files without logging in. Each `interior_url` and `cover_url` can be:
+
+- an `https` link that anyone can open, or
+- a file in a private GitHub release: `github-release://OWNER/REPO/RELEASE NAME/FILE.pdf`. This
+  needs the `gh` command, logged in. The tool gives Lulu a signed link that works for about five
+  minutes, and makes a new one each time Lulu needs the file.
+
+Covers need Lulu's own size: its spine is wider than KDP's, and
 `check` prints the size it wants.

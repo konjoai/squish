@@ -15,13 +15,13 @@ titles:
   habits:
     name: Learning Good Habits with Squish
     package: color_paperback
-    pages: null
-    estimated_pages: 32  # the ebook has 31 pages; Lulu's paperback minimum is 32
+    pages: 32
+    source: Good_Habits_interior_Lulu_8.5x8.5_bleed_32pp.pdf (two pictures added; Lulu's minimum is 32)
   count:
     name: Learning to Count with Squish
     package: color_paperback
-    pages: null
-    estimated_pages: 35  # pages in the ebook
+    pages: 34
+    source: count_interior.pdf (the 35-page ebook without its back cover)
   colors:
     name: Learning Colors with Squish
     package: color_paperback

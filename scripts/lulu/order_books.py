@@ -22,6 +22,7 @@ from lulu_client import (
 )
 from order_client import SANDBOX_KEY_NAMES, SANDBOX_URL, OrderClient, job_status
 from orders import Order, OrderError, load_order
+from private_files import PrivateFiles
 
 log = logging.getLogger(__name__)
 
@@ -38,7 +39,7 @@ def connect(live: bool) -> OrderClient:
 
 def check(client: OrderClient, order: Order) -> int:
     """Have Lulu check every file in the order and price it. Orders nothing."""
-    passed = _files_pass(client, order)
+    passed = _files_pass(client, order, PrivateFiles())
     _say_quote(_quote(client, order))
     return 0 if passed else 1
 
@@ -52,14 +53,16 @@ def place(client: OrderClient, order: Order, max_total: Decimal) -> int:
     existing = client.find_job(order.external_id)
     if existing:
         raise LuluError(f"Order {order.external_id} already exists as Lulu job {existing['id']}")
-    if not _files_pass(client, order):
+    files = PrivateFiles()
+    if not _files_pass(client, order, files):
         raise LuluError("Some files have problems. Nothing was ordered.")
     quote = _quote(client, order)
     _say_quote(quote)
     if quote.total > max_total:
         raise LuluError(f"The total is over your limit of ${max_total}. Nothing was ordered.")
+    ready = files.order(order)
     try:
-        job = client.create_job(order)
+        job = client.create_job(ready)
     except LuluRefused:
         raise
     except LuluError as exc:
@@ -87,7 +90,7 @@ def _confirm(job: Any, max_total: Decimal) -> int:
     return 0
 
 
-def _files_pass(client: OrderClient, order: Order) -> bool:
+def _files_pass(client: OrderClient, order: Order, files: PrivateFiles) -> bool:
     passed = True
     for number, book in enumerate(order.books):
         if number:
@@ -95,8 +98,8 @@ def _files_pass(client: OrderClient, order: Order) -> bool:
         width, height = client.cover_size(book)
         _say(f"{book.title}: cover wrap must be {width:.3f} x {height:.3f} in")
         for name, problems in (
-            ("interior", client.check_interior(book)),
-            ("cover", client.check_cover(book)),
+            ("interior", client.check_interior(files.book(book))),
+            ("cover", client.check_cover(files.book(book))),
         ):
             passed = passed and not problems
             _say(f"  {name}: {'; '.join(problems) or 'OK'}")
