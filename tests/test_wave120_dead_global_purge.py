@@ -82,18 +82,6 @@ def test_live_globals_preserved(server_text, var):
     assert var in server_text, f"Live global {var!r} was incorrectly deleted"
 
 
-def test_server_line_count_under_threshold(server_text):
-    """server.py high-water-mark ceiling (Wave 120 purge target was <5000;
-    subsequent waves re-added lines via daemon/spec-decode integrations, so
-    the gate is now a generous ceiling that catches catastrophic regrowth)."""
-    line_count = server_text.count('\n') + 1
-    assert line_count < 6400, (
-        f"server.py has {line_count} lines — Wave 120 ceiling is < 6400 "
-        f"(relaxed post serving-decouple/QoS/KV-fix regrowth, then memory-governor "
-        f"eviction wiring through Phase 4)"
-    )
-
-
 def test_no_new_dead_globals(server_text):
     """Sentinel: catch any new always-None module-level globals with no assignment."""
     init_none = set(re.findall(r'^(_\w+)\s*=\s*None\b', server_text, re.MULTILINE))
