@@ -1705,6 +1705,84 @@ add(
 
 add(
     pillar="health",
+    slug="bath-time",
+    book="bath",
+    medical=True,
+    title="Bath time with a toddler: safe, calm and fun",
+    desc="Stay within reach, check the water, and use songs, toys and play to ease bath fears.",
+    short="Stay in the room the whole time, keep the water warm and shallow, and make baths a game with a song and a few bath-only toys.",
+    sections=[
+        {
+            "h": "Safety first",
+            "steps": [
+                "Stay within arm\u2019s reach the whole bath. If the doorbell rings, wrap your child in a towel and take them with you.",
+                "Check the water with your wrist or elbow before they get in.",
+                "Set your water heater to 120\u00b0F (49\u00b0C) or lower.",
+                "Use a few inches of water, not a full tub.",
+                "Empty the tub as soon as bath time is over.",
+            ],
+        },
+        {
+            "h": "When your toddler fights the bath",
+            "steps": [
+                "Take the fear seriously. Skip a night if they are very upset.",
+                "Bathe a doll or toy truck in a bin of soapy water first, step by step.",
+                "Keep a few toys just for the bath, like cups, squirters or bath crayons.",
+                "Sing the same bath song each time, so they know what comes next.",
+                "Lift them out before you pull the plug if the drain sound scares them.",
+            ],
+        },
+    ],
+    tonight="Pick one bath-only toy and one bath song tonight, and use them every bath this week.",
+    why=[
+        (
+            "Never leave a young child alone in the bath, even for a moment; children can drown in a few inches of water.",
+            [
+                ("HealthyChildren.org (American Academy of Pediatrics)", "https://www.healthychildren.org/english/safety-prevention/at-home/pages/bathroom-safety.aspx"),
+                ("MedlinePlus (U.S. National Library of Medicine)", "https://medlineplus.gov/ency/patientinstructions/000154.htm"),
+            ],
+        ),
+        (
+            "Set the water heater to 120\u00b0F or lower and test the water with your wrist or elbow.",
+            [
+                ("KidsHealth (Nemours)", "https://kidshealth.org/en/parents/water-safety-bathroom.html"),
+                ("MedlinePlus (U.S. National Library of Medicine)", "https://medlineplus.gov/ency/patientinstructions/000020.htm"),
+            ],
+        ),
+        (
+            "Use only a few inches of water in the tub.",
+            [
+                ("Cleveland Clinic", "https://health.clevelandclinic.org/bath-safety-tips-for-your-child/"),
+                ("HealthyChildren.org (American Academy of Pediatrics)", "https://healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"),
+            ],
+        ),
+        (
+            "Empty the tub right after the bath.",
+            [
+                ("MedlinePlus (U.S. National Library of Medicine)", "https://medlineplus.gov/ency/patientinstructions/000154.htm"),
+                ("HealthyChildren.org (American Academy of Pediatrics)", "https://www.healthychildren.org/english/safety-prevention/at-home/pages/bathroom-safety.aspx"),
+            ],
+        ),
+        (
+            "Take bath fears seriously, and use bath-only toys and a bath song or routine to help.",
+            [
+                ("Raising Children Network (Australia)", "https://raisingchildren.net.au/toddlers/health-daily-care/hygiene-bathing/fear-of-the-bath"),
+                ("Lovevery", "https://lovevery.com/community/blog/child-development/what-to-do-when-your-toddler-is-scared-of-the-bath/"),
+            ],
+        ),
+        (
+            "Some toddlers fear the drain, so lift them out before the water goes down.",
+            [
+                ("Welsh Government, Parenting. Give it time", "https://www.gov.wales/parenting-give-it-time/guidance-and-advice/tricky-moments-and-behaviours/bath-time"),
+                ("Romper", "https://www.romper.com/life/toddler-afraid-of-bath-why-theyre-suddenly-scared"),
+            ],
+        ),
+    ],
+)
+
+
+add(
+    pillar="health",
     slug="sneeze-elbow",
     medical=True,
     book="habits",
