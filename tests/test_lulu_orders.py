@@ -124,6 +124,7 @@ def write_order(tmp_path, change):
         (lambda d: d["books"][0].update(quantity=True), "quantity must be a whole number"),
         (lambda d: d["books"][0].update(page_count="32"), "page_count must be a whole number"),
         (lambda d: d["books"][0].update(cover_url="http://x.test/c.pdf"), "https://"),
+        (lambda d: d["books"][0].update(cover_url="github-release://me/c.pdf"), "RELEASE/FILE"),
     ],
 )
 def test_bad_order_files_are_refused(tmp_path, change, message):
@@ -407,3 +408,24 @@ def test_cancel_cancels_then_shows_the_job(run, capsys):
 def test_money_keeps_cents_exact():
     args = order_books.parse_args(["place", "o.yaml", "--max-total", "10.10"])
     assert args.max_total == Decimal("10.10")
+
+
+def test_place_sends_lulu_fresh_links_for_private_files(run, tmp_path, monkeypatch):
+    private = "github-release://me/books/Print files/a.pdf"
+    made = []
+
+    def link(_self, url):
+        made.append(url)
+        return f"https://signed.test/{len(made)}"
+
+    monkeypatch.setattr(order_books.PrivateFiles, "link", link)
+    path = write_order(
+        tmp_path, lambda d: d["books"][0].update(interior_url=private, cover_url=private)
+    )
+    code, opener = run(
+        ["place", path, "--max-total", "80"], NO_JOBS, *FILES_OK, cost_response(), JOB
+    )
+    sent = json.loads(opener.requests[-1].data)["line_items"][0]["printable_normalization"]
+    assert code == 0
+    assert set(made) == {private}
+    assert sent["interior"]["source_url"] == f"https://signed.test/{len(made) - 1}"

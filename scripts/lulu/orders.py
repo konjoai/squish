@@ -21,6 +21,7 @@ OPTIONAL_ADDRESS_FIELDS = frozenset(
 BOOK_FIELDS = frozenset(
     {"title", "pod_package_id", "page_count", "quantity", "interior_url", "cover_url"}
 )
+PRIVATE_PREFIX = "github-release://"
 # Lulu's documented pattern.
 PHONE = re.compile(r"\+?[\d\s\-./()]{8,20}")
 
@@ -114,8 +115,12 @@ def _book(number: int, entry: Any) -> Book:
     for name in ("title", "pod_package_id", "interior_url", "cover_url"):
         _check_text(where, name, entry[name])
     for name in ("interior_url", "cover_url"):
-        if not entry[name].startswith("https://"):
-            raise OrderError(f"{where}: {name} must start with https://")
+        private = entry[name].startswith(PRIVATE_PREFIX) and entry[name].count("/") == 5
+        if not private and not entry[name].startswith("https://"):
+            raise OrderError(
+                f"{where}: {name} must start with https:// "
+                f"or look like {PRIVATE_PREFIX}OWNER/REPO/RELEASE/FILE"
+            )
     for name in ("page_count", "quantity"):
         if type(entry[name]) is not int or entry[name] < 1:
             raise OrderError(f"{where}: {name} must be a whole number, 1 or more")
