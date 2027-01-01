@@ -153,7 +153,7 @@ PILLARS = {
         "name": "Healthy habits",
         "printable": "brushing",
         "book": "habits",
-        "desc": "Teeth, sneezes, screens and other everyday health habits.",
+        "desc": "Teeth, handwashing, sneezes, screens and other everyday health habits.",
         "intro": "Brushing, sneezing into an elbow and screen time: the small daily habits that add up. Every health page ends with a reminder to ask your pediatrician.",
     },
     "play": {
@@ -1636,6 +1636,72 @@ add(
         ),
     ],
 )
+
+add(
+    pillar="health",
+    slug="handwashing",
+    medical=True,
+    book="habits",
+    title="Handwashing with a toddler",
+    desc="Five simple steps, a 20-second song, and the times that matter most.",
+    short="Wet, soap, scrub, rinse, dry. Scrub for about 20 seconds, the length of \u201cHappy Birthday\u201d sung twice, and wash together so your toddler can copy you.",
+    sections=[
+        {
+            "h": "How to do it",
+            "steps": [
+                "Wet hands, add soap, and make lots of bubbles.",
+                "Scrub backs, fronts, between fingers and under nails while you sing \u201cHappy Birthday\u201d twice.",
+                "Rinse, then dry with a clean towel.",
+                "Wash your hands at the same time. Toddlers learn by copying.",
+                "A step stool helps small hands reach the water.",
+            ],
+        },
+        {
+            "h": "When to wash",
+            "p": [
+                "Before eating, and after the potty, a diaper change, playing with pets, blowing a nose, or playing outside.",
+            ],
+        },
+    ],
+    tonight="Before dinner tonight, wash hands side by side and sing \u201cHappy Birthday\u201d twice while you scrub.",
+    why=[
+        (
+            "Scrub with soap for at least 20 seconds; singing \u201cHappy Birthday\u201d twice is an easy timer.",
+            [
+                ("CDC", "https://blogs.cdc.gov/publichealthmatters/?p=11847"),
+                (
+                    "AAP, HealthyChildren.org",
+                    "https://healthychildren.org/English/health-issues/conditions/prevention/Pages/Hand-Washing-A-Powerful-Antidote-to-Illness.aspx",
+                ),
+            ],
+        ),
+        (
+            "The steps are wet, lather, scrub, rinse and dry.",
+            [
+                ("CDC", "https://cdc.gov/clean-hands/prevention/index.html"),
+                ("UNICEF", "https://www.unicef.org/parenting/health/how-to-teach-your-kids-handwashing"),
+            ],
+        ),
+        (
+            "Key times: before eating and after the bathroom, pets, or blowing a nose.",
+            [
+                (
+                    "Nationwide Children\u2019s Hospital",
+                    "https://www.nationwidechildrens.org/family-resources-education/family-resources-library/teaching-kids-to-wash-their-hands",
+                ),
+                ("CDC", "https://cdc.gov/clean-hands/prevention/index.html"),
+            ],
+        ),
+        (
+            "Young children learn handwashing by watching adults, so wash together.",
+            [
+                ("CDC", "https://blogs.cdc.gov/publichealthmatters/?p=11847"),
+                ("Penn State Health", "https://thrive.psu.edu/blog/the-importance-of-handwashing-for-kids"),
+            ],
+        ),
+    ],
+)
+
 
 add(
     pillar="health",
