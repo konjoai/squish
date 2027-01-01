@@ -132,7 +132,7 @@ PILLARS = {
         "name": "Daily routines",
         "printable": "morning",
         "book": "habits",
-        "desc": "Why routines help, smoother mornings, and the two-choices trick for getting dressed.",
+        "desc": "Why routines help, smoother mornings, cleanup time, and the two-choices trick for getting dressed.",
         "intro": "Toddlers do best when they know what comes next. These pages help you build simple routines and get through the daily battles with less fuss.",
     },
     "feelings": {
@@ -861,6 +861,64 @@ add(
                     "PNC Grow Up Great",
                     "https://www.pnc.com/en/about-pnc/corporate-responsibility/grow-up-great/everyday-learning-tips/morning-tips.html",
                 ),
+            ],
+        ),
+    ],
+)
+
+
+add(
+    pillar="routines",
+    slug="cleanup",
+    book="habits",
+    title="Cleanup time without the battle",
+    desc="Songs, big bins and fewer toys out make cleanup easier for toddlers.",
+    short="Clean up together to a song, give every toy a big, easy bin, and keep fewer toys out so the job is small enough to finish.",
+    sections=[
+        {
+            "h": "What helps",
+            "steps": [
+                "Start with you: pick up a toy and say \u201cYour turn!\u201d",
+                "Sing the same cleanup song each time, or race to finish before it ends.",
+                "Use a few big bins with a picture on the front, so every toy has a home.",
+                "Keep fewer toys out. Swap some into a closet box and rotate them.",
+                "Praise the exact thing: \u201cYou put all the cars in the bin!\u201d",
+            ],
+        },
+    ],
+    tonight="Pick one cleanup song tonight and sing it every time the blocks go back in the bin.",
+    why=[
+        (
+            "Singing a song, or racing to finish before it ends, helps toddlers join in with cleanup.",
+            [
+                (
+                    "New Jersey Department of Education, preschool tip sheet",
+                    "https://www.nj.gov/education/specialed/programs/prekdisabilities/document/challenging_cleaning_english.pdf",
+                ),
+                (
+                    "State Library of Queensland, First 5 Forever",
+                    "https://www.slq.qld.gov.au/first5forever/blog/brain-boosting-magic-tidying",
+                ),
+            ],
+        ),
+        (
+            "A few big bins and fewer toys out make cleanup easier; rotate toys in and out.",
+            [
+                (
+                    "New Jersey Department of Education, preschool tip sheet",
+                    "https://www.nj.gov/education/specialed/programs/prekdisabilities/document/challenging_cleaning_english.pdf",
+                ),
+                ("Justice Resource Institute", "https://jri.org/?p=2986"),
+            ],
+        ),
+        (
+            "Young toddlers learn cleanup by copying you, so do it together.",
+            [
+                (
+                    "Motherly (Montessori teachers)",
+                    "https://mother.ly/parenting/how-montessori-teachers-get-kids-to-clean-up-their-toys",
+                ),
+                ("Today\u2019s Parent", "https://www.todaysparent.com/toddler/toddler-behaviour/tidy-toddlers/"),
             ],
         ),
     ],
