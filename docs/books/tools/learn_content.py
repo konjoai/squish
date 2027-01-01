@@ -139,7 +139,7 @@ PILLARS = {
         "name": "Big feelings",
         "printable": None,
         "book": None,
-        "desc": "Tantrums, naming feelings, waiting for a turn, and what toddlers can't do yet.",
+        "desc": "Tantrums, sharing, naming feelings, waiting for a turn, and what toddlers can't do yet.",
         "intro": "These pages help you stay calm, name what your toddler feels and hold the limit kindly.",
     },
     "reading": {
@@ -943,6 +943,88 @@ add(
                 (
                     "MedlinePlus (U.S. National Library of Medicine)",
                     "https://medlineplus.gov/ency/article/001922.htm",
+                ),
+            ],
+        ),
+    ],
+)
+
+
+add(
+    pillar="feelings",
+    slug="sharing",
+    title="Why toddlers don\u2019t share yet (and what helps)",
+    desc="What to expect at 1 to 3, and how to build sharing with turns, timers and a little planning.",
+    short="Not wanting to share is normal for toddlers; the skill grows closer to age 3 and beyond. Start with turns, use a timer so the wait has an end, and put special toys away before friends come over.",
+    sections=[
+        {
+            "h": "What helps",
+            "steps": [
+                "Say \u201cMy turn, your turn\u201d in everyday play: blocks, book pages, cleanup.",
+                "Use a timer for a toy both kids want. When it rings, the toy moves.",
+                "Name the hard part: \u201cWaiting is hard. You really want the truck.\u201d",
+                "Before a playdate, put one or two special toys away together.",
+                "Notice it when it happens: \u201cYou gave her a turn. That was kind.\u201d",
+            ],
+        },
+        {
+            "h": "What to expect",
+            "p": [
+                "Around 2, toddlers may share some of the time, and \u201cMine!\u201d is normal. Turns come before true sharing, and both take a lot of practice with a grown-up nearby.",
+            ],
+        },
+    ],
+    tonight="Build a block tower together, one block each, and say \u201cMy turn, your turn\u201d out loud.",
+    why=[
+        (
+            "An unwillingness to share is normal for toddlers; understanding of sharing grows from about age 3.",
+            [
+                (
+                    "ZERO TO THREE",
+                    "https://www.zerotothree.org/resource/helping-young-children-with-sharing/",
+                ),
+                (
+                    "Raising Children Network",
+                    "https://raisingchildren.net.au/toddlers/behaviour/friends-siblings/sharing",
+                ),
+            ],
+        ),
+        (
+            "Model taking turns in everyday play, like adding blocks or turning pages.",
+            [
+                (
+                    "ZERO TO THREE",
+                    "https://www.zerotothree.org/resources/1605-tuning-in-supporting-sharing",
+                ),
+                (
+                    "Raising Children Network",
+                    "https://raisingchildren.net.au/school-age/behaviour/friends-siblings/sharing",
+                ),
+            ],
+        ),
+        (
+            "A timer can keep turns fair and show when a turn ends.",
+            [
+                (
+                    "ZERO TO THREE",
+                    "https://www.zerotothree.org/resource/helping-young-children-with-sharing/",
+                ),
+                (
+                    "Raising Children Network",
+                    "https://raisingchildren.net.au/toddlers/behaviour/friends-siblings/sharing",
+                ),
+            ],
+        ),
+        (
+            "Before a playdate, put away a few special toys that are hard to share.",
+            [
+                (
+                    "Highlights for Parents",
+                    "https://parents.highlights.com/its-mine-why-even-generous-toddlers-become-possessive",
+                ),
+                (
+                    "Lovevery",
+                    "https://lovevery.eu/community/blog/child-development/is-your-toddler-ready-to-take-turns-and-share/",
                 ),
             ],
         ),
