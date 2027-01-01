@@ -845,7 +845,7 @@ add(
                     "https://www.pbs.org/parents/thrive/10-ideas-for-a-calming-morning-routine",
                 ),
                 (
-                    "University of Wisconsin\u2013Madison Extension",
+                    "University of Wisconsin-Madison Extension",
                     "https://parenting.extension.wisc.edu/articles/routines",
                 ),
             ],
