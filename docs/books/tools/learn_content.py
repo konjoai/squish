@@ -125,7 +125,7 @@ PILLARS = {
         "name": "Bedtime and sleep",
         "printable": "bedtime",
         "book": "habits",
-        "desc": "How much sleep toddlers need and a bedtime routine that sticks.",
+        "desc": "How much sleep toddlers need, a bedtime routine that sticks, and ending \u201cone more story.\u201d",
         "intro": "Bedtime is where a lot of our Squish reading happens. Here is what helps a toddler wind down and stay down.",
     },
     "routines": {
@@ -673,6 +673,76 @@ add(
         ),
     ],
 )
+
+add(
+    pillar="bedtime",
+    slug="one-more-story",
+    printable="bedtime",
+    book="habits",
+    title="\u201cOne more story!\u201d How to end bedtime stalling",
+    desc="Set the number, build the usual requests into the routine, and keep it short.",
+    short="Decide the numbers before bedtime starts, like two books and one song, and fit the usual asks into the routine. When it is open-ended, toddlers ask for one more.",
+    sections=[
+        {
+            "h": "What helps",
+            "steps": [
+                "Pick the numbers ahead of time: two books, one song, one hug.",
+                "Say it out loud: \u201cThis is our last story.\u201d",
+                "Do the drink and the potty stop before the books, every night.",
+                "Give small choices inside the routine: \u201cThis book or that one?\u201d",
+                "Keep the routine short and in the same order. Long routines push bedtime later.",
+                "If the asks keep coming, answer kindly and the same way: \u201cIt\u2019s sleep time now.\u201d",
+            ],
+        },
+    ],
+    tonight="Tonight, tell your toddler the plan before you start: \u201cTwo books, one song, then lights out.\u201d",
+    why=[
+        (
+            "A bedtime routine with set numbers works better than an open-ended one, which invites \u201cone more.\u201d",
+            [
+                (
+                    "St. Luke\u2019s Hospital, pediatric sleep handout",
+                    "https://WWW.STLUKES-STL.COM/services/sleep-medicine/documents/pediatricsleep/bedtime.pdf",
+                ),
+                ("Huckleberry (reviewed by a pediatrician)", "https://huckleberrycare.com/blog/sleep-resistance-in-kids"),
+            ],
+        ),
+        (
+            "Fit the usual requests, like a last drink, into the routine before lights out.",
+            [
+                ("Huckleberry", "https://huckleberrycare.com/blog/sleep-resistance-in-kids"),
+                (
+                    "University Hospitals (Cleveland)",
+                    "https://www.uhhospitals.org/blog/articles/2022/03/how-to-stop-having-bedtime-battles-with-your-toddler",
+                ),
+            ],
+        ),
+        (
+            "Keep the routine short and predictable; long routines delay bedtime.",
+            [
+                (
+                    "University Hospitals (Cleveland)",
+                    "https://www.uhhospitals.org/blog/articles/2022/03/how-to-stop-having-bedtime-battles-with-your-toddler",
+                ),
+                (
+                    "Alberta Health Services, MyHealth Alberta",
+                    "https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?hwid=acj2107",
+                ),
+            ],
+        ),
+        (
+            "Offer small choices inside the bedtime routine.",
+            [
+                (
+                    "Alberta Health Services, MyHealth Alberta",
+                    "https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?hwid=acj2107",
+                ),
+                ("Calm (clinically reviewed)", "https://www.calm.com/blog/toddler-bedtime-routine"),
+            ],
+        ),
+    ],
+)
+
 
 add(
     pillar="bedtime",
