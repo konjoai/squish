@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://squish.run/books/all/</loc><image:image><image:loc>https://squish.run/books/assets/og-image.jpg</image:loc></image:image></url>
 <url><loc>https://squish.run/books/bedtime-chart/</loc><image:image><image:loc>https://squish.run/books/assets/og-bedtime-chart.jpg</image:loc></image:image></url>
 <url><loc>https://squish.run/books/bedtime-kit/</loc><image:image><image:loc>https://squish.run/books/assets/og-bedtime-kit.jpg</image:loc></image:image></url>
 <url><loc>https://squish.run/books/brushing-chart/</loc><image:image><image:loc>https://squish.run/books/assets/og-brushing-chart.jpg</image:loc></image:image></url>
