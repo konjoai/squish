@@ -132,7 +132,7 @@ PILLARS = {
         "name": "Daily routines",
         "printable": "morning",
         "book": "habits",
-        "desc": "Why routines help, and the two-choices trick for getting dressed.",
+        "desc": "Why routines help, smoother mornings, and the two-choices trick for getting dressed.",
         "intro": "Toddlers do best when they know what comes next. These pages help you build simple routines and get through the daily battles with less fuss.",
     },
     "feelings": {
@@ -814,6 +814,58 @@ add(
         ),
     ],
 )
+
+add(
+    pillar="routines",
+    slug="mornings",
+    printable="morning",
+    book="habits",
+    title="Smoother mornings with a toddler",
+    desc="A picture chart and a little prep the night before can take the rush out of mornings.",
+    short="Show the morning steps in pictures so your toddler can see what comes next, and make the small decisions the night before.",
+    sections=[
+        {
+            "h": "What helps",
+            "steps": [
+                "Keep it short: potty, get dressed, breakfast, teeth, shoes.",
+                "Show each step as a picture, in order, at your toddler\u2019s eye level.",
+                "Let your toddler move a marker or tick a box after each step.",
+                "The night before, pick two outfits and let your toddler choose one.",
+                "Put shoes and the bag by the door before bed.",
+            ],
+        },
+    ],
+    tonight="Before bed, let your toddler pick tomorrow\u2019s shirt from two and set it out together.",
+    why=[
+        (
+            "A picture checklist of the steps helps young children follow a morning routine.",
+            [
+                (
+                    "PBS KIDS for Parents",
+                    "https://www.pbs.org/parents/thrive/10-ideas-for-a-calming-morning-routine",
+                ),
+                (
+                    "University of Wisconsin\u2013Madison Extension",
+                    "https://parenting.extension.wisc.edu/articles/routines",
+                ),
+            ],
+        ),
+        (
+            "Doing some choosing and prep the night before saves time in the morning; keep young children to two choices.",
+            [
+                (
+                    "Arlington Public Schools, occupational therapy tip sheet",
+                    "https://aps2016.apsva.us/wp-content/uploads/2020/07/Morning-Routine-Tip-Sheet.pdf",
+                ),
+                (
+                    "PNC Grow Up Great",
+                    "https://www.pnc.com/en/about-pnc/corporate-responsibility/grow-up-great/everyday-learning-tips/morning-tips.html",
+                ),
+            ],
+        ),
+    ],
+)
+
 
 add(
     pillar="routines",
