@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import io
 import json
 import sys
@@ -27,6 +28,10 @@ from tests.lulu_fakes import FakeOpener, cost_response
 SAMPLE = LULU / "samples" / "sample_order.yaml"
 LOGIN = {"access_token": "tok", "expires_in": 3600}
 NO_JOBS = {"results": []}
+SIZE = {"width": "17.382", "height": "8.750"}
+INTERIOR_OK = {"status": "NORMALIZED", "page_count": 32}
+COVER_OK = {"status": "NORMALIZED"}
+FILES_OK = [SIZE, {"id": 1}, INTERIOR_OK, {"id": 2}, COVER_OK]
 JOB = {
     "id": 7,
     "external_id": "sandbox-sample-001",
@@ -111,6 +116,9 @@ def write_order(tmp_path, change):
         (lambda d: d.update(books=[]), "at least one book"),
         (lambda d: d.update(ship_to="home"), "expected a set of named fields"),
         (lambda d: d["ship_to"].update(postcode=22310), "postcode must be text"),
+        (lambda d: d.update(shipping_level=["MAIL"]), "shipping_level must be text"),
+        (lambda d: d["ship_to"].update(street2=5), "street2 must be text"),
+        (lambda d: d["ship_to"].update(is_business="no"), "is_business must be"),
         (lambda d: d["ship_to"].update(phone_number="call me"), "phone_number"),
         (lambda d: d["books"][0].update(quantity=0), "quantity must be a whole number"),
         (lambda d: d["books"][0].update(quantity=True), "quantity must be a whole number"),
@@ -163,6 +171,25 @@ def test_file_check_waits_for_lulu_to_finish(connect, order):
     assert opener.requests[-1].full_url.endswith("/validate-interior/3/")
 
 
+def test_file_check_waits_past_validated_for_a_later_error(connect, order):
+    validated = {"status": "VALIDATED", "page_count": 32}
+    failed = {"status": "ERROR", "errors": ["bad image"]}
+    client, _ = connect({"id": 3}, validated, failed)
+    assert client.check_interior(order.books[0], lambda _: None) == ["bad image"]
+
+
+def test_file_check_accepts_validated_if_nothing_follows(connect, order):
+    validated = {"status": "VALIDATED", "page_count": 32}
+    client, _ = connect({"id": 3}, *[validated] * order_client.VALIDATED_LOOKS)
+    assert client.check_interior(order.books[0], lambda _: None) == []
+
+
+def test_unusable_cover_size_is_an_error(connect, order):
+    client, _ = connect({"width": None, "height": "8.75"})
+    with pytest.raises(LuluError, match="unusable cover size"):
+        client.cover_size(order.books[0])
+
+
 def test_file_check_gives_up_eventually(connect, order, monkeypatch):
     monkeypatch.setattr(order_client, "POLL_LIMIT_SECONDS", 2 * order_client.POLL_SECONDS)
     client, _ = connect({"id": 3}, {"status": None}, {"status": None})
@@ -176,7 +203,9 @@ def test_file_check_gives_up_eventually(connect, order, monkeypatch):
         ({"status": "ERROR", "errors": ["fonts not embedded"]}, "fonts not embedded"),
         ({"status": "ERROR", "errors": "one message"}, "one message"),
         ({"status": "ERROR", "errors": None}, "without a reason"),
-        ({"status": "VALIDATED", "page_count": "31"}, "31 pages but the order says 32"),
+        ({"status": "NORMALIZED", "page_count": "31"}, "31 pages but the order says 32"),
+        ({"status": "NORMALIZED"}, "unknown number of pages"),
+        ({"status": "NORMALIZED", "page_count": 32, "errors": ["odd"]}, "odd"),
     ],
 )
 def test_file_problems_are_reported(connect, order, result, problem):
@@ -208,7 +237,9 @@ def test_find_job_refuses_to_guess_when_there_are_more_pages(connect):
 
 
 def test_place_creates_the_order_in_the_sandbox(run, capsys):
-    code, opener = run(["place", SAMPLE, "--max-total", "73.04"], NO_JOBS, cost_response(), JOB)
+    code, opener = run(
+        ["place", SAMPLE, "--max-total", "73.04"], NO_JOBS, *FILES_OK, cost_response(), JOB
+    )
     assert code == 0
     assert created(opener)
     assert all(r.full_url.startswith(order_client.SANDBOX_URL) for r in opener.requests)
@@ -224,9 +255,15 @@ def test_place_creates_the_order_in_the_sandbox(run, capsys):
 @pytest.mark.parametrize(
     ("limit", "responses", "message"),
     [
-        ("73.03", [NO_JOBS, cost_response()], "over your limit"),
+        ("73.03", [NO_JOBS, *FILES_OK, cost_response()], "over your limit"),
         ("99", [{"results": [JOB]}], "already exists as Lulu job 7"),
-        ("99", [NO_JOBS, cost_response(currency="EUR")], "Expected a USD price"),
+        ("99", [NO_JOBS, *FILES_OK, cost_response(currency="EUR")], "Expected a USD price"),
+        ("99", [NO_JOBS, *FILES_OK, cost_response(total_cost_incl_tax="NaN")], "total of NaN"),
+        (
+            "99",
+            [NO_JOBS, SIZE, {"id": 1}, {**INTERIOR_OK, "page_count": 200}, {"id": 2}, COVER_OK],
+            "Some files have problems",
+        ),
     ],
 )
 def test_place_orders_nothing_when_something_is_wrong(run, caplog, limit, responses, message):
@@ -238,15 +275,56 @@ def test_place_orders_nothing_when_something_is_wrong(run, caplog, limit, respon
 
 @pytest.mark.parametrize(
     ("failure", "unsure"),
-    [(http_error(400), False), (http_error(502), True), (urllib.error.URLError("lost"), True)],
+    [
+        (http_error(400), False),
+        (http_error(408), True),
+        (http_error(502), True),
+        (urllib.error.URLError("lost"), True),
+        (http.client.RemoteDisconnected("closed"), True),
+        (http.client.IncompleteRead(b"{"), True),
+        (b"\xff", True),
+    ],
 )
 def test_place_never_retries_and_says_when_the_order_may_exist(run, caplog, failure, unsure):
-    code, opener = run(["place", SAMPLE, "--max-total", "99"], NO_JOBS, cost_response(), failure)
+    code, opener = run(
+        ["place", SAMPLE, "--max-total", "99"], NO_JOBS, *FILES_OK, cost_response(), failure
+    )
     assert code == 1
     assert (
         sum(call[0] == "POST" and call[1].endswith("/print-jobs/") for call in calls(opener)) == 1
     )
     assert ("may or may not exist" in caplog.text) is unsure
+
+
+@pytest.mark.parametrize(
+    ("job", "message"),
+    [
+        ({"id": 7}, "The order exists"),
+        ([], "The order exists"),
+        ({**JOB, "costs": {"total_cost_incl_tax": "99.01"}}, "Cancel it now with: cancel 7"),
+    ],
+)
+def test_place_always_says_when_an_order_was_created(run, capsys, caplog, job, message):
+    argv = ["place", SAMPLE, "--max-total", "99"]
+    code, _ = run(argv, NO_JOBS, *FILES_OK, cost_response(), job)
+    assert code == 1
+    assert "Order created: Lulu job" in capsys.readouterr().out
+    assert message in caplog.text
+
+
+@pytest.mark.parametrize(
+    "warning", [{"message": "street1 changed"}, [{"message": "street1 changed"}]]
+)
+def test_address_warnings_are_shown(run, capsys, warning):
+    run(["status", "7"], {**JOB, "shipping_address": {"warnings": warning}})
+    assert "Check the address: street1 changed" in capsys.readouterr().out
+
+
+def test_the_sample_order_cannot_go_live(run, caplog):
+    code, opener = run(["--live", "place", SAMPLE, "--max-total", "25"])
+    assert code == 1
+    assert opener.requests == []
+    assert "made-up sample" in caplog.text
 
 
 @pytest.mark.parametrize(
@@ -276,16 +354,12 @@ def test_live_uses_production(run, monkeypatch, capsys):
 @pytest.mark.parametrize(
     ("cover", "code", "text"),
     [
-        ({"status": "NORMALIZED"}, 0, "cover: OK"),
+        (COVER_OK, 0, "cover: OK"),
         ({"status": "ERROR", "errors": ["wrong size"]}, 1, "cover: wrong size"),
     ],
 )
 def test_check_reports_files_and_price_without_ordering(run, capsys, cover, code, text):
-    size = {"width": "17.382", "height": "8.750"}
-    interior = {"status": "NORMALIZED", "page_count": 32}
-    actual, opener = run(
-        ["check", SAMPLE], size, {"id": 1}, interior, {"id": 2}, cover, cost_response()
-    )
+    actual, opener = run(["check", SAMPLE], *FILES_OK[:-1], cover, cost_response())
     out = capsys.readouterr().out
     assert actual == code
     assert not created(opener)

@@ -16,6 +16,7 @@ from lulu_client import (
     CostQuote,
     LuluError,
     LuluRefused,
+    address_warnings,
     load_credentials,
 )
 from order_client import SANDBOX_KEY_NAMES, SANDBOX_URL, OrderClient, job_status
@@ -36,27 +37,22 @@ def connect(live: bool) -> OrderClient:
 
 def check(client: OrderClient, order: Order) -> int:
     """Have Lulu check every file in the order and price it. Orders nothing."""
-    failed = False
-    for number, book in enumerate(order.books):
-        if number:
-            time.sleep(INTERIOR_CHECK_GAP_SECONDS)
-        width, height = client.cover_size(book)
-        _say(f"{book.title}: cover wrap must be {width:.3f} x {height:.3f} in")
-        for name, problems in (
-            ("interior", client.check_interior(book)),
-            ("cover", client.check_cover(book)),
-        ):
-            failed = failed or bool(problems)
-            _say(f"  {name}: {'; '.join(problems) or 'OK'}")
+    passed = _files_pass(client, order)
     _say_quote(_quote(client, order))
-    return 1 if failed else 0
+    return 0 if passed else 1
 
 
 def place(client: OrderClient, order: Order, max_total: Decimal) -> int:
-    """Create the order, unless it already exists or costs more than ``max_total``."""
+    """Create the order once its files pass and its total is within ``max_total``.
+
+    Lulu bills for the pages in the file, not the count in the order, so the quote means
+    nothing until the file check has confirmed that they match.
+    """
     existing = client.find_job(order.external_id)
     if existing:
         raise LuluError(f"Order {order.external_id} already exists as Lulu job {existing['id']}")
+    if not _files_pass(client, order):
+        raise LuluError("Some files have problems. Nothing was ordered.")
     quote = _quote(client, order)
     _say_quote(quote)
     if quote.total > max_total:
@@ -69,8 +65,41 @@ def place(client: OrderClient, order: Order, max_total: Decimal) -> int:
         raise LuluError(
             f"{exc}\nThe order may or may not exist. Look in your Lulu account before trying again."
         ) from exc
-    _say_job(job)
+    return _confirm(job, max_total)
+
+
+def _confirm(job: Any, max_total: Decimal) -> int:
+    """Report a job that now exists, whatever shape Lulu's answer has."""
+    job_id = job.get("id") if isinstance(job, dict) else None
+    _say(f"Order created: Lulu job {job_id or 'number unknown, see your Lulu account'}")
+    try:
+        _say_job(job)
+        charged = (job.get("costs") or {}).get("total_cost_incl_tax")
+        over = charged is not None and Decimal(charged) > max_total
+    except (LuluError, AttributeError, KeyError, TypeError, InvalidOperation) as exc:
+        raise LuluError(f"The order exists, but its details were unreadable: {exc!r}") from exc
+    if over:
+        raise LuluError(
+            f"The order exists and costs ${charged}, over your limit of ${max_total}. "
+            f"Cancel it now with: cancel {job_id}"
+        )
     return 0
+
+
+def _files_pass(client: OrderClient, order: Order) -> bool:
+    passed = True
+    for number, book in enumerate(order.books):
+        if number:
+            time.sleep(INTERIOR_CHECK_GAP_SECONDS)
+        width, height = client.cover_size(book)
+        _say(f"{book.title}: cover wrap must be {width:.3f} x {height:.3f} in")
+        for name, problems in (
+            ("interior", client.check_interior(book)),
+            ("cover", client.check_cover(book)),
+        ):
+            passed = passed and not problems
+            _say(f"  {name}: {'; '.join(problems) or 'OK'}")
+    return passed
 
 
 def _quote(client: OrderClient, order: Order) -> CostQuote:
@@ -91,6 +120,12 @@ def _say_quote(quote: CostQuote) -> None:
         f"Total ${quote.total}: print ${quote.print_cost}, shipping ${quote.shipping}, "
         f"fees ${fees}, tax ${quote.tax}"
     )
+    _say_warnings(quote.address_warnings)
+
+
+def _say_warnings(warnings: tuple[str, ...]) -> None:
+    for warning in warnings:
+        _say(f"  Check the address: {warning}")
 
 
 def _say_job(job: dict[str, Any]) -> None:
@@ -102,6 +137,7 @@ def _say_job(job: dict[str, Any]) -> None:
         _say(f"  {item.get('title')}: {status.get('name')} {status.get('messages') or ''}".rstrip())
         for url in item.get("tracking_urls") or []:
             _say(f"    {url}")
+    _say_warnings(address_warnings(job))
 
 
 def _money(text: str) -> Decimal:
@@ -123,13 +159,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     placing = commands.add_parser("place", help="create the order")
     placing.add_argument("file", type=Path)
     placing.add_argument("--max-total", type=_money, required=True, help="most you will pay, USD")
-    for name, text in (("status", "show an order"), ("cancel", "cancel an unpaid order")):
+    for name, text in (("status", "show an order"), ("cancel", "cancel before production starts")):
         commands.add_parser(name, help=text).add_argument("job_id", type=int)
     return parser.parse_args(argv)
 
 
 def _run(args: argparse.Namespace) -> int:
     order = load_order(args.file) if args.command in ("check", "place") else None
+    if order and args.live and order.contact_email.endswith("@example.com"):
+        raise OrderError("This is a made-up sample order, so it cannot be used with --live")
     client = connect(args.live)
     _say("LIVE: real orders, real money" if args.live else "Sandbox: nothing is printed or charged")
     if order and args.command == "check":

@@ -88,6 +88,7 @@ def load_order(path: Path) -> Order:
     _check_fields("order", data, ORDER_FIELDS)
     for name in ("external_id", "contact_email"):
         _check_text("order", name, data[name])
+    _check_text("order", "shipping_level", data["shipping_level"])
     if data["shipping_level"] not in SHIPPING_LEVELS:
         raise OrderError(f"shipping_level must be one of {', '.join(sorted(SHIPPING_LEVELS))}")
     _check_address(data["ship_to"])
@@ -99,8 +100,10 @@ def load_order(path: Path) -> Order:
 
 def _check_address(address: Any) -> None:
     _check_fields("ship_to", address, ADDRESS_FIELDS, OPTIONAL_ADDRESS_FIELDS)
-    for name in ADDRESS_FIELDS:
+    for name in address.keys() - {"is_business"}:
         _check_text("ship_to", name, address[name])
+    if not isinstance(address.get("is_business", False), bool):
+        raise OrderError("ship_to: is_business must be true or false")
     if not PHONE.fullmatch(address["phone_number"]):
         raise OrderError("ship_to: phone_number must be 8 to 20 digits, spaces or dashes")
 

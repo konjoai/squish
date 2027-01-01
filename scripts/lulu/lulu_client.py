@@ -8,6 +8,7 @@ Ordering lives in ``order_client.py``, which pricing never imports.
 from __future__ import annotations
 
 import base64
+import http.client
 import json
 import logging
 import os
@@ -31,6 +32,8 @@ TOKEN_MARGIN_SECONDS = 30
 DEFAULT_TOKEN_SECONDS = 300
 PRODUCTION_KEY_NAMES = ("LULU_CLIENT_KEY", "LULU_CLIENT_SECRET")
 FULFILLMENT_FEE = "FULFILLMENT_FEE"
+# Answers that prove Lulu did not act on the request. A 408 or 409 does not.
+REFUSED_CODES = frozenset({400, 401, 403, 404, 422, 429})
 
 
 class LuluError(RuntimeError):
@@ -38,7 +41,7 @@ class LuluError(RuntimeError):
 
 
 class LuluRefused(LuluError):
-    """Lulu answered with a 4xx error, so the request had no effect."""
+    """Lulu turned the request down, so it had no effect."""
 
 
 @dataclass(frozen=True)
@@ -77,6 +80,7 @@ class CostQuote:
     other_fees: Decimal
     tax: Decimal
     total: Decimal
+    address_warnings: tuple[str, ...] = ()
 
 
 def load_credentials(
@@ -122,11 +126,21 @@ def parse_quote(data: Mapping[str, Any]) -> CostQuote:
             other_fees=_sum_excl_tax([f for f in fees if f["fee_type"] != FULFILLMENT_FEE]),
             tax=Decimal(data["total_tax"]),
             total=Decimal(data["total_cost_incl_tax"]),
+            address_warnings=address_warnings(data),
         )
     except (KeyError, TypeError, InvalidOperation) as exc:
         raise LuluError(f"Unexpected cost response from Lulu: {exc!r}") from exc
+    if not quote.total.is_finite():
+        raise LuluError(f"Lulu returned a total of {quote.total}")
     _warn_if_unbalanced(quote)
     return quote
+
+
+def address_warnings(data: Mapping[str, Any]) -> tuple[str, ...]:
+    """Return what Lulu says is wrong with, or changed in, the shipping address."""
+    found = (data.get("shipping_address") or {}).get("warnings") or []
+    warnings = [found] if isinstance(found, dict) else found
+    return tuple(str(w.get("message") or w) if isinstance(w, dict) else str(w) for w in warnings)
 
 
 def _sum_excl_tax(costs: list[Mapping[str, Any]]) -> Decimal:
@@ -206,8 +220,15 @@ class LuluClient:
             with self._opener.open(request, timeout=TIMEOUT_SECONDS) as response:
                 return json.load(response)
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", "replace")[:500]
-            kind = LuluRefused if exc.code < 500 else LuluError
-            raise kind(f"Lulu returned HTTP {exc.code} for {path}: {detail}") from exc
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            raise LuluError(f"Could not read a Lulu response for {path}: {exc}") from exc
+            kind = LuluRefused if exc.code in REFUSED_CODES else LuluError
+            raise kind(f"Lulu returned HTTP {exc.code} for {path}: {_detail(exc)}") from exc
+        except (OSError, http.client.HTTPException, ValueError) as exc:
+            raise LuluError(f"Could not read a Lulu response for {path}: {exc!r}") from exc
+
+
+def _detail(error: urllib.error.HTTPError) -> str:
+    try:
+        return error.read().decode("utf-8", "replace")[:500]
+    except (OSError, http.client.HTTPException) as exc:
+        log.warning("Could not read the details of an HTTP %s error: %r", error.code, exc)
+        return "no details"

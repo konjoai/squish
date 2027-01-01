@@ -74,19 +74,20 @@ python scripts/lulu/order_books.py cancel JOB_ID
 ```
 
 - `check` has Lulu inspect every file and price the order. It orders nothing.
-- `place` creates the order. It stops if the total, with shipping and tax, is over `--max-total`,
-  or if that `external_id` was already ordered.
-- `cancel` works only until the order is paid for.
+- `place` runs the same checks, then creates the order. It stops if a file has a problem, if the
+  total, with shipping and tax, is over `--max-total`, or if that `external_id` was already ordered.
+- `cancel` works until production starts. That can be an hour after payment, so cancel at once.
 
-An order starts as `UNPAID`. Pay for it on the Lulu developer site, which takes test cards in the
-sandbox.
+An order starts as `CREATED` while Lulu inspects it, so run `status` a few minutes later. It then
+becomes `UNPAID`, or `REJECTED` with a reason. Pay for it on the Lulu developer site, which takes
+test cards in the sandbox.
 
 ### Real orders
 
 Put the order file in `scripts/lulu/orders/`, which git ignores because it holds addresses.
 
-**`--live` uses the real account.** If a card is saved there, Lulu may charge it as soon as the
-order is created.
+**`--live` uses the real account.** If a card is saved there, Lulu may charge it without asking
+again.
 
 Lulu downloads the print files, so each `interior_url` and `cover_url` must be an `https` link
 that opens without a login. Covers need Lulu's own size: its spine is wider than KDP's, and
