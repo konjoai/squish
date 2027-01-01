@@ -1287,7 +1287,7 @@ add(
             "h": "What helps meanwhile",
             "points": [
                 "Move the temptation, instead of repeating \u201cDon't touch.\u201d",
-                "Tell them what to do, not only what not to do.",
+                "Say what to do: \u201cFeet on the floor,\u201d instead of \u201cDon\u2019t climb.\u201d",
                 "Play stop-and-go games, like freeze dance, to practice the brakes.",
             ],
         },
