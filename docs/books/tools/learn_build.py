@@ -6,6 +6,7 @@ Writes docs/books/learn/**/index.html and docs/books/printables/index.html.
 
 import html
 import json
+import re
 import pathlib
 import sys
 
@@ -15,6 +16,7 @@ from learn_content import ARTICLES, BOOKS, PILLARS, PRINTABLES  # noqa: E402
 
 BOOKS_DIR = HERE.parent
 SITE = "https://squish.run/books"
+BUILD_DATE = "2027-01-01"
 
 
 def esc(text):
@@ -84,6 +86,9 @@ ol.steps li,ul.points li{margin:0 0 8px}
 .card:hover{border-color:#8B5FBF}
 .card h3,.card h2{margin:0 0 4px;font-size:20px}
 .card p{margin:0;font-weight:600;font-size:15px;color:#6B5580}
+.card img{display:block;width:calc(100% + 36px);height:auto;aspect-ratio:1200/630;margin:-16px -18px 12px;border-radius:17px 17px 0 0}
+.hero{margin:6px 0 18px}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:22px;box-shadow:0 6px 18px rgba(59,31,92,.14)}
 .card .count{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:#5A2794}
 .soon{color:#6B5580;font-weight:700}
 footer{text-align:center;padding:22px 16px 34px;font-size:14px;color:#6B5580;border-top:2px dashed #E6D6FA}
@@ -92,7 +97,7 @@ footer a{font-weight:800}
 """
 
 
-def head(title, desc, path, og_image="assets/og-image.jpg"):
+def head(title, desc, path, og_image="assets/og-image.jpg", og_alt="Squish and Lilyan from the Learning with Squish books."):
     url = f"{SITE}/{path}"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -109,7 +114,7 @@ def head(title, desc, path, og_image="assets/og-image.jpg"):
 <meta property="og:image" content="{SITE}/{og_image}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Squish and Lilyan from the Learning with Squish books." />
+<meta property="og:image:alt" content="{esc(og_alt)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="{{root}}assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,13 +141,15 @@ FOOT = """<footer>
 """
 
 
-def page(path, body, title, desc, depth, schema=None, wide=False):
+def page(path, body, title, desc, depth, schema=None, wide=False, pic=None):
     root = "../" * depth
-    out = head(title, desc, path).replace("{root}", root)
+    og = f"assets/learn/{pic}.jpg" if pic else "assets/og-image.jpg"
+    out = head(title, desc, path, og, pic_alt(title) if pic else "Squish and Lilyan from the Learning with Squish books.").replace("{root}", root)
     cls = ' class="wide"' if wide else ""
     out += f'<main id="main"{cls}>\n{body}\n</main>\n'
     if schema:
-        out += f'<script type="application/ld+json">{json.dumps(schema)}</script>\n'
+        for sc in (schema if isinstance(schema, list) else [schema]):
+            out += f'<script type="application/ld+json">{json.dumps(sc)}</script>\n'
     out += FOOT.replace("{root}", root)
     dest = BOOKS_DIR / path / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -177,6 +184,24 @@ def signup_box(root):
 </div>"""
 
 
+def pic_alt(title):
+    return f"Squish and Lilyan illustration for: {title}"
+
+
+def hero(key, title, root):
+    return (f'<figure class="hero"><picture><source srcset="{root}assets/learn/{key}.webp" type="image/webp">'
+            f'<img src="{root}assets/learn/{key}.jpg" alt="{esc(pic_alt(title))}" width="1200" height="630" fetchpriority="high"></picture></figure>')
+
+
+def card_img(key, root):
+    return f'<img src="{root}assets/learn/{key}-card.webp" alt="" width="600" height="315" loading="lazy">'
+
+
+def crumbs_schema(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{SITE}/{u}"} for i, (n, u) in enumerate(items)]}
+
+
 def build_article(a):
     pillar = PILLARS[a["pillar"]]
     path = f"learn/{a['pillar']}/{a['slug']}/"
@@ -184,6 +209,7 @@ def build_article(a):
     parts = [
         f'<p class="crumbs"><a href="{root}learn/">Parents\' Corner</a> › <a href="{root}learn/{a["pillar"]}/">{esc(pillar["name"])}</a></p>',
         f"<h1>{esc(a['title'])}</h1>",
+        hero(a["slug"], a["title"], root),
         f'<div class="answer"><strong>The short answer</strong>{inline(a["short"])}</div>',
     ]
     if a.get("moment"):
@@ -235,7 +261,7 @@ def build_article(a):
         )
         for r in rel:
             parts.append(
-                f'<a class="card" href="{root}learn/{r["pillar"]}/{r["slug"]}/"><h3>{esc(r["title"])}</h3><p>{esc(r["desc"])}</p></a>'
+                f'<a class="card" href="{root}learn/{r["pillar"]}/{r["slug"]}/">{card_img(r["slug"], root)}<h3>{esc(r["title"])}</h3><p>{esc(r["desc"])}</p></a>'
             )
         parts.append("</div></section>")
     schema = {
@@ -246,8 +272,14 @@ def build_article(a):
         "author": {"@type": "Person", "name": "Wes Scholl"},
         "publisher": {"@type": "Organization", "name": "Konjo Publishing"},
         "mainEntityOfPage": f"{SITE}/{path}",
+        "image": f"{SITE}/assets/learn/{a['slug']}.jpg",
+        "dateModified": BUILD_DATE,
+        "inLanguage": "en-US",
+        "abstract": re.sub(r"\*\*|\[|\]\([^)]*\)", "", a["short"]),
+        "audience": {"@type": "PeopleAudience", "audienceType": "Parents of toddlers ages 1 to 4"},
     }
-    return page(path, "\n".join(parts), a["title"], a["desc"], 3, schema)
+    bc = crumbs_schema([("Parents' Corner", "learn/"), (pillar["name"], f"learn/{a['pillar']}/"), (a["title"], path)])
+    return page(path, "\n".join(parts), a["title"], a["desc"], 3, [schema, bc], pic=a["slug"])
 
 
 def build_pillar(key):
@@ -257,13 +289,14 @@ def build_pillar(key):
     parts = [
         f'<p class="crumbs"><a href="{root}learn/">Parents\' Corner</a></p>',
         f"<h1>{esc(p['name'])}</h1>",
+        hero(f"p-{key}", p["name"], root),
         f'<p class="lead">{inline(p["intro"])}</p>',
     ]
     if arts:
         parts.append('<div class="cards">')
         for a in arts:
             parts.append(
-                f'<a class="card" href="{a["slug"]}/"><h2>{esc(a["title"])}</h2><p>{esc(a["desc"])}</p></a>'
+                f'<a class="card" href="{a["slug"]}/">{card_img(a["slug"], root)}<h2>{esc(a["title"])}</h2><p>{esc(a["desc"])}</p></a>'
             )
         parts.append("</div>")
     else:
@@ -283,7 +316,9 @@ def build_pillar(key):
         f"{p['name']}: help for parents of toddlers",
         p["desc"],
         2,
+        [crumbs_schema([("Parents' Corner", "learn/"), (p["name"], f"learn/{key}/")])],
         wide=True,
+        pic=f"p-{key}",
     )
 
 
@@ -291,6 +326,7 @@ def build_hub():
     root = "../"
     parts = [
         "<h1>Parents’ Corner</h1>",
+        hero("hub", "Parents' Corner", root),
         '<p class="lead">Short, practical help for the hard parts of life with a toddler: potty, bedtime, big feelings and more, from Wes, the dad behind the Learning with Squish picture books for ages 1 to 4. '
         "Every tip links to the sources behind it, and many pages end with a free printable.</p>",
         '<div class="cards">',
@@ -299,13 +335,13 @@ def build_hub():
         n = sum(1 for a in ARTICLES if a["pillar"] == key)
         count = f"{n} article{'s' if n != 1 else ''}" if n else "Coming soon"
         parts.append(
-            f'<a class="card" href="{key}/"><h2>{esc(p["name"])}</h2><p>{esc(p["desc"])}</p><span class="count">{count}</span></a>'
+            f'<a class="card" href="{key}/">{card_img("p-" + key, root)}<h2>{esc(p["name"])}</h2><p>{esc(p["desc"])}</p><span class="count">{count}</span></a>'
         )
     parts.append("</div>")
     parts.append('<h2>Start here</h2><div class="cards">')
     for a in [a for a in ARTICLES if a.get("featured")][:6]:
         parts.append(
-            f'<a class="card" href="{a["pillar"]}/{a["slug"]}/"><h2>{esc(a["title"])}</h2><p>{esc(a["desc"])}</p></a>'
+            f'<a class="card" href="{a["pillar"]}/{a["slug"]}/">{card_img(a["slug"], root)}<h2>{esc(a["title"])}</h2><p>{esc(a["desc"])}</p></a>'
         )
     parts.append("</div>")
     parts.append('<div class="boxes">' + signup_box(root) + "</div>")
@@ -316,7 +352,10 @@ def build_hub():
         "Parents' Corner: toddler help from Learning with Squish",
         desc,
         1,
+        [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Parents' Corner", "url": f"{SITE}/learn/",
+          "hasPart": [{"@type": "Article", "headline": a["title"], "url": f"{SITE}/learn/{a['pillar']}/{a['slug']}/"} for a in ARTICLES]}],
         wide=True,
+        pic="hub",
     )
 
 
@@ -324,6 +363,7 @@ def build_printables():
     root = "../"
     parts = [
         "<h1>Free printables</h1>",
+        hero("printables", "Free printables", root),
         '<p class="lead">Charts, checklists and kits with Squish and Lilyan. Each one is free; most ask only for an email so we can send it.</p>',
         '<div class="cards">',
     ]
@@ -333,7 +373,7 @@ def build_printables():
         )
     parts.append("</div>")
     desc = "Free printable toddler charts and kits from Learning with Squish: potty chart, bedtime chart, brushing chart, morning checklist and bedtime kit."
-    return page("printables/", "\n".join(parts), "Free printables for toddlers", desc, 1, wide=True)
+    return page("printables/", "\n".join(parts), "Free printables for toddlers", desc, 1, wide=True, pic="printables")
 
 
 def main():
