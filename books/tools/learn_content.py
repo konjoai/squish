@@ -1282,6 +1282,52 @@ add(
 
 add(
     pillar="feelings",
+    slug="goodbyes",
+    book="habits",
+    title="Hard goodbyes: drop-off without the long meltdown",
+    desc="A short goodbye ritual, no sneaking out, and an honest time you'll be back help toddlers handle separation.",
+    short="Make a short goodbye ritual, like a hug and a high-five, then go. Don't sneak out, and tell them honestly when you'll be back.",
+    sections=[
+        {
+            "h": "What helps",
+            "steps": [
+                "Pick one goodbye ritual and use it every time: a hug, a kiss and a high-five.",
+                "Say when you'll be back in words they know: \u201cafter nap time,\u201d not \u201cin five hours.\u201d",
+                "Tell them goodbye, then go. Don't sneak out, even if leaving quietly feels easier.",
+                "Keep it short. Lingering makes the hard part last longer.",
+                "Come back when you said you would, so the promise means something.",
+            ],
+        },
+    ],
+    tonight="Make up your goodbye ritual together tonight, and practice it once before bed.",
+    why=[
+        (
+            "A short goodbye ritual helps, and the parting itself should be quick.",
+            [
+                ("Child Mind Institute", "https://childmind.org/article/separation-issues-in-young-children/"),
+                ("HealthyChildren.org (American Academy of Pediatrics)", "https://www.healthychildren.org/English/ages-stages/toddler/pages/soothing-your-childs-separation-anxiety.aspx"),
+            ],
+        ),
+        (
+            "Don\u2019t sneak out; a clear goodbye helps your child learn what to expect.",
+            [
+                ("First Things First (Arizona)", "https://www.firstthingsfirst.org/az-new-parent-guide/caring-for-your-toddler/when-goodbyes-feel-big/"),
+                ("Psychology Today (Parenting Translator)", "https://www.psychologytoday.com/us/blog/parenting-translator/202209/research-backed-ways-to-support-separation-anxiety"),
+            ],
+        ),
+        (
+            "Be honest about when you'll be back, and keep that promise.",
+            [
+                ("Child Mind Institute", "https://childmind.org/article/separation-issues-in-young-children/"),
+                ("HealthyChildren.org (American Academy of Pediatrics)", "https://www.healthychildren.org/English/ages-stages/toddler/pages/soothing-your-childs-separation-anxiety.aspx"),
+            ],
+        ),
+    ],
+)
+
+
+add(
+    pillar="feelings",
     slug="name-the-feeling",
     featured=True,
     title="Name the feeling, then hold the limit",
