@@ -246,8 +246,8 @@ def read_home():
 def section(bid, anchor, book, first):
     hook, story, label, items, closing = COPY[bid]
     name = html.escape(book["name"])
-    main = next((k for k, u in book["formats"] if u == book["buy"]), "Paperback").lower()
-    others = [(k, u) for k, u in book["formats"] if u != book["buy"]]
+    order = {"Paperback": 0, "Ebook": 1, "Hardback": 2}
+    formats = sorted(book["formats"], key=lambda f: order.get(f[0], 9))
     load = 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
     out = [f'    <article class="book" id="{anchor}">',
            '      <div class="cover"><picture>',
@@ -263,10 +263,10 @@ def section(bid, anchor, book, first):
     out += [f'          <li>{curl(i)}</li>' for i in items]
     out += ['        </ul>',
             f'        <p class="when">{curl(closing)}</p>',
-            '        <div class="acts">',
-            f'          <a class="buy" href="{book["buy"]}" target="_blank" rel="noopener" aria-label="Buy the {main} of {name} on Amazon">Buy the {main} on Amazon</a>']
-    for kind, url in others:
-        out.append(f'          <a class="alt" href="{url}" target="_blank" rel="noopener" aria-label="{kind} of {name} on Amazon">{kind} on Amazon</a>')
+            '        <div class="acts">']
+    for kind, url in formats:
+        k = kind.lower()
+        out.append(f'          <a class="buy buy--{k}" href="{url}" target="_blank" rel="noopener" aria-label="Buy the {k} of {name} on Amazon">Buy the {k} on Amazon</a>')
     out += ['        </div>', '      </div>', '    </article>']
     return "\n".join(out)
 
@@ -361,11 +361,14 @@ TEMPLATE = """<!DOCTYPE html>
   .words ul { margin: 0 0 12px; padding-left: 22px; max-width: 62ch; }
   .words li { margin: 0 0 5px; }
   .when { font-weight: 700; color: #5B4470; }
-  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 14px; margin-top: 16px; padding-bottom: 6px; }
   .buy { display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; color: #3B1F5C; background: #FFD34D;
     text-decoration: none; padding: 12px 22px; border-radius: 14px; box-shadow: 0 6px 0 #E0AB00; min-height: 44px; }
   .buy:hover { background: #FFDD6E; }
-  .alt { font-weight: 800; color: #5A2794; padding: 10px 0; }
+  .buy--ebook { background: #E2D2FB; box-shadow: 0 6px 0 #B99AEA; }
+  .buy--ebook:hover { background: #EBDFFD; }
+  .buy--hardback { background: #CFE6FF; box-shadow: 0 6px 0 #8DBDEE; }
+  .buy--hardback:hover { background: #DDEEFF; }
   .up { text-align: center; margin: 4px 0 0; }
   .up a { font-weight: 800; color: #5A2794; display: inline-block; padding: 10px 0; }
   .cta { text-align: center; background: #fff; border-radius: 24px; padding: 24px 20px; border: 3px solid #E6D6FA; margin-top: 34px; }
