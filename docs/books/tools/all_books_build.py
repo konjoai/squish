@@ -288,7 +288,7 @@ def build():
             body.append(section(b, a, home[b], first))
             first = False
             ld.append({"@type": "ListItem", "position": len(ld) + 1, "name": home[b]["name"], "url": f"{SITE}/all/#{a}"})
-        body.append('    <p class="up"><a href="#top">Back to the list of books</a></p>\n  </section>')
+        body.append('    <p class="up"><a href="#book-list">Back to the list of books</a></p>\n  </section>')
 
     page = TEMPLATE.replace("{{MENU}}", "\n".join(menu)).replace("{{BODY}}", "\n".join(body))
     page = page.replace("{{LD}}", json.dumps({"@context": "https://schema.org", "@type": "ItemList",
@@ -330,27 +330,56 @@ TEMPLATE = """<!DOCTYPE html>
 <script type="application/ld+json">{{LD}}</script>
 <style>
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 12px; }
+  html { scroll-padding-top: 84px; }
   body { margin: 0; font-family: 'Nunito', sans-serif; color: #3B2352; line-height: 1.55; font-size: 17px;
     background: linear-gradient(135deg, #FFF3D6 0%, #F3E6FF 45%, #E0F0FF 100%); background-attachment: fixed; }
   .skip { position: absolute; left: -999px; top: 0; background: #fff; color: #39205C; padding: 10px 14px; font-weight: 800; z-index: 5; }
   .skip:focus { left: 8px; top: 8px; }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; max-width: 980px; margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #4B2D6F; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; min-height: 44px; }
-  .brand img { width: 36px; height: 36px; object-fit: contain; }
-  .back { font-weight: 800; color: #5A2794; font-size: 15px; padding: 10px 0; }
+  /* Sticky header, copied from the home page so both pages match. */
+  .site-header { position: sticky; top: 0; z-index: 60; padding: 18px 0;
+    transition: background .28s ease, box-shadow .28s ease, padding .28s ease; }
+  .nav-inner { position: relative; max-width: 1160px; margin: 0 auto; padding: 0 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .nav-toggle { display: none; background: none; border: none; padding: 8px; margin: -8px; color: #4B2D6F; cursor: pointer; }
+  .nav-toggle svg { display: block; width: 26px; height: 26px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #4B2D6F;
+    font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; white-space: nowrap; }
+  .brand-logo { width: 36px; height: 36px; object-fit: contain; }
+  .site-nav { display: flex; align-items: center; gap: 26px; font-weight: 700; font-size: 15px; }
+  .nav-link { text-decoration: none; color: #5B4470; padding: 6px 0; }
+  .nav-link[aria-current="page"] { color: #39205C; font-weight: 800; }
+  .nav-cta { text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; color: #3B1F5C;
+    background: #FFD34D; padding: 11px 24px; border-radius: 999px; box-shadow: 0 5px 0 #E0AB00;
+    transition: transform .18s ease, background-color .18s ease; }
+  .nav-cta:hover { transform: translateY(-3px); background-color: #FFC940; }
+  .nav-cta.nav-cta--join { background: #fff; color: #5A2794; box-shadow: 0 5px 0 #C9B3EA; border: 2px solid #C9B3EA; }
+  .nav-cta.nav-cta--join:hover { background-color: #F3EAFD; }
+  .progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg,#FFD34D,#FF7DAE,#7B3FBF); }
+  @media (min-width: 861px) and (max-width: 1180px) { .nav-link--parents { display: none; } }
+  @media (max-width: 860px) {
+    .nav-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+    .site-nav { position: absolute; top: calc(100% + 14px); left: 0; right: 0; z-index: 50; flex-direction: column; align-items: stretch; gap: 0;
+      background: #fff; box-shadow: 0 16px 30px rgba(75,45,111,.2); border-radius: 20px; padding: 0 20px;
+      max-height: 0; overflow: hidden; opacity: 0; visibility: hidden;
+      transition: max-height .3s ease, padding .3s ease, opacity .2s ease, visibility .3s; }
+    .site-nav.is-open { max-height: 420px; padding: 14px 20px 20px; opacity: 1; visibility: visible; }
+    .site-nav .nav-link { padding: 12px 0; border-bottom: 1px solid rgba(75,45,111,.1); }
+    .site-nav .nav-cta { margin-top: 14px; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .site-header, .site-nav, .nav-cta { transition: none; } }
   main { max-width: 980px; margin: 0 auto; padding: 0 20px 56px; }
   .hero { text-align: center; padding: 8px 0 18px; }
   h1 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(32px, 6vw, 46px); line-height: 1.05; color: #39205C; margin: 8px 0 10px; }
   .lead { max-width: 620px; margin: 0 auto; font-weight: 700; color: #5B4470; }
-  .jump { background: #fff; border: 3px solid #E6D6FA; border-radius: 22px; padding: 14px 16px; margin: 8px 0 28px; }
+  .jump { scroll-margin-top: 84px; background: #fff; border: 3px solid #E6D6FA; border-radius: 22px; padding: 14px 16px; margin: 8px 0 28px; }
   .jump-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; }
   .jump-name { font-family: 'Baloo 2', sans-serif; font-weight: 800; color: #39205C; flex: 0 0 100%; }
   .jump a { display: inline-block; background: #F3E9FF; color: #4B2D6F; font-weight: 800; font-size: 15px; text-decoration: none; padding: 10px 14px; border-radius: 999px; }
   .jump a:hover { background: #E6D6FA; }
-  h2 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(26px, 5vw, 34px); color: #39205C; margin: 34px 0 14px; scroll-margin-top: 12px; }
+  h2 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(26px, 5vw, 34px); color: #39205C; margin: 34px 0 14px; }
   .book { background: #fff; border-radius: 24px; border: 3px solid #E6D6FA; box-shadow: 0 10px 24px rgba(90,39,148,.12);
-    padding: 20px; margin: 0 0 20px; display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; scroll-margin-top: 12px; }
+    padding: 20px; margin: 0 0 20px; display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
   .book:target { border-color: #5A2794; }
   picture { display: contents; }
   .cover img { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; display: block; background: #F3E9FF; }
@@ -388,16 +417,37 @@ TEMPLATE = """<!DOCTYPE html>
 </head>
 <body id="top">
 <a class="skip" href="#books">Skip to the books</a>
-<header class="top">
-  <a class="brand" href="../"><img src="../assets/squish-mascot.png" alt="" width="36" height="36" />Learning with Squish</a>
-  <a class="back" href="../">Home</a>
+<header class="site-header" id="site-header">
+  <div class="nav-inner">
+    <a href="../" class="brand">
+      <img src="../assets/squish-mascot.png" alt="" class="brand-logo" width="313" height="294">
+      <span>Learning with Squish</span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="#top" class="nav-link" aria-current="page">Books</a>
+      <a href="../#read-alouds" class="nav-link">Videos</a>
+      <a href="../#printables" class="nav-link">Free Printables</a>
+      <a href="../learn/" class="nav-link nav-link--parents">For Parents</a>
+      <a href="../#about" class="nav-link">About</a>
+      <a href="../subscribe/?src=all-books-nav" class="nav-cta nav-cta--join">Join the Squish List</a>
+      <a href="#book-list" class="nav-cta">Get the books</a>
+    </nav>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
 </header>
 <main id="books">
   <section class="hero">
     <h1>All the Squish books</h1>
     <p class="lead">Every Learning with Squish book, with what is inside each one. Pick a book, then get it on Amazon.</p>
   </section>
-  <nav class="jump" aria-label="Books on this page">
+  <nav class="jump" id="book-list" aria-label="Books on this page">
 {{MENU}}
   </nav>
 {{BODY}}
@@ -409,6 +459,38 @@ TEMPLATE = """<!DOCTYPE html>
   </section>
   <p class="small">The buttons open Amazon in a new tab. Konjo Publishing. <a href="../privacy/">Privacy</a></p>
 </main>
+<script>
+(function () {
+  var navToggle = document.getElementById("nav-toggle");
+  var siteNav = document.getElementById("site-nav");
+  if (navToggle && siteNav) {
+    var closeNav = function () { siteNav.classList.remove("is-open"); navToggle.setAttribute("aria-expanded", "false"); };
+    navToggle.addEventListener("click", function () {
+      var isOpen = siteNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+    siteNav.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", closeNav); });
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape") closeNav(); });
+  }
+  var progressBar = document.getElementById("progress-bar");
+  var header = document.getElementById("site-header");
+  var onScroll = function () {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (progressBar) progressBar.style.width = pct + "%";
+    if (header) {
+      var on = window.scrollY > 40;
+      header.classList.toggle("is-scrolled", on);
+      header.style.background = on ? "rgba(255,255,255,.94)" : "transparent";
+      header.style.boxShadow = on ? "0 4px 18px rgba(123,63,191,.18)" : "none";
+      header.style.padding = on ? "12px 0" : "18px 0";
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
 """
