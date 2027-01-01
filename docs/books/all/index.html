@@ -58,10 +58,32 @@
     .site-nav .nav-cta { margin-top: 14px; text-align: center; }
   }
   @media (prefers-reduced-motion: reduce) { .site-header, .site-nav, .nav-cta { transition: none; } }
-  main { max-width: 980px; margin: 0 auto; padding: 0 20px 56px; }
+  main { padding: 0 0 56px; overflow-x: clip; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
   .hero { text-align: center; padding: 8px 0 18px; }
   h1 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(32px, 6vw, 46px); line-height: 1.05; color: #39205C; margin: 8px 0 10px; }
   .lead { max-width: 620px; margin: 0 auto; font-weight: 700; color: #5B4470; }
+  /* Two sliding rows of covers, copied from the home page. */
+  .cover-wall { --w: max(clamp(132px,17vw,220px),12vw); --g: clamp(12px,1.4vw,20px); position: relative; margin-top: 4px; padding: 22px 0 34px; overflow: hidden; }
+  .cover-tilt { transform: rotate(-3deg) scale(1.04); }
+  .rail { overflow-x: auto; padding: 14px 0 44px; margin-bottom: -14px; }
+  .cover-row.rail { padding: 12px 0 44px; margin-bottom: -30px; }
+  .rail-track { display: flex; width: max-content; }
+  .rail-set { display: flex; flex: none; gap: var(--g, 20px); padding: 0 var(--g, 20px) 0 0; margin: 0; list-style: none; }
+  .rail.is-live { overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .rail.is-live .rail-track { will-change: transform; }
+  .rail.is-drag { cursor: grabbing; }
+  .rail img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+  .cover-set a { display: block; border-radius: 16px; background: #fff; box-shadow: 0 10px 20px rgba(75,45,111,.24); }
+  .cover-set a:focus-visible { outline: 4px solid #4B2D6F; outline-offset: -4px; }
+  .cover-set img { display: block; width: var(--w); height: var(--w); object-fit: cover; border-radius: 16px; }
+  .rail-ctl { position: relative; z-index: 2; display: flex; justify-content: center; gap: 10px; margin: -6px 0 18px; }
+  .rail-ctl button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #4B2D6F; color: #fff; cursor: pointer; }
+  .rail-ctl button:hover { background: #39205C; }
+  .rail-ctl button:focus-visible { outline: 4px solid #4B2D6F; outline-offset: 3px; }
+  .rail-ctl .i-play, .motion-off .rail-ctl .i-pause { display: none; }
+  .motion-off .rail-ctl .i-play { display: inline; }
+  @media (prefers-reduced-motion: reduce) { .rail-ctl { display: none; } .rail { padding-inline: 14px; } }
   .jump { scroll-margin-top: 84px; background: #fff; border: 3px solid #E6D6FA; border-radius: 22px; padding: 14px 16px; margin: 8px 0 28px; }
   .jump-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; }
   .jump-name { font-family: 'Baloo 2', sans-serif; font-weight: 800; color: #39205C; flex: 0 0 100%; }
@@ -133,10 +155,42 @@
   <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
 </header>
 <main id="books">
+  <div class="wrap">
   <section class="hero">
     <h1>All the Squish books</h1>
     <p class="lead">Every Learning with Squish book, with what is inside each one. Pick a book, then get it on Amazon.</p>
   </section>
+  </div>
+  <div class="cover-wall" id="cover-wall" role="group" aria-label="All the Learning with Squish books">
+    <div class="cover-tilt">
+      <div class="cover-row rail" data-rail="right" role="group" aria-label="Book covers, row 1"><div class="rail-track"><div class="rail-set cover-set">
+        <a href="#bath"><img src="../assets/covers/wall/bath.webp" alt="Learning to Take a Bath with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#clean-up"><img src="../assets/covers/wall/cleanup.webp" alt="Learning to Clean Up with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#colors"><img src="../assets/covers/wall/colors.webp" alt="Learning Colors with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#trick-or-treat"><img src="../assets/covers/wall/halloween.webp" alt="Learning to Trick-or-Treat with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#abcs"><img src="../assets/covers/wall/abcs.webp" alt="Learning ABCs with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#craft-book"><img src="../assets/covers/wall/craft.webp" alt="The Learning with Squish Craft Book" width="400" height="400" decoding="async"></a>
+        <a href="#weather"><img src="../assets/covers/wall/weather.webp" alt="Learning Weather with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#collection"><img src="../assets/covers/wall/collection.webp" alt="The Learning with Squish Collection" width="400" height="400" decoding="async"></a>
+        <a href="#opposites"><img src="../assets/covers/wall/opposites.webp" alt="Learning Opposites with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#origami-book"><img src="../assets/covers/wall/origami.webp" alt="The Learning with Squish Origami Book" width="400" height="400" decoding="async"></a>
+        <a href="#give-thanks"><img src="../assets/covers/wall/thanksgiving.webp" alt="Learning to Give Thanks with Squish" width="400" height="400" decoding="async"></a>
+      </div></div></div>
+      <div class="cover-row rail" data-rail="left" role="group" aria-label="Book covers, row 2"><div class="rail-track"><div class="rail-set cover-set">
+        <a href="#12-days-of-christmas"><img src="../assets/covers/wall/christmas.webp" alt="Learning the 12 Days of Christmas with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#counting"><img src="../assets/covers/wall/counting.webp" alt="Learning to Count with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#coloring-book"><img src="../assets/covers/wall/coloring.webp" alt="The Learning with Squish Coloring Book" width="400" height="400" decoding="async"></a>
+        <a href="#shapes"><img src="../assets/covers/wall/shapes.webp" alt="Learning Shapes with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#holiday-collection"><img src="../assets/covers/wall/holiday-collection.webp" alt="The Learning with Squish Holiday Collection" width="400" height="400" decoding="async"></a>
+        <a href="#good-habits"><img src="../assets/covers/wall/habits.webp" alt="Learning Good Habits with Squish" width="400" height="400" decoding="async"></a>
+        <a href="#craft-book-2"><img src="../assets/covers/wall/craft-2.webp" alt="The Learning with Squish Craft Book 2" width="400" height="400" decoding="async"></a>
+        <a href="#shapeshifter-collection"><img src="../assets/covers/wall/shapeshifter-collection.webp" alt="The Learning with Squish Shapeshifter Collection" width="400" height="400" decoding="async"></a>
+        <a href="#activity-book"><img src="../assets/covers/wall/activity.webp" alt="The Learning with Squish Activity Book" width="400" height="400" decoding="async"></a>
+      </div></div></div>
+    </div>
+  </div>
+  <div class="rail-ctl" data-ctl="pause"></div>
+  <div class="wrap">
   <nav class="jump" id="book-list" aria-label="Books on this page">
       <div class="jump-row"><span class="jump-name">First concepts</span><a href="#shapes">Shapes</a> <a href="#opposites">Opposites</a> <a href="#abcs">ABCs</a> <a href="#counting">Counting</a> <a href="#colors">Colors</a> <a href="#shapeshifter-collection">Shapeshifter Collection</a></div>
       <div class="jump-row"><span class="jump-name">Every day with Squish</span><a href="#good-habits">Good Habits</a> <a href="#bath">Bath</a> <a href="#clean-up">Clean Up</a> <a href="#weather">Weather</a> <a href="#collection">The Collection</a></div>
@@ -626,6 +680,7 @@
     <p class="small">For parents and grown-ups (18+).</p>
   </section>
   <p class="small">The buttons open Amazon in a new tab. Konjo Publishing. <a href="../privacy/">Privacy</a></p>
+  </div>
 </main>
 <script>
 (function () {
@@ -657,6 +712,126 @@
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // Sliding cover rows: the same engine as the home page (docs/books/index.html).
+  var rails = [], root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function Rail(el) {
+      var track = el.firstElementChild, set = track.firstElementChild, toRight = el.dataset.rail === "right";
+      var self = { el: el, why: {} }, anim = null, width = 0, ms = 0, glide = 0, rest = 0;
+      set.querySelectorAll("a,img").forEach(function (n) { n.draggable = false; });
+      function build() {
+        var w = set.offsetWidth;
+        if (!w || (w === width && el.dataset.at === String(el.offsetWidth))) return;
+        el.dataset.at = el.offsetWidth;
+        var need = Math.ceil(el.offsetWidth / w) + 1, part = anim ? (anim.currentTime % ms) / ms : 0;
+        while (track.children.length > need) track.lastElementChild.remove();
+        while (track.children.length < need) {
+          var copy = set.cloneNode(true);
+          copy.setAttribute("aria-hidden", "true");
+          copy.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+          copy.querySelectorAll("a,button").forEach(function (n) { n.tabIndex = -1; });
+          copy.querySelectorAll("img").forEach(function (n) { n.alt = ""; });
+          track.appendChild(copy);
+        }
+        width = w; ms = w / 34 * 1000;   // about 34 pixels a second
+        if (anim) anim.cancel();
+        var a = "translate3d(0,0,0)", b = "translate3d(" + -w + "px,0,0)";
+        anim = track.animate({ transform: toRight ? [b, a] : [a, b] }, { duration: ms, iterations: Infinity });
+        anim.currentTime = part * ms;
+        sync();
+      }
+      function sync() { if (!anim) return; if (Object.keys(self.why).length || root.classList.contains("motion-off")) anim.pause(); else anim.play(); }
+      function nudge(dx) {              // move the cards dx pixels to the right
+        if (!anim) return;
+        var t = (anim.currentTime + (toRight ? dx : -dx) / width * ms) % ms;
+        anim.currentTime = t < 0 ? t + ms : t;
+      }
+      function hold(name, on) { if (on) self.why[name] = 1; else delete self.why[name]; sync(); }
+      function restFor(t) { hold("rest", true); clearTimeout(rest); rest = setTimeout(function () { hold("rest", false); }, t); }
+      function slide(dx) {              // smooth move for the arrow buttons
+        cancelAnimationFrame(glide); restFor(5000);
+        var start = performance.now(), done = 0;
+        (function step(now) {
+          var p = Math.min(1, Math.max(0, now - start) / 420), at = dx * (1 - Math.pow(1 - p, 3));
+          nudge(at - done); done = at;
+          if (p < 1) glide = requestAnimationFrame(step);
+        })(start);
+      }
+      // Swipe or drag. Up and down still scrolls the page.
+      var down = null, dragged = false;
+      el.addEventListener("pointerdown", function (e) {
+        if (e.button) return;
+        cancelAnimationFrame(glide); dragged = false;
+        down = { id: e.pointerId, x: e.clientX, last: e.clientX, t: e.timeStamp, v: 0 }; hold("touch", true);
+      });
+      el.addEventListener("pointermove", function (e) {
+        if (!down || e.pointerId !== down.id) return;
+        if (!dragged) {
+          if (Math.abs(e.clientX - down.x) < 7) return;
+          dragged = true; down.last = e.clientX; el.setPointerCapture(e.pointerId); el.classList.add("is-drag");
+        }
+        var dx = e.clientX - down.last, dt = Math.max(1, e.timeStamp - down.t);
+        nudge(dx); down.v = down.v * .6 + dx / dt * .4; down.last = e.clientX; down.t = e.timeStamp;
+      });
+      function up(e) {
+        if (!down || e.pointerId !== down.id) return;
+        var v = e.timeStamp - down.t > 80 ? 0 : down.v; down = null;
+        el.classList.remove("is-drag"); hold("touch", false);
+        if (!dragged) return;
+        restFor(2500);
+        var prev = performance.now();
+        glide = requestAnimationFrame(function step(now) {
+          var dt = now - prev; prev = now; nudge(v * dt); v *= Math.pow(.996, dt);
+          if (Math.abs(v) > .02) glide = requestAnimationFrame(step);
+        });
+      }
+      el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+      el.addEventListener("click", function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+      el.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); nudge(-e.deltaX); restFor(1500); } }, { passive: false });
+      if (window.matchMedia("(hover: hover)").matches) {
+        el.addEventListener("mouseenter", function () { hold("hover", true); });
+        el.addEventListener("mouseleave", function () { hold("hover", false); });
+      }
+      // Keyboard: bring the focused card into view and wait there.
+      el.addEventListener("focusin", function (e) {
+        el.scrollLeft = 0;
+        if (!e.target.matches(":focus-visible")) return;
+        hold("focus", true); show(e.target);
+      });
+      el.addEventListener("focusout", function () { hold("focus", false); });
+      el.addEventListener("scroll", function () { el.scrollLeft = 0; });
+      function show(node) {
+        var r = node.getBoundingClientRect(), mid = (r.left + r.right) / 2;
+        if (r.left < 12 || r.right > window.innerWidth - 12) nudge(window.innerWidth / 2 - mid);
+      }
+      self.build = build; self.sync = sync; self.hold = hold; self.slide = slide; self.show = show;
+      el.classList.add("is-live"); build();
+      return self;
+    }
+  if (!reduceMotion && Element.prototype.animate) {
+    document.querySelectorAll("[data-rail]").forEach(function (el) { rails.push(Rail(el)); });
+    window.addEventListener("resize", function () { rails.forEach(function (r) { r.build(); }); });
+    window.addEventListener("load", function () { rails.forEach(function (r) { r.build(); }); });
+    var box = document.querySelector("[data-ctl]");
+    if (box) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Pause the moving pictures");
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-pause" fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="i-play" fill="currentColor" d="M8 5l11 7-11 7z"/></svg>';
+      b.addEventListener("click", function () {
+        var off = !root.classList.contains("motion-off");
+        root.classList.toggle("motion-off", off);
+        rails.forEach(function (r) { r.sync(); });
+        b.setAttribute("aria-label", off ? "Play the moving pictures" : "Pause the moving pictures");
+      });
+      box.appendChild(b);
+    }
+    if ("IntersectionObserver" in window) {
+      var watch = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { rails.forEach(function (r) { if (r.el === e.target) r.hold("off", !e.isIntersecting); }); });
+      }, { rootMargin: "80px" });
+      document.querySelectorAll("[data-rail]").forEach(function (el) { watch.observe(el); });
+    }
+  }
 })();
 </script>
 </body>
