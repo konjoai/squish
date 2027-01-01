@@ -139,7 +139,7 @@ PILLARS = {
         "name": "Big feelings",
         "printable": None,
         "book": None,
-        "desc": "Naming feelings, waiting for a turn, and what toddlers can't do yet.",
+        "desc": "Tantrums, naming feelings, waiting for a turn, and what toddlers can't do yet.",
         "intro": "These pages help you stay calm, name what your toddler feels and hold the limit kindly.",
     },
     "reading": {
@@ -854,6 +854,101 @@ add(
 )
 
 # ---------- Big feelings ----------
+
+add(
+    pillar="feelings",
+    slug="tantrums",
+    title="Tantrums: stay calm, keep them safe, don\u2019t give in",
+    desc="Why toddlers melt down, what to do in the moment, and how to see fewer of them.",
+    short="Tantrums are a normal part of being 1 to 3. Stay calm, keep everyone safe, and don\u2019t hand over what the tantrum was for. Small choices and fed, rested kids mean fewer meltdowns.",
+    sections=[
+        {
+            "h": "In the moment",
+            "steps": [
+                "Breathe first. Your calm is what helps them calm down.",
+                "Keep everyone safe. Move your child somewhere quiet if they could get hurt.",
+                "Name it in a few words: \u201cYou\u2019re mad. You wanted the red cup.\u201d",
+                "Hold the line kindly. If the answer was no, it stays no.",
+                "When it\u2019s over, hug, move on, and praise the calm.",
+            ],
+        },
+        {
+            "h": "Fewer meltdowns tomorrow",
+            "p": [
+                "Offer small choices all day: \u201cGreen cup or yellow cup?\u201d Keep snacks and naps on time, because tired and hungry toddlers melt down faster. Catch them being good and say so.",
+            ],
+        },
+    ],
+    tonight="Pick one thing tomorrow where your toddler gets to choose between two good options, like which cup or which pajamas.",
+    why=[
+        (
+            "Tantrums are a normal part of development and happen most between ages 1 and 3.",
+            [
+                (
+                    "American Academy of Pediatrics (HealthyChildren.org)",
+                    "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Temper-Tantrums.aspx",
+                ),
+                (
+                    "Nemours KidsHealth",
+                    "https://kidshealth.org/en/parents/tantrums.html",
+                ),
+            ],
+        ),
+        (
+            "Stay calm during a tantrum; yelling back tends to make it worse.",
+            [
+                (
+                    "Mayo Clinic",
+                    "https://www.mayoclinic.org/healthy-lifestyle/infant-and-toddler-health/in-depth/tantrum/art-20047845",
+                ),
+                (
+                    "Nemours KidsHealth",
+                    "https://kidshealth.org/en/parents/tantrums.html",
+                ),
+            ],
+        ),
+        (
+            "Giving in to a tantrum rewards it, so tantrums keep happening.",
+            [
+                (
+                    "Mayo Clinic",
+                    "https://www.mayoclinic.org/healthy-lifestyle/infant-and-toddler-health/in-depth/tantrum/art-20047845",
+                ),
+                (
+                    "Nemours KidsHealth",
+                    "https://kidshealth.org/en/parents/tantrums.html",
+                ),
+            ],
+        ),
+        (
+            "Offer small choices between two options to give toddlers some control.",
+            [
+                (
+                    "American Academy of Pediatrics (HealthyChildren.org)",
+                    "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Temper-Tantrums.aspx",
+                ),
+                (
+                    "Mayo Clinic",
+                    "https://www.mayoclinic.org/healthy-lifestyle/infant-and-toddler-health/in-depth/tantrum/art-20047845",
+                ),
+            ],
+        ),
+        (
+            "Being tired, hungry or sick makes tantrums more likely.",
+            [
+                (
+                    "Mayo Clinic",
+                    "https://www.mayoclinic.org/healthy-lifestyle/infant-and-toddler-health/in-depth/tantrum/art-20047845",
+                ),
+                (
+                    "MedlinePlus (U.S. National Library of Medicine)",
+                    "https://medlineplus.gov/ency/article/001922.htm",
+                ),
+            ],
+        ),
+    ],
+)
+
 
 add(
     pillar="feelings",
