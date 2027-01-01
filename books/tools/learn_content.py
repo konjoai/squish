@@ -160,7 +160,7 @@ PILLARS = {
         "name": "Play and learning",
         "printable": None,
         "book": "activity",
-        "desc": "Scribbles, tracing, everyday math and active play.",
+        "desc": "Scribbles, tracing, shapes, everyday math and active play.",
         "intro": "Toddlers learn by playing. These pages show simple ways to build early writing, math and movement into the day.",
     },
     "holidays": {
@@ -1763,6 +1763,57 @@ add(
         ),
     ],
 )
+
+add(
+    pillar="play",
+    slug="shapes",
+    book="shapes",
+    title="Shapes are everywhere",
+    desc="Easy ways to find, name and play with shapes, and why it helps early math.",
+    short="Point out shapes in everyday things and name them. Puzzles, blocks and shape sorters add the spatial practice that connects to later math.",
+    sections=[
+        {
+            "h": "Easy ways to play",
+            "steps": [
+                "Play shape I Spy: \u201cI spy a circle. The clock!\u201d",
+                "Name the shape when your toddler points: \u201cYes, the window is a square.\u201d",
+                "Put out a shape sorter, a simple puzzle or blocks, and play alongside.",
+                "Use shape and place words: corner, side, round, on, under, next to.",
+            ],
+        },
+    ],
+    tonight="At dinner, find one circle and one square on the table and name them together.",
+    why=[
+        (
+            "Pointing out and naming shapes in everyday objects helps young children learn them.",
+            [
+                ("ZERO TO THREE", "https://zerotothree.org/resource/shape-i-spy"),
+                ("NAEYC", "https://www.naeyc.org/node/1053"),
+            ],
+        ),
+        (
+            "Puzzles, blocks and shape sorters build spatial skills, which are linked to later math.",
+            [
+                ("Stanford DREME Network", "https://dreme.stanford.edu/news/why-and-what-spatial-relations"),
+                ("Verdine et al., PMC", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289199/"),
+            ],
+        ),
+        (
+            "Hearing words for shapes, sizes and places helps toddlers build spatial reasoning.",
+            [
+                (
+                    "Head Start ECLKC",
+                    "https://headstart.gov/school-readiness/effective-practice-guides/geometry-spatial-sense-do",
+                ),
+                (
+                    "University of Oklahoma Outreach, Early Learning Quick Assessments",
+                    "https://outreach.ou.edu/Educational-Services/PreK-12-Education/Early-Learning-Quick-Assessments-ELQA/For-Parents/Pre-K/Geometry",
+                ),
+            ],
+        ),
+    ],
+)
+
 
 add(
     pillar="play",
