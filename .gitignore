@@ -84,3 +84,5 @@ results/benchmarks_v5_1_1/thermal/*
 
 # Lulu pricing tool output (scripts/lulu/price_bundles.py)
 scripts/lulu/out/
+# Real Lulu orders hold customer addresses
+scripts/lulu/orders/
