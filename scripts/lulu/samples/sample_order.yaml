@@ -1,0 +1,20 @@
+# A made-up order for the sandbox. Real orders go in scripts/lulu/orders/, which git ignores
+# because they hold customer addresses.
+external_id: sandbox-sample-001  # your own order number; the same one is never ordered twice
+contact_email: orders@example.com
+shipping_level: MAIL
+ship_to:
+  name: Sample Reader
+  street1: 1 Main Street
+  city: Alexandria
+  state_code: VA
+  postcode: "22310"
+  country_code: US
+  phone_number: "555-555-5555"
+books:
+  - title: Sandbox Sample Book
+    pod_package_id: 0850X0850.FC.STD.PB.060UW444.GXX
+    page_count: 32
+    quantity: 1
+    interior_url: https://raw.githubusercontent.com/konjoai/squish/main/scripts/lulu/samples/sample_interior.pdf
+    cover_url: https://raw.githubusercontent.com/konjoai/squish/main/scripts/lulu/samples/sample_cover.pdf

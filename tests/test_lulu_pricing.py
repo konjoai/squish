@@ -23,39 +23,10 @@ import price_bundles
 import report
 from lulu_client import Credentials, LineItem, LuluClient, LuluError
 
+from tests.lulu_fakes import FEE, FakeOpener, cost_response
+
 ITEM = LineItem("0850X0850.FC.STD.PB.060UW444.GXX", 41, 12)
 ADDRESS = price_bundles.DESTINATIONS[0][2]
-FEE = {"fee_type": "FULFILLMENT_FEE", "total_cost_excl_tax": "0.75"}
-
-
-def cost_response(**changes):
-    data = {
-        "currency": "USD",
-        "line_item_costs": [{"total_cost_excl_tax": "53.52"}],
-        "shipping_cost": {"total_cost_excl_tax": "14.64"},
-        "fulfillment_cost": {"total_cost_excl_tax": "0.75"},
-        "fees": [FEE],
-        "total_tax": "4.13",
-        "total_cost_incl_tax": "73.04",
-    }
-    return {**data, **changes}
-
-
-class FakeOpener:
-    """Stands in for the network: records requests and replays responses."""
-
-    def __init__(self, *responses):
-        self.requests = []
-        self._responses = list(responses)
-
-    def open(self, request, timeout):
-        self.requests.append(request)
-        response = self._responses.pop(0)
-        if isinstance(response, Exception):
-            raise response
-        return io.BytesIO(
-            response if isinstance(response, bytes) else json.dumps(response).encode()
-        )
 
 
 @pytest.fixture
@@ -91,8 +62,8 @@ def test_calculate_cost_authenticates_once_and_sends_the_order(connect):
 @pytest.mark.parametrize("path", ["/print-jobs/", "/print-jobs/1/status/", "/webhooks/", ""])
 def test_client_refuses_any_other_path_without_calling_out(connect, path):
     client, opener = connect()
-    with pytest.raises(LuluError, match="read-only"):
-        client._post(path, b"{}", {})
+    with pytest.raises(LuluError, match="Refusing"):
+        client._send("POST", path, b"{}", {})
     assert opener.requests == []
 
 
