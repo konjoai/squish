@@ -6,6 +6,7 @@ import argparse
 import logging
 import sys
 import time
+from collections.abc import Iterator
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
@@ -134,10 +135,24 @@ def _say_job(job: dict[str, Any]) -> None:
         _say(f"  {message}")
     for item in job.get("line_items") or []:
         status = item.get("status") or {}
-        _say(f"  {item.get('title')}: {status.get('name')} {status.get('messages') or ''}".rstrip())
+        _say(f"  {item.get('title')}: {status.get('name')}")
+        for line in _message_lines(status.get("messages")):
+            _say(f"    {line}")
         for url in item.get("tracking_urls") or []:
             _say(f"    {url}")
     _say_warnings(address_warnings(job))
+
+
+def _message_lines(messages: Any, label: str = "") -> Iterator[str]:
+    """Flatten Lulu's nested item messages into lines such as ``interior: Page Count: ...``."""
+    if isinstance(messages, dict):
+        for name, value in messages.items():
+            yield from _message_lines(value, name)
+    elif isinstance(messages, list):
+        for value in messages:
+            yield from _message_lines(value, label)
+    elif messages:
+        yield f"{label}: {messages}" if label else str(messages)
 
 
 def _money(text: str) -> Decimal:

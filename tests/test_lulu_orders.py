@@ -374,6 +374,28 @@ def test_status_shows_tracking(run, capsys):
     assert "https://t.test/1" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(
+    "messages, shown",
+    [
+        (
+            {"printable_normalization": {"interior": ["Too few pages"]}},
+            "    interior: Too few pages\n",
+        ),
+        ({"info": "Being validated"}, "    info: Being validated\n"),
+        ("Plain text", "    Plain text\n"),
+        ({}, "Book: REJECTED\n"),
+        (None, "Book: REJECTED\n"),
+    ],
+)
+def test_status_shows_item_messages_in_plain_words(run, capsys, messages, shown):
+    item = {"title": "Book", "status": {"name": "REJECTED", "messages": messages}}
+    code, _ = run(["status", "7"], {**JOB, "line_items": [item]})
+    out = capsys.readouterr().out
+    assert code == 0
+    assert shown in out
+    assert "{" not in out
+
+
 def test_cancel_cancels_then_shows_the_job(run, capsys):
     canceled = {**JOB, "status": {"name": "CANCELED"}}
     code, opener = run(["cancel", "7"], {"name": "CANCELED"}, canceled)
