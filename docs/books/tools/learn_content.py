@@ -1309,7 +1309,7 @@ add(
             ],
         ),
         (
-            "Don\u2019t sneak out; a clear goodbye helps your child learns what to expect.",
+            "Don\u2019t sneak out; a clear goodbye helps your child learn what to expect.",
             [
                 ("First Things First (Arizona)", "https://www.firstthingsfirst.org/az-new-parent-guide/caring-for-your-toddler/when-goodbyes-feel-big/"),
                 ("Psychology Today (Parenting Translator)", "https://www.psychologytoday.com/us/blog/parenting-translator/202209/research-backed-ways-to-support-separation-anxiety"),
