@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shapes are everywhere | Learning with Squish</title>
+<meta name="description" content="Easy ways to find, name and play with shapes, and why it helps early math." />
+<link rel="canonical" href="https://squish.run/books/learn/play/shapes/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Shapes are everywhere" />
+<meta property="og:description" content="Easy ways to find, name and play with shapes, and why it helps early math." />
+<meta property="og:url" content="https://squish.run/books/learn/play/shapes/" />
+<meta property="og:image" content="https://squish.run/books/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Squish and Lilyan from the Learning with Squish books." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../../../assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',sans-serif;color:#3B2352;line-height:1.65;font-size:17px;background:#FFFBF4}
+a{color:#5A2794;font-weight:700}
+a:focus-visible,button:focus-visible{outline:3px solid #5A2794;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}
+.top{background:linear-gradient(135deg,#FFF3D6 0%,#F3E6FF 55%,#E0F0FF 100%);border-bottom:3px solid #E6D6FA}
+.top-in{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#4B2D6F;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px}
+.brand img{width:36px;height:36px;object-fit:contain}
+.top nav{display:flex;gap:16px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:800;font-size:15px;padding:6px 2px}
+main{max-width:760px;margin:0 auto;padding:22px 20px 40px}
+main.wide{max-width:960px}
+.crumbs{font-size:14px;font-weight:700;color:#6B5580;margin:0 0 10px}
+.crumbs a{text-decoration:none}
+h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(30px,5.5vw,42px);line-height:1.1;color:#39205C;margin:0 0 14px}
+h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:25px;line-height:1.2;color:#39205C;margin:30px 0 10px}
+h3{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;color:#39205C;margin:0 0 6px}
+.lead{font-size:19px;color:#4B2D6F;margin:0 0 18px}
+.answer{background:#FFF3D6;border:3px solid #FFD34D;border-radius:18px;padding:14px 18px;margin:0 0 20px;font-weight:700}
+.answer strong{display:block;font-family:'Baloo 2',sans-serif;font-size:18px;color:#3B1F5C}
+.moment{border-left:5px solid #8B5FBF;background:#F3ECFA;padding:12px 16px;margin:0 0 18px;border-radius:0 14px 14px 0;font-style:italic}
+ol.steps,ul.points{padding-left:24px;margin:0 0 12px}
+ol.steps li,ul.points li{margin:0 0 8px}
+.tonight{background:#E0F0FF;border-radius:18px;padding:14px 18px;margin:22px 0}
+.tonight strong{font-family:'Baloo 2',sans-serif;font-size:18px;color:#1F3A5C;display:block}
+.why ul{padding-left:22px}.why li{margin:0 0 8px}
+.medical{font-size:15px;color:#6B5580;font-weight:700}
+.boxes{display:grid;gap:16px;margin:28px 0 8px}
+.box{background:#fff;border:3px solid #E6D6FA;border-radius:22px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.box img{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:none}
+.box .txt{flex:1;min-width:200px}
+.box p{margin:2px 0 8px}
+.btn{display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;color:#3B1F5C;background:#FFD34D;text-decoration:none;padding:10px 18px;border-radius:14px;box-shadow:0 5px 0 #E0AB00;min-height:44px}
+.btn.alt{background:#EBDDFB;box-shadow:0 5px 0 #C9B0EC}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8B5FBF;margin:0}
+.related{margin-top:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:12px 0 0}
+.card{display:block;background:#fff;border:3px solid #E6D6FA;border-radius:20px;padding:16px 18px;text-decoration:none;color:#3B2352}
+.card:hover{border-color:#8B5FBF}
+.card h3,.card h2{margin:0 0 4px;font-size:20px}
+.card p{margin:0;font-weight:600;font-size:15px;color:#6B5580}
+.card .count{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:#5A2794}
+.soon{color:#6B5580;font-weight:700}
+footer{text-align:center;padding:22px 16px 34px;font-size:14px;color:#6B5580;border-top:2px dashed #E6D6FA}
+footer a{font-weight:800}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+<header class="top"><div class="top-in">
+<a class="brand" href="../../../"><img src="../../../assets/favicon.png" alt="" width="36" height="36">Learning with Squish</a>
+<nav aria-label="Main"><a href="../../../learn/">Parents’ Corner</a><a href="../../../printables/">Free printables</a><a href="../../../#books">The books</a></nav>
+</div></header>
+<main id="main">
+<p class="crumbs"><a href="../../../learn/">Parents' Corner</a> › <a href="../../../learn/play/">Play and learning</a></p>
+<h1>Shapes are everywhere</h1>
+<div class="answer"><strong>The short answer</strong>Point out shapes in everyday things and name them. Puzzles, blocks and shape sorters add the spatial practice that connects to later math.</div>
+<h2>Easy ways to play</h2>
+<ol class="steps"><li>Play shape I Spy: “I spy a circle. The clock!”</li><li>Name the shape when your toddler points: “Yes, the window is a square.”</li><li>Put out a shape sorter, a simple puzzle or blocks, and play alongside.</li><li>Use shape and place words: corner, side, round, on, under, next to.</li></ol>
+<div class="tonight"><strong>Something silly to try tonight</strong>At dinner, find one circle and one square on the table and name them together.</div>
+<section class="why"><h2>Why this works</h2><ul>
+<li>Pointing out and naming shapes in everyday objects helps young children learn them. (<a href="https://zerotothree.org/resource/shape-i-spy" target="_blank" rel="noopener">ZERO TO THREE</a>; <a href="https://www.naeyc.org/node/1053" target="_blank" rel="noopener">NAEYC</a>)</li>
+<li>Puzzles, blocks and shape sorters build spatial skills, which are linked to later math. (<a href="https://dreme.stanford.edu/news/why-and-what-spatial-relations" target="_blank" rel="noopener">Stanford DREME Network</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6289199/" target="_blank" rel="noopener">Verdine et al., PMC</a>)</li>
+<li>Hearing words for shapes, sizes and places helps toddlers build spatial reasoning. (<a href="https://headstart.gov/school-readiness/effective-practice-guides/geometry-spatial-sense-do" target="_blank" rel="noopener">Head Start ECLKC</a>; <a href="https://outreach.ou.edu/Educational-Services/PreK-12-Education/Early-Learning-Quick-Assessments-ELQA/For-Parents/Pre-K/Geometry" target="_blank" rel="noopener">University of Oklahoma Outreach, Early Learning Quick Assessments</a>)</li>
+</ul>
+</section>
+<div class="boxes"><div class="box">
+<img src="../../../assets/covers/thumbs/shapes.jpg" alt="Cover of Learning Shapes with Squish" width="96" height="96" loading="lazy">
+<div class="txt"><p class="kicker">The book that fits</p><h3>Learning Shapes with Squish</h3>
+<p>POP! Squish turns into a circle, a triangle, a heart and more: 12 shapes to name together.</p>
+<a class="btn alt" href="https://www.amazon.com/dp/B0HHJW1W4W" target="_blank" rel="noopener" aria-label="See this book on Amazon: Learning Shapes with Squish">See this book on Amazon</a></div>
+</div><div class="box">
+<div class="txt"><p class="kicker">Free for grown-ups</p><h3>Join the Squish List</h3>
+<p>A free Squish story when you join, a few gift emails in your first month, then about one short email a week with a tip like this.</p>
+<a class="btn" href="../../../subscribe/">Get the free story</a></div>
+</div></div>
+<section class="related"><h2>More in Play and learning</h2><div class="cards">
+<a class="card" href="../../../learn/play/scribbles/"><h3>Scribbles are early writing</h3><p>Why scribbling matters, and the one question that turns a drawing into words.</p></a>
+<a class="card" href="../../../learn/play/finger-tracing/"><h3>Trace with a finger first</h3><p>An easy step before crayons for mazes, paths and shapes.</p></a>
+<a class="card" href="../../../learn/play/math-everywhere/"><h3>Math is everywhere</h3><p>Why early number skills matter, and easy ways to count through the day.</p></a>
+</div></section>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shapes are everywhere", "description": "Easy ways to find, name and play with shapes, and why it helps early math.", "author": {"@type": "Person", "name": "Wes Scholl"}, "publisher": {"@type": "Organization", "name": "Konjo Publishing"}, "mainEntityOfPage": "https://squish.run/books/learn/play/shapes/"}</script>
+<footer>
+<p>General tips for families, not medical advice. Ask your pediatrician about your child.</p>
+<p><a href="../../../learn/">Parents’ Corner</a> · <a href="../../../subscribe/">Join the Squish List</a> · <a href="../../../privacy/">Privacy</a></p>
+<p>Konjo Publishing · Learning with Squish</p>
+</footer>
+</body>
+</html>
