@@ -997,6 +997,74 @@ add(
 
 add(
     pillar="routines",
+    slug="time-to-go",
+    book="habits",
+    title="Time to go: leaving the park without a meltdown",
+    desc="Warnings, one last turn and first-then words help toddlers switch from fun to the next thing.",
+    short="Give a warning before it is time to go, offer one last turn, then talk about what comes next. If they still will not move, it is okay to carry them kindly.",
+    sections=[
+        {
+            "h": "What helps",
+            "steps": [
+                "Give a heads-up: \u201cFive more minutes, then we go home.\u201d",
+                "Use a timer so the timer, not you, says when play is over.",
+                "Offer one last turn: \u201cOne more slide, then shoes on.\u201d",
+                "Use first-then words: \u201cFirst car seat, then your snack.\u201d",
+                "Use the same words every time, so leaving becomes a routine.",
+                "Still stuck? Say \u201cLeaving is hard. I\u2019ll help you,\u201d and carry them calmly.",
+            ],
+        },
+    ],
+    tonight="Pick one leaving phrase, like \u201cOne more, then bye-bye, park!\u201d, and use it every time this week.",
+    why=[
+        (
+            "A warning before a change, like \u201cfive more minutes,\u201d helps children get ready to stop.",
+            [
+                ("Raising Children Network (Australia)", "https://raisingchildren.net.au/toddlers/behaviour/behaviour-management-tips-tools/transitions"),
+                ("Mount Sinai Parenting Center", "https://parenting.mountsinai.org/parent-guide/handling-transitions"),
+            ],
+        ),
+        (
+            "A timer helps children see when an activity will end.",
+            [
+                ("University of Kansas, PRISM resource", "https://prism.ku.edu/wp-content/uploads/2021/07/Resource-Helping-Children-Transition.pdf"),
+                ("Mount Sinai Parenting Center", "https://parenting.mountsinai.org/parent-guide/handling-transitions"),
+            ],
+        ),
+        (
+            "First-then language links the thing to stop with something the child likes next.",
+            [
+                ("University of Kansas, PRISM resource", "https://prism.ku.edu/wp-content/uploads/2021/07/Resource-Helping-Children-Transition.pdf"),
+                ("Raising Children Network (Australia)", "https://raisingchildren.net.au/preschoolers/behaviour/behaviour-management-tips-tools/transitions"),
+            ],
+        ),
+        (
+            "Offering one or two more turns before leaving makes the end feel fair.",
+            [
+                ("Lovevery", "https://lovevery.com/community/blog/child-development/when-its-time-to-leave-and-your-toddler-wont-go/"),
+                ("Raising Children Network (Australia)", "https://raisingchildren.net.au/toddlers/behaviour/behaviour-management-tips-tools/transitions"),
+            ],
+        ),
+        (
+            "Using the same words and signals each time turns leaving into a routine.",
+            [
+                ("Mount Sinai Parenting Center", "https://parenting.mountsinai.org/parent-guide/handling-transitions"),
+                ("Lovevery", "https://lovevery.com/community/blog/child-development/when-its-time-to-leave-and-your-toddler-wont-go/"),
+            ],
+        ),
+        (
+            "If a toddler still will not leave, it is okay to name the feeling and carry them out calmly.",
+            [
+                ("Lovevery", "https://lovevery.com/community/blog/child-development/when-its-time-to-leave-and-your-toddler-wont-go/"),
+                ("HuffPost UK (toddler expert interview)", "https://huffingtonpost.co.uk/entry/how-to-get-a-toddler-to-leave-the-park_uk_646e078de4b03557393a3a69"),
+            ],
+        ),
+    ],
+)
+
+
+add(
+    pillar="routines",
     slug="two-good-choices",
     featured=True,
     printable="morning",
